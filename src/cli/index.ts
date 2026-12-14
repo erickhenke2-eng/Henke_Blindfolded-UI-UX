@@ -4,6 +4,14 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PNG } from 'pngjs';
+import {
+  Win32BridgeClient,
+  detectWindowsChromiumBrowser,
+  findChromeExecutable,
+  findEdgeExecutable,
+  resolvePythonExecutable,
+  type CursorPoint,
+} from '../drivers/index.js';
 import { BlindfoldError } from '../types.js';
 
 interface PackageMeta {
@@ -134,12 +142,92 @@ async function checkImageLibraries(): Promise<DoctorCheck> {
   }
 }
 
+function checkPythonRuntime(): DoctorCheck {
+  try {
+    const py = resolvePythonExecutable();
+    return {
+      name: 'python_runtime',
+      ok: true,
+      detail: `${py.version} (${py.command})`,
+    };
+  } catch (err) {
+    return {
+      name: 'python_runtime',
+      ok: false,
+      detail: err instanceof Error ? err.message : String(err),
+    };
+  }
+}
+
+function checkChromiumBrowsers(): DoctorCheck {
+  const chromeExe = findChromeExecutable();
+  const edgeExe = findEdgeExecutable();
+  try {
+    const selected = detectWindowsChromiumBrowser();
+    const available: string[] = [];
+    if (selected.kind === 'playwright-chromium') {
+      available.push(`playwright-chromium=${selected.executablePath ?? 'installed'}`);
+    }
+    if (chromeExe) {
+      available.push(`chrome=${chromeExe}`);
+    }
+    if (edgeExe) {
+      available.push(`msedge=${edgeExe}`);
+    }
+    return {
+      name: 'chromium_browsers',
+      ok: true,
+      detail: `Selected=${selected.kind}; available=[${available.join(', ')}]`,
+    };
+  } catch (err) {
+    return {
+      name: 'chromium_browsers',
+      ok: false,
+      detail: err instanceof Error ? err.message : String(err),
+    };
+  }
+}
+
+async function checkWin32Bridge(): Promise<DoctorCheck> {
+  if (process.platform !== 'win32') {
+    return {
+      name: 'win32_dpi_cursor_bridge',
+      ok: true,
+      detail: `Skipped on non-Windows host (${process.platform})`,
+    };
+  }
+  try {
+    const ping = await Win32BridgeClient.singleShot<{ pong: boolean; dpiMode: string }>(
+      'ping',
+      {},
+    );
+    const cursor = await Win32BridgeClient.singleShot<CursorPoint>(
+      'get_cursor_pos',
+      {},
+    );
+    return {
+      name: 'win32_dpi_cursor_bridge',
+      ok: ping.pong,
+      detail: `Ready (dpiMode=${ping.dpiMode}, cursor=${cursor.x},${cursor.y})`,
+    };
+  } catch (err) {
+    return {
+      name: 'win32_dpi_cursor_bridge',
+      ok: false,
+      detail: `Win32 bridge failed: ${err instanceof Error ? err.message : String(err)}`,
+    };
+  }
+}
+
 async function runDoctor(jsonMode: boolean): Promise<number> {
   const checks: DoctorCheck[] = [
     checkNodeVersion(),
     checkPlatform(),
     checkTempDirWritable(),
     await checkImageLibraries(),
+    checkPythonRuntime(),
+    checkChromiumBrowsers(),
+    await checkWin32Bridge(),
   ];
 
   const allOk = checks.every((c) => c.ok);
