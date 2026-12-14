@@ -1,0 +1,83 @@
+{
+  "id": "vercel-dashboard",
+  "name": "Vercel Dashboard",
+  "vendor": "Vercel",
+  "mode": "workbench",
+  "archetypeId": "monitoring-finance-dashboards",
+  "archetypeName": "Monitoring, Finance & System Dashboards",
+  "referenceUrl": "https://vercel.com/dashboard",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.092,
+  "canvasRatio": 0.908,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Team Switcher, Global Search & Sub-Nav Tabs",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.092
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 83
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Centered 1200px Deployment & Analytics Grid",
+      "rect": {
+        "x": 0,
+        "y": 0.092,
+        "w": 1,
+        "h": 0.908
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 817
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Add New / Deploy",
+    "quadrant": "center-stage",
+    "rect": {
+      "x": 0.78,
+      "y": 0.125,
+      "w": 0.135,
+      "h": 0.046
+    },
+    "accentRole": "high-contrast-neutral"
+  },
+  "inspector": {
+    "present": false,
+    "side": "none",
+    "widthPx": 0
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Cmd+K",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Zero permanent sidebars keep deployment logs & analytics charts uncramped.",
+    "scale150Note": "Wrap project cards cleanly from 3-col to 2-col at 150% DPI without truncating URLs."
+  },
+  "copyThis": [
+    "Zero-sidebar top-nav architecture maximizing breathing room around telemetry cards",
+    "High-contrast monochrome primary CTA (`#fff` on `#000`) immediately wins squint test",
+    "Cmd+K quick switcher jumps straight to any project, domain, or deployment log"
+  ],
+  "avoidThis": [
+    "Adding unnecessary 240px left sidebars to clean single-level project dashboards"
+  ]
+}

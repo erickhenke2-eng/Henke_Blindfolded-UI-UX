@@ -1,0 +1,130 @@
+{
+  "id": "vegas-pro",
+  "name": "VEGAS Pro",
+  "vendor": "MAGIX",
+  "mode": "workbench",
+  "archetypeId": "video-nle-vfx",
+  "archetypeName": "Video NLE & VFX",
+  "referenceUrl": "https://www.vegascreativesoftware.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.4399,
+  "canvasRatio": 0.5601,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Menu & Project Edit Strip",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.062
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 56
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Media Pool / Transitions Explorer",
+      "rect": {
+        "x": 0,
+        "y": 0.062,
+        "w": 0.22,
+        "h": 0.578
+      },
+      "typicalPx": {
+        "width": 317,
+        "height": 520
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Video Preview & Scopes",
+      "rect": {
+        "x": 0.78,
+        "y": 0.062,
+        "w": 0.22,
+        "h": 0.578
+      },
+      "typicalPx": {
+        "width": 317,
+        "height": 520
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Multi-Track Audio/Video Timeline",
+      "rect": {
+        "x": 0,
+        "y": 0.64,
+        "w": 1,
+        "h": 0.36
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 324
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Trimmer / Color Grading Stage",
+      "rect": {
+        "x": 0.22,
+        "y": 0.062,
+        "w": 0.56,
+        "h": 0.578
+      },
+      "typicalPx": {
+        "width": 806,
+        "height": 520
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Render As",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.86,
+      "y": 0.011,
+      "w": 0.125,
+      "h": 0.04
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 317
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Alt+Enter / Ctrl+Shift+M",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Enable Windows high-DPI scaling override and dock FX Chain inside tabbed left pane.",
+    "scale150Note": "Dock Video Scopes behind Video Preview tab to prevent horizontal squishing."
+  },
+  "copyThis": [
+    "Direct timeline crossfade dragging with automatic transition overlap feedback",
+    "Clean tabbed Media/FX/Explorer dock at top-left"
+  ],
+  "avoidThis": [
+    "Legacy modal FX dialog windows detached from preview monitor"
+  ]
+}

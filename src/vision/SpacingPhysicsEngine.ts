@@ -2661,6 +2661,99 @@ function normalizeAuditViewport(
   };
 }
 
+export interface CvNormalizedRect {
+  readonly x: number;
+  readonly y: number;
+  readonly w: number;
+  readonly h: number;
+}
+
+export interface CvDetectedZonePanel {
+  readonly role: 'top' | 'bottom' | 'left' | 'right';
+  readonly box: BoundingBox;
+  readonly normalizedRect: CvNormalizedRect;
+}
+
+export interface CvZoneTelemetry {
+  readonly width: number;
+  readonly height: number;
+  readonly panels: readonly CvDetectedZonePanel[];
+  readonly workBox: BoundingBox;
+  readonly normalizedWorkRect: CvNormalizedRect;
+  readonly chromeBudgetRatio: number;
+  readonly canvasRatio: number;
+  readonly cardCount: number;
+  readonly buttonCount: number;
+}
+
+function toNormalizedRect(box: BoundingBox, w: number, h: number): CvNormalizedRect {
+  return {
+    x: Math.round((box.x / w) * 10000) / 10000,
+    y: Math.round((box.y / h) * 10000) / 10000,
+    w: Math.round((box.width / w) * 10000) / 10000,
+    h: Math.round((box.height / h) * 10000) / 10000,
+  };
+}
+
+/**
+ * Extracts normalized CV chrome/canvas zones directly from a PNG buffer using
+ * Stage 4 LAB background & edge-strip segmentation.
+ */
+export function extractCvZoneTelemetry(pngBuffer: Buffer): CvZoneTelemetry {
+  if (!Buffer.isBuffer(pngBuffer) || pngBuffer.length === 0) {
+    throw new BlindfoldError(
+      'ERR_INVALID_IMAGE',
+      'extractCvZoneTelemetry requires a non-empty PNG Buffer.',
+    );
+  }
+  let png: PNG;
+  try {
+    png = PNG.sync.read(pngBuffer);
+  } catch (err) {
+    throw new BlindfoldError(
+      'ERR_INVALID_IMAGE',
+      `Failed to decode PNG in extractCvZoneTelemetry: ${err instanceof Error ? err.message : String(err)}`,
+    );
+  }
+  if (png.width < 8 || png.height < 8) {
+    throw new BlindfoldError(
+      'ERR_INVALID_IMAGE',
+      `Image must be at least 8x8 for CV zone extraction (received ${png.width}x${png.height}).`,
+    );
+  }
+
+  const lab = rgbaToLabChannels(png.data, png.width, png.height);
+  const canvasBgLab = estimateCanvasBgLab(lab);
+  const cvChrome = detectCvChromePanels(lab, canvasBgLab);
+  const cvSeg = segmentCvUiElements(png, lab, cvChrome, canvasBgLab);
+
+  const totalArea = png.width * png.height;
+  const chromeArea = computeRectUnionArea(
+    cvChrome.panels.map((p) => p.box),
+    png.width,
+    png.height,
+  );
+  const chromeBudgetRatio =
+    totalArea > 0 ? Math.round((chromeArea / totalArea) * 10000) / 10000 : 0;
+  const canvasRatio = Math.round((1 - chromeBudgetRatio) * 10000) / 10000;
+
+  return {
+    width: png.width,
+    height: png.height,
+    panels: cvChrome.panels.map((p) => ({
+      role: p.role,
+      box: roundBox(p.box),
+      normalizedRect: toNormalizedRect(p.box, png.width, png.height),
+    })),
+    workBox: roundBox(cvChrome.workBox),
+    normalizedWorkRect: toNormalizedRect(cvChrome.workBox, png.width, png.height),
+    chromeBudgetRatio,
+    canvasRatio,
+    cardCount: cvSeg.cards.length,
+    buttonCount: cvSeg.buttons.length,
+  };
+}
+
 /**
  * Audits a single UI screenshot (and optional post-session DOM geometry) against
  * all 6 Spacing-Physics Physical Laws.

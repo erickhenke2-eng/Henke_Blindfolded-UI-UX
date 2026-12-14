@@ -1,0 +1,116 @@
+{
+  "id": "kinetic-dark-saas-hero",
+  "name": "Kinetic Dark SaaS Hero",
+  "vendor": "Showcase Gallery (motionsites.ai)",
+  "mode": "showcase",
+  "archetypeId": "showcase-kinetic-hero",
+  "archetypeName": "Showcase: Kinetic Dark Hero & Showreel",
+  "referenceUrl": "https://motionsites.ai/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.28,
+  "canvasRatio": 0.72,
+  "densityMode": "editorial",
+  "zones": [
+    {
+      "id": "nav-bar",
+      "role": "top-bar",
+      "label": "Floating Glass Navbar (Logo + 4 Links + CTA)",
+      "rect": {
+        "x": 0.06,
+        "y": 0.025,
+        "w": 0.88,
+        "h": 0.068
+      },
+      "typicalPx": {
+        "width": 1267,
+        "height": 61
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "hero-headline",
+      "role": "reading-corridor",
+      "label": "Above-the-Fold Display Headline + Subhead",
+      "rect": {
+        "x": 0.18,
+        "y": 0.13,
+        "w": 0.64,
+        "h": 0.27
+      },
+      "typicalPx": {
+        "width": 922,
+        "height": 243
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "hero-stage",
+      "role": "hero-stage",
+      "label": "Kinetic Interactive Product Reel Stage",
+      "rect": {
+        "x": 0.09,
+        "y": 0.48,
+        "w": 0.82,
+        "h": 0.44
+      },
+      "typicalPx": {
+        "width": 1181,
+        "height": 396
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "footer-rhythm",
+      "role": "footer-cta",
+      "label": "Logo Strip / Scroll Rhythm Cue",
+      "rect": {
+        "x": 0.12,
+        "y": 0.935,
+        "w": 0.76,
+        "h": 0.05
+      },
+      "typicalPx": {
+        "width": 1094,
+        "height": 45
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Start Building",
+    "quadrant": "center-stage",
+    "rect": {
+      "x": 0.41,
+      "y": 0.405,
+      "w": 0.18,
+      "h": 0.056
+    },
+    "accentRole": "high-contrast-neutral"
+  },
+  "inspector": {
+    "present": false,
+    "side": "none",
+    "widthPx": 0
+  },
+  "commandSearch": {
+    "present": false,
+    "shortcut": "Cmd+K",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Clamp hero headline with clamp(2.2rem, 4.5vw, 4.2rem) so Primary CTA remains above fold.",
+    "scale150Note": "Reduce hero top margin at 150% DPI so kinetic product preview starts within first 900px."
+  },
+  "copyThis": [
+    "Uncluttered floating navbar with <=5 top links leaving hero breathing space",
+    "Above-the-fold CTA anchored directly between 2-line display headline and live product stage",
+    "Motion supports hierarchy (subtle spotlight & parallax) without delaying first-paint readability"
+  ],
+  "avoidThis": [
+    "3-second splash preloaders or scroll-jacking blocking above-the-fold CTA clicks",
+    "Generic purple-indigo gradient blobs obscuring dark-mode text contrast"
+  ]
+}

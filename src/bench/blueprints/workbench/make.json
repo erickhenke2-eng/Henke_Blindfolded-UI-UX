@@ -1,0 +1,114 @@
+{
+  "id": "make",
+  "name": "Make",
+  "vendor": "Celonis / Make",
+  "mode": "workbench",
+  "archetypeId": "creative-utilities-nocode",
+  "archetypeName": "Creative Utilities, AI Runners & No-Code",
+  "referenceUrl": "https://www.make.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2613,
+  "canvasRatio": 0.7387,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Scenario Breadcrumb & Scheduling Switch",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.056
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 50
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Slim Scenarios Nav Rail",
+      "rect": {
+        "x": 0,
+        "y": 0.056,
+        "w": 0.14,
+        "h": 0.859
+      },
+      "typicalPx": {
+        "width": 202,
+        "height": 773
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Run Once CTA & Execution Controls Dock",
+      "rect": {
+        "x": 0,
+        "y": 0.915,
+        "w": 1,
+        "h": 0.085
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 77
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Circular Bubble Scenario Canvas",
+      "rect": {
+        "x": 0.14,
+        "y": 0.056,
+        "w": 0.86,
+        "h": 0.859
+      },
+      "typicalPx": {
+        "width": 1238,
+        "height": 773
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Run Once",
+    "quadrant": "bottom-dock",
+    "rect": {
+      "x": 0.16,
+      "y": 0.9,
+      "w": 0.115,
+      "h": 0.054
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": false,
+    "side": "none",
+    "widthPx": 0
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+S",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Collapsible left menu keeps >=85% screen open for visual bubble routing.",
+    "scale150Note": "Keep bottom toolbar Run Once + Save + Zoom controls on a single clean row."
+  },
+  "copyThis": [
+    "Bottom-left prominent Run Once CTA with real-time animated bundle counters on bubbles",
+    "Floating contextual module config popover opens only on bubble click"
+  ],
+  "avoidThis": [
+    "Static sidebars stealing canvas area from wide branching scenarios"
+  ]
+}

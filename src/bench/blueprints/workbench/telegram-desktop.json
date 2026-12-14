@@ -1,0 +1,98 @@
+{
+  "id": "telegram-desktop",
+  "name": "Telegram Desktop",
+  "vendor": "Telegram",
+  "mode": "workbench",
+  "archetypeId": "communication-community",
+  "archetypeName": "Communication & Community",
+  "referenceUrl": "https://desktop.telegram.org/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2795,
+  "canvasRatio": 0.7205,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Active Chat Header & Call/Search Actions",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.052
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 47
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Folder Tabs + Chat List Sidebar",
+      "rect": {
+        "x": 0,
+        "y": 0.052,
+        "w": 0.24,
+        "h": 0.948
+      },
+      "typicalPx": {
+        "width": 346,
+        "height": 853
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Zero-Lag Chat Stream & Media Composer",
+      "rect": {
+        "x": 0.24,
+        "y": 0.052,
+        "w": 0.76,
+        "h": 0.948
+      },
+      "typicalPx": {
+        "width": 1094,
+        "height": 853
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Send / Attach",
+    "quadrant": "bottom-dock",
+    "rect": {
+      "x": 0.935,
+      "y": 0.925,
+      "w": 0.05,
+      "h": 0.05
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 345
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+K / Esc",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "2-pane master-detail holds >=75% width for chat stream; Info drawer opens only on demand.",
+    "scale150Note": "Keep Chat Folder vertical rail compact (64px) or top-tabbed at 150% DPI."
+  },
+  "copyThis": [
+    "Clean 2-pane default layout (Chat List + Conversation) with on-demand Info drawer",
+    "Sub-16ms scrolling and crisp Esc-to-close chat muscle memory"
+  ],
+  "avoidThis": [
+    "Permanent 3rd right profile column eating message viewport width"
+  ]
+}

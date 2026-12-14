@@ -1,0 +1,82 @@
+{
+  "id": "brave",
+  "name": "Brave",
+  "vendor": "Brave Software",
+  "mode": "workbench",
+  "archetypeId": "browsers-research",
+  "archetypeName": "Browsers & Research Workspaces",
+  "referenceUrl": "https://brave.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.088,
+  "canvasRatio": 0.912,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Tab Strip + Shield Address Bar",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.088
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 79
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Distraction-Free Web Stage",
+      "rect": {
+        "x": 0,
+        "y": 0.088,
+        "w": 1,
+        "h": 0.912
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 821
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Address / Shields",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.14,
+      "y": 0.048,
+      "w": 0.62,
+      "h": 0.034
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": false,
+    "side": "none",
+    "widthPx": 0
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+L / Ctrl+Shift+N",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Keep top-right Shields/Wallet buttons compact without toolbar overflow.",
+    "scale150Note": "Collapse optional sidebar cleanly on 768p laptops."
+  },
+  "copyThis": [
+    "Inline Shields popover directly anchored to address bar without extra sidebar",
+    "Minimal chrome overhead >90% web stage"
+  ],
+  "avoidThis": [
+    "Overloading toolbar right end with uncollapsed crypto/news icons"
+  ]
+}

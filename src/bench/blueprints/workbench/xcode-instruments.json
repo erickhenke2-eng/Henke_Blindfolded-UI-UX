@@ -1,0 +1,130 @@
+{
+  "id": "xcode-instruments",
+  "name": "Xcode & Instruments",
+  "vendor": "Apple",
+  "mode": "workbench",
+  "archetypeId": "ide-ai-dev",
+  "archetypeName": "IDE & AI Developer Tools",
+  "referenceUrl": "https://developer.apple.com/xcode/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.3969,
+  "canvasRatio": 0.6031,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Unified Toolbar (Run/Stop, Scheme, Activity)",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.056
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 50
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Collapsible Navigator Sidebar",
+      "rect": {
+        "x": 0,
+        "y": 0.056,
+        "w": 0.18,
+        "h": 0.724
+      },
+      "typicalPx": {
+        "width": 259,
+        "height": 652
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Collapsible Inspector Drawer",
+      "rect": {
+        "x": 0.81,
+        "y": 0.056,
+        "w": 0.19,
+        "h": 0.724
+      },
+      "typicalPx": {
+        "width": 274,
+        "height": 652
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Collapsible Debug / Instruments Trace Area",
+      "rect": {
+        "x": 0,
+        "y": 0.78,
+        "w": 1,
+        "h": 0.22
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 198
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Code Editor / Instruments Lane Stage",
+      "rect": {
+        "x": 0.18,
+        "y": 0.056,
+        "w": 0.63,
+        "h": 0.724
+      },
+      "typicalPx": {
+        "width": 907,
+        "height": 652
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Build & Run",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.055,
+      "y": 0.01,
+      "w": 0.095,
+      "h": 0.036
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 274
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Cmd+0 / Cmd+Shift+Y",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Use Cmd+0, Cmd+Opt+0, and Cmd+Shift+Y to collapse side/bottom drawers instantly on laptops.",
+    "scale150Note": "Hide both Navigator and Inspector drawers during focused debugging so editor holds >=75% width."
+  },
+  "copyThis": [
+    "3-axis collapsible drawers (Left Navigator, Right Inspector, Bottom Debug) ideal for laptops",
+    "Single top-left Play/Build scheme bar with compact live status capsule"
+  ],
+  "avoidThis": [
+    "Locking sidebars open without 1-keystroke collapse toggles at 150% DPI"
+  ]
+}

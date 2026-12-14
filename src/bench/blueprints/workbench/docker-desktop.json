@@ -1,0 +1,98 @@
+{
+  "id": "docker-desktop",
+  "name": "Docker Desktop",
+  "vendor": "Docker",
+  "mode": "workbench",
+  "archetypeId": "ide-ai-dev",
+  "archetypeName": "IDE & AI Developer Tools",
+  "referenceUrl": "https://www.docker.com/products/docker-desktop/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2168,
+  "canvasRatio": 0.7832,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Global Search, Engine Status & Actions",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.062
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 56
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Containers / Images / Volumes Nav",
+      "rect": {
+        "x": 0,
+        "y": 0.062,
+        "w": 0.165,
+        "h": 0.938
+      },
+      "typicalPx": {
+        "width": 238,
+        "height": 844
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Resource Table & Live Logs Stage",
+      "rect": {
+        "x": 0.165,
+        "y": 0.062,
+        "w": 0.835,
+        "h": 0.938
+      },
+      "typicalPx": {
+        "width": 1202,
+        "height": 844
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Start / Run Container",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.84,
+      "y": 0.012,
+      "w": 0.145,
+      "h": 0.04
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 238
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+K",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Keep left icon+label nav under 220px so container action icons do not truncate.",
+    "scale150Note": "Collapse table secondary columns (Ports/CPU) cleanly into detail drawer at 150% DPI."
+  },
+  "copyThis": [
+    "Clean flat left resource navigation (Containers, Images, Volumes, Builds)",
+    "Global Ctrl+K search bar jumping directly to containers or hub images"
+  ],
+  "avoidThis": [
+    "Truncating container names to 8 chars when table columns lack min-width discipline"
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "id": "editorial-dark-showcase",
+  "name": "Editorial Dark Showcase",
+  "vendor": "Showcase Gallery (darkmodedesign.com)",
+  "mode": "showcase",
+  "archetypeId": "showcase-editorial-dark",
+  "archetypeName": "Showcase: Editorial Dark & Manifesto",
+  "referenceUrl": "https://www.darkmodedesign.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.28,
+  "canvasRatio": 0.72,
+  "densityMode": "editorial",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Minimal Editorial Top Strip",
+      "rect": {
+        "x": 0.04,
+        "y": 0.02,
+        "w": 0.92,
+        "h": 0.055
+      },
+      "typicalPx": {
+        "width": 1325,
+        "height": 50
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "reading-corridor",
+      "role": "reading-corridor",
+      "label": "Typographic Contrast Hero Corridor",
+      "rect": {
+        "x": 0.1,
+        "y": 0.11,
+        "w": 0.52,
+        "h": 0.34
+      },
+      "typicalPx": {
+        "width": 749,
+        "height": 306
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "visual-stage",
+      "role": "hero-stage",
+      "label": "Asymmetric Dark Product / Art Frame",
+      "rect": {
+        "x": 0.64,
+        "y": 0.11,
+        "w": 0.32,
+        "h": 0.56
+      },
+      "typicalPx": {
+        "width": 461,
+        "height": 504
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bento-strip",
+      "role": "bento-grid",
+      "label": "Fold 2: 2-Column Editorial Case Cards",
+      "rect": {
+        "x": 0.04,
+        "y": 0.7,
+        "w": 0.92,
+        "h": 0.27
+      },
+      "typicalPx": {
+        "width": 1325,
+        "height": 243
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Explore Case Study",
+    "quadrant": "center-stage",
+    "rect": {
+      "x": 0.1,
+      "y": 0.47,
+      "w": 0.18,
+      "h": 0.054
+    },
+    "accentRole": "high-contrast-neutral"
+  },
+  "inspector": {
+    "present": false,
+    "side": "none",
+    "widthPx": 0
+  },
+  "commandSearch": {
+    "present": false,
+    "shortcut": "/",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Maintain 60-68ch editorial reading corridor on left while scaling visual frame cleanly.",
+    "scale150Note": "Stack asymmetric visual frame below headline below 1024px effective width."
+  },
+  "copyThis": [
+    "Intentional typographic scale contrast (72px display vs 15px muted body on #0a0a0c)",
+    "Generous >35% dark negative space guiding the eye straight to headline and CTA"
+  ],
+  "avoidThis": [
+    "Adding noisy 1px grid borders around every empty space",
+    "Low-contrast #4b5563 body text on #111827 failing WCAG AA"
+  ]
+}

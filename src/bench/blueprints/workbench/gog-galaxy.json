@@ -1,0 +1,114 @@
+{
+  "id": "gog-galaxy",
+  "name": "GOG Galaxy",
+  "vendor": "GOG / CD PROJEKT",
+  "mode": "workbench",
+  "archetypeId": "stores-launchers-streaming",
+  "archetypeName": "Stores, Launchers & Streaming",
+  "referenceUrl": "https://www.gog.com/galaxy",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.3736,
+  "canvasRatio": 0.6264,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Global Game Search & View Filters",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.058
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 52
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Unified Multi-Platform Library Rail",
+      "rect": {
+        "x": 0,
+        "y": 0.058,
+        "w": 0.175,
+        "h": 0.942
+      },
+      "typicalPx": {
+        "width": 252,
+        "height": 848
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Collapsible Friends Presence Rail",
+      "rect": {
+        "x": 0.84,
+        "y": 0.058,
+        "w": 0.16,
+        "h": 0.942
+      },
+      "typicalPx": {
+        "width": 230,
+        "height": 848
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Recent Activity & Game Cover Grid",
+      "rect": {
+        "x": 0.175,
+        "y": 0.058,
+        "w": 0.665,
+        "h": 0.942
+      },
+      "typicalPx": {
+        "width": 958,
+        "height": 848
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Play",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.21,
+      "y": 0.011,
+      "w": 0.095,
+      "h": 0.036
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 230
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+F",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Collapse right Friends sidebar into thin avatar strip at 125% DPI.",
+    "scale150Note": "Hide right Friends panel at 150% DPI so game metadata & Play CTA remain prominent."
+  },
+  "copyThis": [
+    "Clean cross-platform library unification inside one calm left sidebar",
+    "High-contrast purple/magenta Play CTA anchored clearly on detail header"
+  ],
+  "avoidThis": [
+    "Forcing friends presence rail open when viewing compact 768p laptops"
+  ]
+}

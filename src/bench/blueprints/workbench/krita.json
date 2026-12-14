@@ -1,0 +1,114 @@
+{
+  "id": "krita",
+  "name": "Krita",
+  "vendor": "KDE / Krita Foundation",
+  "mode": "workbench",
+  "archetypeId": "design-3d-visual",
+  "archetypeName": "Design, 3D & Visual Canvas",
+  "referenceUrl": "https://krita.org/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.304,
+  "canvasRatio": 0.696,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Brush Presets, Opacity & Mirror Strip",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.062
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 56
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Paint & Transform Tool Dock",
+      "rect": {
+        "x": 0,
+        "y": 0.062,
+        "w": 0.048,
+        "h": 0.938
+      },
+      "typicalPx": {
+        "width": 69,
+        "height": 844
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Color Wheel, Layers & Brush Presets",
+      "rect": {
+        "x": 0.79,
+        "y": 0.062,
+        "w": 0.21,
+        "h": 0.938
+      },
+      "typicalPx": {
+        "width": 302,
+        "height": 844
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Canvas-Only Painting Stage",
+      "rect": {
+        "x": 0.048,
+        "y": 0.062,
+        "w": 0.742,
+        "h": 0.938
+      },
+      "typicalPx": {
+        "width": 1068,
+        "height": 844
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Export / Canvas-Only",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.86,
+      "y": 0.011,
+      "w": 0.125,
+      "h": 0.04
+    },
+    "accentRole": "high-contrast-neutral"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 302
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Tab / Right-Click HUD",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Use Tab Canvas-Only mode and right-click Pop-up Palette on pen displays.",
+    "scale150Note": "Set Krita HiDPI fractional scaling cleanly and collapse Overview docker."
+  },
+  "copyThis": [
+    "Right-click Pop-up Palette puts brush + color ring right under stylus cursor",
+    "Tab Canvas-Only mode clears 100% of dockers for unobstructed drawing"
+  ],
+  "avoidThis": [
+    "Leaving 4 stacked right dockers open on 1366x768 pen tablets"
+  ]
+}

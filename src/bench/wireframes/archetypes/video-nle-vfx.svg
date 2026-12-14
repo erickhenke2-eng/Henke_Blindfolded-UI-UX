@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+<rect width="960" height="540" fill="#0b0f17"/>
+<g font-family="ui-monospace,SFMono-Regular,Consolas,monospace">
+<rect x="0" y="0" width="960" height="34" fill="#0f1624" stroke="#1e293b"/>
+<text x="12" y="21" font-size="12" font-weight="700" fill="#f8fafc">ARCHETYPE: Video NLE &amp; VFX (n=10)</text>
+<rect x="430" y="7" width="166" height="20" rx="3" fill="#172554" stroke="#3b82f6"/>
+<text x="438" y="21" font-size="10" fill="#bfdbfe">CHROME 42% | STAGE 58%</text>
+<rect x="604" y="7" width="168" height="20" rx="3" fill="#1e293b" stroke="#475569"/>
+<text x="612" y="21" font-size="10" fill="#cbd5e1">INSP:RIGHT (90%)</text>
+<rect x="780" y="7" width="168" height="20" rx="3" fill="#2e1065" stroke="#8b5cf6"/>
+<text x="788" y="21" font-size="10" fill="#ddd6fe">CTA:top-bar (90%)</text>
+<rect x="0" y="34" width="960" height="28" rx="3" fill="#182235" stroke="#475569" stroke-width="1.2"/><text x="6" y="49" font-size="10" font-weight="600" fill="#e2e8f0">Consensus Top Bar</text><text x="6" y="61" font-size="9" fill="#64748b">1440x52</text>
+<rect x="0" y="62" width="173" height="347" rx="3" fill="#151d2e" stroke="#3b4c6b" stroke-width="1.2"/><text x="6" y="77" font-size="10" font-weight="600" fill="#cbd5e1">Consensus Left Rail</text><text x="6" y="89" font-size="9" fill="#64748b">259x650 [DPI-collapse]</text>
+<rect x="768" y="62" width="192" height="347" rx="3" fill="#151d2e" stroke="#3b4c6b" stroke-width="1.2"/><text x="774" y="77" font-size="10" font-weight="600" fill="#cbd5e1">Consensus Right Inspector</text><text x="774" y="89" font-size="9" fill="#64748b">288x650 [DPI-collapse]</text>
+<rect x="0" y="408" width="960" height="106" rx="3" fill="#182235" stroke="#475569" stroke-width="1.2"/><text x="6" y="423" font-size="10" font-weight="600" fill="#e2e8f0">Consensus Bottom Dock</text><text x="6" y="435" font-size="9" fill="#64748b">1440x198 [DPI-collapse]</text>
+<rect x="173" y="62" width="595" height="347" rx="3" fill="#0f1726" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 3"/><text x="179" y="77" font-size="10" font-weight="600" fill="#7dd3fc">Consensus Primary Stage</text><text x="179" y="89" font-size="9" fill="#64748b">893x650</text>
+<rect x="806" y="41" width="139" height="24" rx="4" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.8"/>
+<text x="812" y="56" font-size="10" font-weight="700" fill="#dbeafe">CONSENSUS CTA</text>
+<rect x="0" y="514" width="960" height="26" fill="#0f1624" stroke="#1e293b"/>
+<text x="12" y="531" font-size="10" fill="#94a3b8">Champions: Final Cut Pro, CapCut Desktop, DaVinci Resolve | DPI: Auto-fold media pool or inspector drawers at 150% DPI to pres…</text>
+</g></svg>

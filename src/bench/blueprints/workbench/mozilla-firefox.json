@@ -1,0 +1,82 @@
+{
+  "id": "mozilla-firefox",
+  "name": "Mozilla Firefox",
+  "vendor": "Mozilla",
+  "mode": "workbench",
+  "archetypeId": "browsers-research",
+  "archetypeName": "Browsers & Research Workspaces",
+  "referenceUrl": "https://www.mozilla.org/firefox/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.088,
+  "canvasRatio": 0.912,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Tabs + Unified Address / Reader Bar",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.088
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 79
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Web Content Stage",
+      "rect": {
+        "x": 0,
+        "y": 0.088,
+        "w": 1,
+        "h": 0.912
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 821
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Address / Reader View",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.15,
+      "y": 0.048,
+      "w": 0.6,
+      "h": 0.034
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": false,
+    "side": "none",
+    "widthPx": 0
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+L / F9 (Reader)",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Use Compact density setting to tighten top tab/URL bars at 125% DPI.",
+    "scale150Note": "Toggle vertical sidebar via Ctrl+B / Ctrl+H without leaving it pinned."
+  },
+  "copyThis": [
+    "Built-in F9 Reader View strips noisy web clutter into a clean 65ch corridor",
+    "Container tab color indicators cleanly integrated into slim tab border"
+  ],
+  "avoidThis": [
+    "Leaving Bookmarks + Sidebar + Menu bar permanently pinned on laptops"
+  ]
+}

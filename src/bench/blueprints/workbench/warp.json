@@ -1,0 +1,98 @@
+{
+  "id": "warp",
+  "name": "Warp",
+  "vendor": "Warp",
+  "mode": "workbench",
+  "archetypeId": "ide-ai-dev",
+  "archetypeName": "IDE & AI Developer Tools",
+  "referenceUrl": "https://www.warp.dev/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.182,
+  "canvasRatio": 0.818,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Tabs, Warp Drive Toggle & Search",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.052
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 47
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "IDE-Style Command Input & AI Prompt Dock",
+      "rect": {
+        "x": 0,
+        "y": 0.87,
+        "w": 1,
+        "h": 0.13
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 117
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Block-Based Terminal Stage + Bottom Input Editor",
+      "rect": {
+        "x": 0,
+        "y": 0.052,
+        "w": 1,
+        "h": 0.818
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 736
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Run / Ask AI",
+    "quadrant": "bottom-dock",
+    "rect": {
+      "x": 0.86,
+      "y": 0.9,
+      "w": 0.12,
+      "h": 0.05
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": false,
+    "side": "none",
+    "widthPx": 0
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+P / Ctrl+Space",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Keep Warp Drive workflow drawer collapsed by default on 125% DPI.",
+    "scale150Note": "Cap bottom prompt editor growth so command output blocks stay visible above."
+  },
+  "copyThis": [
+    "Modern IDE-like bottom command input bar separated from scrollable output blocks",
+    "Cmd/Ctrl+P command palette with inline workflow search"
+  ],
+  "avoidThis": [
+    "Letting multi-line AI suggestions cover more than 45% of terminal output height"
+  ]
+}

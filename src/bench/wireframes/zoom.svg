@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+<rect width="960" height="540" fill="#0b0f17"/>
+<g font-family="ui-monospace,SFMono-Regular,Consolas,monospace">
+<rect x="0" y="0" width="960" height="34" fill="#0f1624" stroke="#1e293b"/>
+<text x="12" y="21" font-size="12" font-weight="700" fill="#f1f5f9">Zoom (communication-community)</text>
+<rect x="442" y="7" width="164" height="20" rx="3" fill="#172554" stroke="#3b82f6"/>
+<text x="450" y="21" font-size="10" fill="#bfdbfe">CHROME 32% | STAGE 68%</text>
+<rect x="614" y="7" width="166" height="20" rx="3" fill="#1e293b" stroke="#475569"/>
+<text x="622" y="21" font-size="10" fill="#cbd5e1">INSP:RIGHT 302px</text>
+<rect x="788" y="7" width="160" height="20" rx="3" fill="#2e1065" stroke="#8b5cf6"/>
+<text x="796" y="21" font-size="10" fill="#ddd6fe">CMD:Alt+A / Alt+V…</text>
+<rect x="0" y="34" width="960" height="27" rx="3" fill="#182235" stroke="#475569" stroke-width="1.2"/><text x="6" y="49" font-size="10" font-weight="600" fill="#e2e8f0">Security Shield, View Switcher &amp; Timer</text>
+<rect x="758" y="61" width="202" height="411" rx="3" fill="#151d2e" stroke="#3b4c6b" stroke-width="1.2"/><text x="764" y="76" font-size="10" font-weight="600" fill="#cbd5e1">Collapsible Participants / …</text><text x="764" y="88" font-size="9" fill="#64748b">302x770 [DPI-collapse]</text>
+<rect x="0" y="472" width="960" height="42" rx="3" fill="#182235" stroke="#475569" stroke-width="1.2"/><text x="6" y="487" font-size="10" font-weight="600" fill="#e2e8f0">Audio, Video, Share Screen &amp; Leave Dock</text><text x="6" y="499" font-size="9" fill="#64748b">1440x79 [DPI-collapse]</text>
+<rect x="0" y="61" width="758" height="411" rx="3" fill="#0f1726" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 3"/><text x="6" y="76" font-size="10" font-weight="600" fill="#7dd3fc">Active Speaker / Gallery Video Grid</text><text x="6" y="88" font-size="9" fill="#64748b">1138x770</text>
+<rect x="854" y="478" width="91" height="24" rx="4" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.8"/>
+<text x="859" y="493" font-size="10" font-weight="700" fill="#fecaca">CTA: Share Screen …</text>
+<rect x="0" y="514" width="960" height="26" fill="#0f1624" stroke="#1e293b"/>
+<text x="12" y="531" font-size="10" fill="#94a3b8">125%: Keep bottom meeting control bar single-row by folding sec… | 150%: Pop Participants/Chat into collapsible right drawer…</text>
+</g></svg>

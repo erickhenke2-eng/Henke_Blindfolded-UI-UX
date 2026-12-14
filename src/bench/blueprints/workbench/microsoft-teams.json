@@ -1,0 +1,98 @@
+{
+  "id": "microsoft-teams",
+  "name": "Microsoft Teams",
+  "vendor": "Microsoft",
+  "mode": "workbench",
+  "archetypeId": "communication-community",
+  "archetypeName": "Communication & Community",
+  "referenceUrl": "https://www.microsoft.com/en-us/microsoft-teams/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2637,
+  "canvasRatio": 0.7363,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Universal Search & Meet/Presence Header",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.056
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 50
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "App Rail + Teams / Chats List",
+      "rect": {
+        "x": 0,
+        "y": 0.056,
+        "w": 0.22,
+        "h": 0.944
+      },
+      "typicalPx": {
+        "width": 317,
+        "height": 850
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Posts / Meeting Stage / Files Tab",
+      "rect": {
+        "x": 0.22,
+        "y": 0.056,
+        "w": 0.78,
+        "h": 0.944
+      },
+      "typicalPx": {
+        "width": 1123,
+        "height": 850
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Meet Now / New Post",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.84,
+      "y": 0.01,
+      "w": 0.14,
+      "h": 0.036
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 317
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+E / Ctrl+G",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Collapse left Chats list into narrow rail when screen sharing inside meetings.",
+    "scale150Note": "Prevent multi-tab channel header from wrapping Meet button off-screen."
+  },
+  "copyThis": [
+    "Consistent top search (`Ctrl+E`) + quick jump (`Ctrl+G`) across Chats and Teams",
+    "Single persistent left icon rail switching Activity, Chat, Teams, Calendar"
+  ],
+  "avoidThis": [
+    "Overloading top channel tabs with 10+ truncated items without overflow menu"
+  ]
+}

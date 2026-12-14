@@ -1,0 +1,114 @@
+{
+  "id": "mozilla-thunderbird",
+  "name": "Mozilla Thunderbird",
+  "vendor": "MZLA / Mozilla",
+  "mode": "workbench",
+  "archetypeId": "communication-community",
+  "archetypeName": "Communication & Community",
+  "referenceUrl": "https://www.thunderbird.net/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.4187,
+  "canvasRatio": 0.5813,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Unified Toolbar + Global Search",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.058
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 52
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Accounts & Folders Tree",
+      "rect": {
+        "x": 0,
+        "y": 0.058,
+        "w": 0.175,
+        "h": 0.942
+      },
+      "typicalPx": {
+        "width": 252,
+        "height": 848
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Message Cards / Thread List",
+      "rect": {
+        "x": 0.175,
+        "y": 0.058,
+        "w": 0.825,
+        "h": 0.4145
+      },
+      "typicalPx": {
+        "width": 1188,
+        "height": 373
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "secondary-panel",
+      "role": "secondary-panel",
+      "label": "Message Reading & Attachments Pane",
+      "rect": {
+        "x": 0.175,
+        "y": 0.4725,
+        "w": 0.825,
+        "h": 0.5275
+      },
+      "typicalPx": {
+        "width": 1188,
+        "height": 475
+      },
+      "collapsibleAtWindowsDpi": true
+    }
+  ],
+  "primaryCta": {
+    "label": "+ New Message",
+    "quadrant": "left-rail",
+    "rect": {
+      "x": 0.015,
+      "y": 0.07,
+      "w": 0.145,
+      "h": 0.044
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 252
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+K / Ctrl+N",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Supernova Cards View fits vertical 3-pane or classic horizontal split cleanly.",
+    "scale150Note": "Collapse Spaces left icon strip when viewing dense folder trees at 150% DPI."
+  },
+  "copyThis": [
+    "Primary + New Message CTA anchored cleanly at top of Folder Pane",
+    "Supernova unified toolbar with quick-filter bar above message list"
+  ],
+  "avoidThis": [
+    "Stacked legacy menu + mail toolbar + quick filter eating >28% vertical height"
+  ]
+}

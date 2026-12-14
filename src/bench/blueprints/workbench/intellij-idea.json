@@ -1,0 +1,114 @@
+{
+  "id": "intellij-idea",
+  "name": "JetBrains IntelliJ IDEA",
+  "vendor": "JetBrains",
+  "mode": "workbench",
+  "archetypeId": "ide-ai-dev",
+  "archetypeName": "IDE & AI Developer Tools",
+  "referenceUrl": "https://www.jetbrains.com/idea/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2584,
+  "canvasRatio": 0.7416,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "New UI Project, Git & Run Toolbar",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.05
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 45
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Project Tool Window",
+      "rect": {
+        "x": 0,
+        "y": 0.05,
+        "w": 0.185,
+        "h": 0.73
+      },
+      "typicalPx": {
+        "width": 266,
+        "height": 657
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Build / Test / Git Console Tool Window",
+      "rect": {
+        "x": 0,
+        "y": 0.78,
+        "w": 1,
+        "h": 0.22
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 198
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Smart Code Editor Stage",
+      "rect": {
+        "x": 0.185,
+        "y": 0.05,
+        "w": 0.815,
+        "h": 0.73
+      },
+      "typicalPx": {
+        "width": 1174,
+        "height": 657
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Run / Debug",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.78,
+      "y": 0.008,
+      "w": 0.095,
+      "h": 0.034
+    },
+    "accentRole": "status-action"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 266
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Shift+Shift",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "New UI reduces chrome perimeter; use Alt+1 and Ctrl+Shift+F12 (Hide All Windows).",
+    "scale150Note": "Compact Mode in New UI keeps toolbar height <=38px at 150% Windows DPI."
+  },
+  "copyThis": [
+    "Search Everywhere (double Shift) unifying classes, files, actions, and settings",
+    "Ctrl+Shift+F12 single shortcut to collapse all peripheral tool windows"
+  ],
+  "avoidThis": [
+    "Classic multi-border tool window bars eating >35% screen area on laptops"
+  ]
+}

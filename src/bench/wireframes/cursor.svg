@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+<rect width="960" height="540" fill="#0b0f17"/>
+<g font-family="ui-monospace,SFMono-Regular,Consolas,monospace">
+<rect x="0" y="0" width="960" height="34" fill="#0f1624" stroke="#1e293b"/>
+<text x="12" y="21" font-size="12" font-weight="700" fill="#f1f5f9">Cursor (ide-ai-dev)</text>
+<rect x="442" y="7" width="164" height="20" rx="3" fill="#172554" stroke="#3b82f6"/>
+<text x="450" y="21" font-size="10" fill="#bfdbfe">CHROME 43% | STAGE 57%</text>
+<rect x="614" y="7" width="166" height="20" rx="3" fill="#1e293b" stroke="#475569"/>
+<text x="622" y="21" font-size="10" fill="#cbd5e1">INSP:RIGHT 346px</text>
+<rect x="788" y="7" width="160" height="20" rx="3" fill="#2e1065" stroke="#8b5cf6"/>
+<text x="796" y="21" font-size="10" fill="#ddd6fe">CMD:Ctrl+L / Ctrl…</text>
+<rect x="0" y="34" width="960" height="22" rx="3" fill="#182235" stroke="#475569" stroke-width="1.2"/><text x="6" y="49" font-size="10" font-weight="600" fill="#e2e8f0">Command Center &amp; Layout Toggle Bar</text>
+<rect x="0" y="56" width="173" height="362" rx="3" fill="#151d2e" stroke="#3b4c6b" stroke-width="1.2"/><text x="6" y="71" font-size="10" font-weight="600" fill="#cbd5e1">Explorer Sidebar</text><text x="6" y="83" font-size="9" fill="#64748b">259x679 [DPI-collapse]</text>
+<rect x="730" y="56" width="230" height="362" rx="3" fill="#151d2e" stroke="#3b4c6b" stroke-width="1.2"/><text x="736" y="71" font-size="10" font-weight="600" fill="#cbd5e1">AI Agent / Composer Right Pane</text><text x="736" y="83" font-size="9" fill="#64748b">346x679 [DPI-collapse]</text>
+<rect x="0" y="418" width="960" height="96" rx="3" fill="#182235" stroke="#475569" stroke-width="1.2"/><text x="6" y="433" font-size="10" font-weight="600" fill="#e2e8f0">Integrated Terminal</text><text x="6" y="445" font-size="9" fill="#64748b">1440x180 [DPI-collapse]</text>
+<rect x="173" y="56" width="557" height="362" rx="3" fill="#0f1726" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 3"/><text x="179" y="71" font-size="10" font-weight="600" fill="#7dd3fc">Code Editor &amp; Inline Diff Stage</text><text x="179" y="83" font-size="9" fill="#64748b">835x679</text>
+<rect x="797" y="447" width="139" height="21" rx="4" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.8"/>
+<text x="802" y="462" font-size="10" font-weight="700" fill="#dbeafe">CTA: Accept / Apply</text>
+<rect x="0" y="514" width="960" height="26" fill="#0f1624" stroke="#1e293b"/>
+<text x="12" y="531" font-size="10" fill="#94a3b8">125%: Toggle left Explorer off (Ctrl+B) while keeping AI Compos… | 150%: Auto-collapse left Explorer when right AI Agent pan…</text>
+</g></svg>

@@ -1,0 +1,130 @@
+{
+  "id": "twitch-studio",
+  "name": "Twitch Studio",
+  "vendor": "Twitch / Amazon",
+  "mode": "workbench",
+  "archetypeId": "stores-launchers-streaming",
+  "archetypeName": "Stores, Launchers & Streaming",
+  "referenceUrl": "https://www.twitch.tv/broadcast/studio",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.473,
+  "canvasRatio": 0.527,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Stream Title, Bitrate Health & Go Live",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.056
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 50
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Scenes & Layers Rail",
+      "rect": {
+        "x": 0,
+        "y": 0.056,
+        "w": 0.18,
+        "h": 0.864
+      },
+      "typicalPx": {
+        "width": 259,
+        "height": 778
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Live Stream Chat & Activity Feed",
+      "rect": {
+        "x": 0.79,
+        "y": 0.056,
+        "w": 0.21,
+        "h": 0.864
+      },
+      "typicalPx": {
+        "width": 302,
+        "height": 778
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Mic, Game Audio & Stream Status Bar",
+      "rect": {
+        "x": 0,
+        "y": 0.92,
+        "w": 1,
+        "h": 0.08
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 72
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Broadcast Scene Preview Canvas",
+      "rect": {
+        "x": 0.18,
+        "y": 0.056,
+        "w": 0.61,
+        "h": 0.864
+      },
+      "typicalPx": {
+        "width": 878,
+        "height": 778
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Start Stream",
+    "quadrant": "bottom-dock",
+    "rect": {
+      "x": 0.84,
+      "y": 0.925,
+      "w": 0.145,
+      "h": 0.05
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 302
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+Shift+G",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Collapse Activity Feed above Chat at 125% DPI to preserve chat readability.",
+    "scale150Note": "Fold left Layers rail once scene layout is locked."
+  },
+  "copyThis": [
+    "Integrated live Chat + Activity Feed right rail alongside stream preview",
+    "Instant Audio Mixer meters in bottom bar without modal hops"
+  ],
+  "avoidThis": [
+    "Hiding dropped-frame / bitrate health outside main broadcast view"
+  ]
+}

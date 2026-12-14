@@ -1,0 +1,82 @@
+{
+  "id": "google-chrome",
+  "name": "Google Chrome",
+  "vendor": "Google",
+  "mode": "workbench",
+  "archetypeId": "browsers-research",
+  "archetypeName": "Browsers & Research Workspaces",
+  "referenceUrl": "https://www.google.com/chrome/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.088,
+  "canvasRatio": 0.912,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Tab Strip + Omnibox Address Chrome",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.088
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 79
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Web Content Viewport",
+      "rect": {
+        "x": 0,
+        "y": 0.088,
+        "w": 1,
+        "h": 0.912
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 821
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Omnibox / New Tab",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.14,
+      "y": 0.048,
+      "w": 0.62,
+      "h": 0.034
+    },
+    "accentRole": "high-contrast-neutral"
+  },
+  "inspector": {
+    "present": false,
+    "side": "none",
+    "widthPx": 0
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+L / Ctrl+Shift+A",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Keep Bookmarks bar hidden on non-NTP pages to keep top chrome <=80px.",
+    "scale150Note": "Auto-close optional right Side Panel when viewport width <1200px."
+  },
+  "copyThis": [
+    "Clean top chrome (<9% height) leaving >91% viewport for web applications",
+    "Ctrl+Shift+A Tab Search handles 50+ open tabs cleanly without sidebar clutter"
+  ],
+  "avoidThis": [
+    "Permanent extensions/bookmarks/sidebars pushing browser chrome past 18% height"
+  ]
+}

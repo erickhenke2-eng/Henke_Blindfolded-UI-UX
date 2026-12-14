@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+<rect width="960" height="540" fill="#0b0f17"/>
+<g font-family="ui-monospace,SFMono-Regular,Consolas,monospace">
+<rect x="0" y="0" width="960" height="34" fill="#0f1624" stroke="#1e293b"/>
+<text x="12" y="21" font-size="12" font-weight="700" fill="#f1f5f9">Miro (design-3d-visual)</text>
+<rect x="442" y="7" width="164" height="20" rx="3" fill="#172554" stroke="#3b82f6"/>
+<text x="450" y="21" font-size="10" fill="#bfdbfe">CHROME 15% | STAGE 85%</text>
+<rect x="614" y="7" width="166" height="20" rx="3" fill="#1e293b" stroke="#475569"/>
+<text x="622" y="21" font-size="10" fill="#cbd5e1">INSP:NONE</text>
+<rect x="788" y="7" width="160" height="20" rx="3" fill="#2e1065" stroke="#8b5cf6"/>
+<text x="796" y="21" font-size="10" fill="#ddd6fe">CMD:Ctrl+K / F11</text>
+<rect x="0" y="34" width="960" height="25" rx="3" fill="#182235" stroke="#475569" stroke-width="1.2"/><text x="6" y="49" font-size="10" font-weight="600" fill="#e2e8f0">Board Title, Collaborators &amp; Share Pill</text>
+<rect x="0" y="59" width="43" height="429" rx="3" fill="#151d2e" stroke="#3b4c6b" stroke-width="1.2"/><text x="6" y="74" font-size="10" font-weight="600" fill="#cbd5e1">Floatin…</text>
+<rect x="0" y="488" width="960" height="26" rx="3" fill="#182235" stroke="#475569" stroke-width="1.2"/><text x="6" y="503" font-size="10" font-weight="600" fill="#e2e8f0">Frames / Zoom Minimap Corner Pills</text>
+<rect x="43" y="59" width="917" height="429" rx="3" fill="#0f1726" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 3"/><text x="49" y="74" font-size="10" font-weight="600" fill="#7dd3fc">Infinite Multiplayer Whiteboard</text><text x="49" y="86" font-size="9" fill="#64748b">1375x804</text>
+<rect x="854" y="38" width="91" height="17" rx="4" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.8"/>
+<text x="859" y="51" font-size="10" font-weight="700" fill="#dbeafe">CTA: Share</text>
+<rect x="0" y="514" width="960" height="26" fill="#0f1624" stroke="#1e293b"/>
+<text x="12" y="531" font-size="10" fill="#94a3b8">125%: Floating corner islands keep &gt;88% of viewport open for co… | 150%: Prevent bottom-left Frames bar and bottom-right Zoo…</text>
+</g></svg>

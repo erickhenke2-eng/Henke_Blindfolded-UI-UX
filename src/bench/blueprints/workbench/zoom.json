@@ -1,0 +1,114 @@
+{
+  "id": "zoom",
+  "name": "Zoom",
+  "vendor": "Zoom Video Communications",
+  "mode": "workbench",
+  "archetypeId": "communication-community",
+  "archetypeName": "Communication & Community",
+  "referenceUrl": "https://zoom.us/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.3238,
+  "canvasRatio": 0.6762,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Security Shield, View Switcher & Timer",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.056
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 50
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Collapsible Participants / Chat Drawer",
+      "rect": {
+        "x": 0.79,
+        "y": 0.056,
+        "w": 0.21,
+        "h": 0.856
+      },
+      "typicalPx": {
+        "width": 302,
+        "height": 770
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Audio, Video, Share Screen & Leave Dock",
+      "rect": {
+        "x": 0,
+        "y": 0.912,
+        "w": 1,
+        "h": 0.088
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 79
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Active Speaker / Gallery Video Grid",
+      "rect": {
+        "x": 0,
+        "y": 0.056,
+        "w": 0.79,
+        "h": 0.856
+      },
+      "typicalPx": {
+        "width": 1138,
+        "height": 770
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Share Screen / Leave",
+    "quadrant": "bottom-dock",
+    "rect": {
+      "x": 0.89,
+      "y": 0.925,
+      "w": 0.095,
+      "h": 0.05
+    },
+    "accentRole": "record-danger"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 302
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Alt+A / Alt+V / Alt+S",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Keep bottom meeting control bar single-row by folding secondary apps into More.",
+    "scale150Note": "Pop Participants/Chat into collapsible right drawer rather than floating over video."
+  },
+  "copyThis": [
+    "Dedicated bottom action bar anchoring Mute, Video, Share Screen (green), and Leave (red)",
+    "Instant Alt+A / Alt+V muscle-memory shortcuts during live calls"
+  ],
+  "avoidThis": [
+    "Floating chat/participant windows obscuring active shared screen or speaker"
+  ]
+}

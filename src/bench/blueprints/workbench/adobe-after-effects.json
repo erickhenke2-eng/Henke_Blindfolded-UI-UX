@@ -1,0 +1,130 @@
+{
+  "id": "adobe-after-effects",
+  "name": "Adobe After Effects",
+  "vendor": "Adobe",
+  "mode": "workbench",
+  "archetypeId": "video-nle-vfx",
+  "archetypeName": "Video NLE & VFX",
+  "referenceUrl": "https://www.adobe.com/products/aftereffects.html",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.4073,
+  "canvasRatio": 0.5927,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Transform & Layer Tool Strip",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.06
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 54
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Project Assets & Effect Controls",
+      "rect": {
+        "x": 0,
+        "y": 0.06,
+        "w": 0.19,
+        "h": 0.59
+      },
+      "typicalPx": {
+        "width": 274,
+        "height": 531
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Properties & Preview Inspector",
+      "rect": {
+        "x": 0.8,
+        "y": 0.06,
+        "w": 0.2,
+        "h": 0.59
+      },
+      "typicalPx": {
+        "width": 288,
+        "height": 531
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Layer Stack + Keyframe Graph Editor",
+      "rect": {
+        "x": 0,
+        "y": 0.65,
+        "w": 1,
+        "h": 0.35
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 315
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Composition Viewport",
+      "rect": {
+        "x": 0.19,
+        "y": 0.06,
+        "w": 0.61,
+        "h": 0.59
+      },
+      "typicalPx": {
+        "width": 878,
+        "height": 531
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Add to Render Queue",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.84,
+      "y": 0.011,
+      "w": 0.145,
+      "h": 0.038
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 288
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+K / U / P",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Collapse right Properties accordion groups except active transform/effect.",
+    "scale150Note": "Toggle Effect Controls & Project tabs inside shared left pane at 150% DPI."
+  },
+  "copyThis": [
+    "Shortcut-driven property reveal (P/S/R/T/U) directly inside timeline rows",
+    "Unified Graph Editor toggle keeping easing curves anchored under layer stack"
+  ],
+  "avoidThis": [
+    "Overloading right dock with 6 stacked micro-panels below 800px height"
+  ]
+}

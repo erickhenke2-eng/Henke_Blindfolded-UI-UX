@@ -1,0 +1,114 @@
+{
+  "id": "stripe-dashboard",
+  "name": "Stripe Dashboard",
+  "vendor": "Stripe",
+  "mode": "workbench",
+  "archetypeId": "monitoring-finance-dashboards",
+  "archetypeName": "Monitoring, Finance & System Dashboards",
+  "referenceUrl": "https://dashboard.stripe.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.4194,
+  "canvasRatio": 0.5806,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Command Search, Test-Mode Pill & Quick Actions",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.056
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 50
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Payments, Customers & Billing Rail",
+      "rect": {
+        "x": 0,
+        "y": 0.056,
+        "w": 0.175,
+        "h": 0.944
+      },
+      "typicalPx": {
+        "width": 252,
+        "height": 850
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Contextual Transaction / API Event Drawer",
+      "rect": {
+        "x": 0.79,
+        "y": 0.056,
+        "w": 0.21,
+        "h": 0.944
+      },
+      "typicalPx": {
+        "width": 302,
+        "height": 850
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Revenue Metrics & Ledger Table Stage",
+      "rect": {
+        "x": 0.175,
+        "y": 0.056,
+        "w": 0.615,
+        "h": 0.944
+      },
+      "typicalPx": {
+        "width": 886,
+        "height": 850
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "+ Create Payment",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.855,
+      "y": 0.01,
+      "w": 0.13,
+      "h": 0.036
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 302
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "/ (Search)",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Keep right Developer/Workbench bottom drawer collapsed until inspecting webhooks.",
+    "scale150Note": "Right-align tabular currency columns and collapse secondary table tags at 150% DPI."
+  },
+  "copyThis": [
+    "Unmistakable Test Mode banner contrast preventing live vs sandbox confusion",
+    "Tabular currency numerals + clean slide-over inspection without losing table scroll"
+  ],
+  "avoidThis": [
+    "Wrapping monetary amounts or truncating invoice IDs on 1280px screens"
+  ]
+}

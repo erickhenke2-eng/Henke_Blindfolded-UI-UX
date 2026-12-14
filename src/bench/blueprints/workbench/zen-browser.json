@@ -1,0 +1,98 @@
+{
+  "id": "zen-browser",
+  "name": "Zen Browser",
+  "vendor": "Zen Browser",
+  "mode": "workbench",
+  "archetypeId": "browsers-research",
+  "archetypeName": "Browsers & Research Workspaces",
+  "referenceUrl": "https://zen-browser.app/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.1677,
+  "canvasRatio": 0.8323,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Compact Borderless Top Edge",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.015
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 14
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Compact / Expanded Vertical Tab Rail",
+      "rect": {
+        "x": 0,
+        "y": 0.015,
+        "w": 0.155,
+        "h": 0.985
+      },
+      "typicalPx": {
+        "width": 223,
+        "height": 887
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Calm Split-View Web Stage",
+      "rect": {
+        "x": 0.155,
+        "y": 0.015,
+        "w": 0.845,
+        "h": 0.985
+      },
+      "typicalPx": {
+        "width": 1217,
+        "height": 887
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "URL / Command (Ctrl+L)",
+    "quadrant": "left-rail",
+    "rect": {
+      "x": 0.012,
+      "y": 0.032,
+      "w": 0.13,
+      "h": 0.038
+    },
+    "accentRole": "high-contrast-neutral"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 223
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+Alt+C / Ctrl+L",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Compact mode auto-hides sidebar into hover-reveal edge at 125% DPI.",
+    "scale150Note": "Ensure Compact sidebar hover trigger has >=8px edge target so it stays reachable."
+  },
+  "copyThis": [
+    "Compact Mode collapses entire browser chrome leaving ~98% pure web canvas",
+    "Clean Workspaces & Split View controls integrated inside vertical sidebar"
+  ],
+  "avoidThis": [
+    "Tiny 2px hover-reveal zones that miss cursor clicks on Windows multi-monitor setups"
+  ]
+}

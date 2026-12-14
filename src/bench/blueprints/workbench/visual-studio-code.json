@@ -1,0 +1,114 @@
+{
+  "id": "visual-studio-code",
+  "name": "Visual Studio Code",
+  "vendor": "Microsoft",
+  "mode": "workbench",
+  "archetypeId": "ide-ai-dev",
+  "archetypeName": "IDE & AI Developer Tools",
+  "referenceUrl": "https://code.visualstudio.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2631,
+  "canvasRatio": 0.7369,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Command Center Title Bar",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.046
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 41
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Activity Bar + Explorer Sidebar",
+      "rect": {
+        "x": 0,
+        "y": 0.046,
+        "w": 0.195,
+        "h": 0.734
+      },
+      "typicalPx": {
+        "width": 281,
+        "height": 661
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Integrated Terminal / Problems Panel",
+      "rect": {
+        "x": 0,
+        "y": 0.78,
+        "w": 1,
+        "h": 0.22
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 198
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Split Tabbed Code Editor",
+      "rect": {
+        "x": 0.195,
+        "y": 0.046,
+        "w": 0.805,
+        "h": 0.734
+      },
+      "typicalPx": {
+        "width": 1159,
+        "height": 661
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Run / Debug",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.87,
+      "y": 0.008,
+      "w": 0.11,
+      "h": 0.032
+    },
+    "accentRole": "status-action"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 281
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+Shift+P / Ctrl+P",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Collapse Explorer (Ctrl+B) and Terminal (Ctrl+`) cleanly at 125% Windows DPI.",
+    "scale150Note": "Move Activity Bar to top of sidebar and limit split editors to 1 pane at 150% DPI."
+  },
+  "copyThis": [
+    "Universal Command Palette (Ctrl+Shift+P) + centered Quick Open bar in title chrome",
+    "Single-keystroke panel toggles (Ctrl+B, Ctrl+J) preserving >=70% editor canvas"
+  ],
+  "avoidThis": [
+    "Opening both Primary Sidebar, Secondary Sidebar, and Bottom Panel on 768p laptops"
+  ]
+}

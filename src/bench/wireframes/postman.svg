@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+<rect width="960" height="540" fill="#0b0f17"/>
+<g font-family="ui-monospace,SFMono-Regular,Consolas,monospace">
+<rect x="0" y="0" width="960" height="34" fill="#0f1624" stroke="#1e293b"/>
+<text x="12" y="21" font-size="12" font-weight="700" fill="#f1f5f9">Postman (ide-ai-dev)</text>
+<rect x="442" y="7" width="164" height="20" rx="3" fill="#172554" stroke="#3b82f6"/>
+<text x="450" y="21" font-size="10" fill="#bfdbfe">CHROME 41% | STAGE 59%</text>
+<rect x="614" y="7" width="166" height="20" rx="3" fill="#1e293b" stroke="#475569"/>
+<text x="622" y="21" font-size="10" fill="#cbd5e1">INSP:LEFT 288px</text>
+<rect x="788" y="7" width="160" height="20" rx="3" fill="#2e1065" stroke="#8b5cf6"/>
+<text x="796" y="21" font-size="10" fill="#ddd6fe">CMD:Ctrl+K / Ctrl…</text>
+<rect x="0" y="34" width="960" height="29" rx="3" fill="#182235" stroke="#475569" stroke-width="1.2"/><text x="6" y="49" font-size="10" font-weight="600" fill="#e2e8f0">Workspace Header &amp; Search Bar</text><text x="6" y="61" font-size="9" fill="#64748b">1440x54</text>
+<rect x="0" y="63" width="192" height="451" rx="3" fill="#151d2e" stroke="#3b4c6b" stroke-width="1.2"/><text x="6" y="78" font-size="10" font-weight="600" fill="#cbd5e1">Collections &amp; Environments…</text><text x="6" y="90" font-size="9" fill="#64748b">288x846 [DPI-collapse]</text>
+<rect x="192" y="63" width="768" height="235" rx="3" fill="#0f1726" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 3"/><text x="198" y="78" font-size="10" font-weight="600" fill="#7dd3fc">Request Builder (URL + Params/Headers/Body)</text><text x="198" y="90" font-size="9" fill="#64748b">1152x440</text>
+<rect x="192" y="297" width="768" height="217" rx="3" fill="#131b2b" stroke="#334155" stroke-width="1.2"/><text x="198" y="312" font-size="10" font-weight="600" fill="#94a3b8">Response Body &amp; Status Inspector</text><text x="198" y="324" font-size="9" fill="#64748b">1152x406 [DPI-collapse]</text>
+<rect x="816" y="84" width="106" height="24" rx="4" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.8"/>
+<text x="821" y="99" font-size="10" font-weight="700" fill="#dbeafe">CTA: Send</text>
+<rect x="0" y="514" width="960" height="26" fill="#0f1624" stroke="#1e293b"/>
+<text x="12" y="531" font-size="10" fill="#94a3b8">125%: Collapse Collections sidebar (Ctrl+\) when inspecting lar… | 150%: Auto-collapse right code-snippet drawer at 150% DPI…</text>
+</g></svg>

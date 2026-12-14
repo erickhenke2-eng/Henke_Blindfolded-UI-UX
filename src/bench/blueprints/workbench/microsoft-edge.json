@@ -1,0 +1,98 @@
+{
+  "id": "microsoft-edge",
+  "name": "Microsoft Edge",
+  "vendor": "Microsoft",
+  "mode": "workbench",
+  "archetypeId": "browsers-research",
+  "archetypeName": "Browsers & Research Workspaces",
+  "referenceUrl": "https://www.microsoft.com/edge",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2248,
+  "canvasRatio": 0.7752,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Tabs / Address Bar",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.088
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 79
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Optional Vertical Tabs Rail",
+      "rect": {
+        "x": 0,
+        "y": 0.088,
+        "w": 0.15,
+        "h": 0.912
+      },
+      "typicalPx": {
+        "width": 216,
+        "height": 821
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Web Content Viewport",
+      "rect": {
+        "x": 0.15,
+        "y": 0.088,
+        "w": 0.85,
+        "h": 0.912
+      },
+      "typicalPx": {
+        "width": 1224,
+        "height": 821
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Address / Workspaces",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.2,
+      "y": 0.048,
+      "w": 0.56,
+      "h": 0.034
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 216
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+Shift+, / Ctrl+L",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Collapse Vertical Tabs to slim 48px icon strip and hide right Copilot rail by default.",
+    "scale150Note": "Avoid enabling both Vertical Tabs AND persistent right Sidebar on 150% DPI laptops."
+  },
+  "copyThis": [
+    "Hover-expandable slim Vertical Tabs icon rail saving horizontal space",
+    "Ctrl+Shift+, quick toggle between horizontal and vertical tab orientation"
+  ],
+  "avoidThis": [
+    "Forcing promotional shopping/AI sidebars open beside narrow vertical tabs"
+  ]
+}

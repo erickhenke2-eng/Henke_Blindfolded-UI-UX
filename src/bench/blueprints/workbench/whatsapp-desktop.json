@@ -1,0 +1,98 @@
+{
+  "id": "whatsapp-desktop",
+  "name": "WhatsApp Desktop",
+  "vendor": "Meta",
+  "mode": "workbench",
+  "archetypeId": "communication-community",
+  "archetypeName": "Communication & Community",
+  "referenceUrl": "https://www.whatsapp.com/download",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2905,
+  "canvasRatio": 0.7095,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Contact Header & Video/Voice Call Strip",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.054
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 49
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Filterable Chats List",
+      "rect": {
+        "x": 0,
+        "y": 0.054,
+        "w": 0.25,
+        "h": 0.946
+      },
+      "typicalPx": {
+        "width": 360,
+        "height": 851
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Conversation Thread & Composer",
+      "rect": {
+        "x": 0.25,
+        "y": 0.054,
+        "w": 0.75,
+        "h": 0.946
+      },
+      "typicalPx": {
+        "width": 1080,
+        "height": 851
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Send / Voice Note",
+    "quadrant": "bottom-dock",
+    "rect": {
+      "x": 0.94,
+      "y": 0.925,
+      "w": 0.045,
+      "h": 0.05
+    },
+    "accentRole": "status-action"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 360
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+F / Ctrl+N",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Contact Info right drawer slides over or stays collapsed until header click.",
+    "scale150Note": "Maintain >=44px chat list row height with legible unread counters."
+  },
+  "copyThis": [
+    "High-contrast green accent reserved strictly for unread badges and Send/Voice CTA",
+    "Simple 2-column chat architecture with zero chrome clutter"
+  ],
+  "avoidThis": [
+    "Detaching call controls into hidden menus during active audio/video calls"
+  ]
+}

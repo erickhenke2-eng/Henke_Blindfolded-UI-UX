@@ -1,0 +1,114 @@
+{
+  "id": "cloudflare-dashboard",
+  "name": "Cloudflare Dashboard",
+  "vendor": "Cloudflare",
+  "mode": "workbench",
+  "archetypeId": "monitoring-finance-dashboards",
+  "archetypeName": "Monitoring, Finance & System Dashboards",
+  "referenceUrl": "https://dash.cloudflare.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.4194,
+  "canvasRatio": 0.5806,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Account Selector, Quick Search & Support",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.056
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 50
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Zone Navigation (DNS / Security / Workers)",
+      "rect": {
+        "x": 0,
+        "y": 0.056,
+        "w": 0.185,
+        "h": 0.944
+      },
+      "typicalPx": {
+        "width": 266,
+        "height": 850
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Quick Actions & API Reference Card",
+      "rect": {
+        "x": 0.8,
+        "y": 0.056,
+        "w": 0.2,
+        "h": 0.944
+      },
+      "typicalPx": {
+        "width": 288,
+        "height": 850
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Traffic Telemetry & DNS Record Stage",
+      "rect": {
+        "x": 0.185,
+        "y": 0.056,
+        "w": 0.615,
+        "h": 0.944
+      },
+      "typicalPx": {
+        "width": 886,
+        "height": 850
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Add Record / Deploy",
+    "quadrant": "center-stage",
+    "rect": {
+      "x": 0.63,
+      "y": 0.18,
+      "w": 0.145,
+      "h": 0.048
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 288
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+K",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Collapse left zone menu into icon rail on narrow viewports.",
+    "scale150Note": "Hide right Quick Actions helper card below 1150px logical width."
+  },
+  "copyThis": [
+    "Clear contextual left sidebar scoped strictly to selected domain/zone",
+    "Explicit inline Purge Cache / Under Attack quick-action controls"
+  ],
+  "avoidThis": [
+    "Mixing global account billing links with per-zone DNS controls in one flat list"
+  ]
+}

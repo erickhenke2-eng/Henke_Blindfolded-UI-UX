@@ -1,0 +1,114 @@
+{
+  "id": "apple-motion",
+  "name": "Apple Motion",
+  "vendor": "Apple",
+  "mode": "workbench",
+  "archetypeId": "video-nle-vfx",
+  "archetypeName": "Video NLE & VFX",
+  "referenceUrl": "https://www.apple.com/final-cut-pro/motion/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2982,
+  "canvasRatio": 0.7018,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Project Toolbar & Top-Right Share CTA",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.056
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 50
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Left Inspector + Layers / Library",
+      "rect": {
+        "x": 0,
+        "y": 0.056,
+        "w": 0.22,
+        "h": 0.664
+      },
+      "typicalPx": {
+        "width": 317,
+        "height": 598
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Keyframe Timing & Behavior Timeline",
+      "rect": {
+        "x": 0,
+        "y": 0.72,
+        "w": 1,
+        "h": 0.28
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 252
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "3D Compositing Canvas",
+      "rect": {
+        "x": 0.22,
+        "y": 0.056,
+        "w": 0.78,
+        "h": 0.664
+      },
+      "typicalPx": {
+        "width": 1123,
+        "height": 598
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Share / Publish",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.875,
+      "y": 0.01,
+      "w": 0.11,
+      "h": 0.038
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 317
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "F1 / F2 / F3",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Toggle F2 Library drawer off once behaviors/generators are dropped onto canvas.",
+    "scale150Note": "Collapse Timing Pane (F6) during spatial layout to preserve 3D canvas visibility."
+  },
+  "copyThis": [
+    "Unified left Inspector + Layers stack keeping right side completely open for canvas",
+    "Deterministic F1-F7 drawer toggles for small screens"
+  ],
+  "avoidThis": [
+    "Stacking both Library and Inspector side-by-side permanently on <=1366px screens"
+  ]
+}

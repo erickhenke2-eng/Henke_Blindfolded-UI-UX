@@ -1,0 +1,130 @@
+{
+  "id": "capcut-desktop",
+  "name": "CapCut Desktop",
+  "vendor": "ByteDance",
+  "mode": "workbench",
+  "archetypeId": "video-nle-vfx",
+  "archetypeName": "Video NLE & VFX",
+  "referenceUrl": "https://www.capcut.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.4536,
+  "canvasRatio": 0.5464,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Project Header & Top-Right Export",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.058
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 52
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Media / Text / Effects Asset Shelf",
+      "rect": {
+        "x": 0,
+        "y": 0.058,
+        "w": 0.24,
+        "h": 0.602
+      },
+      "typicalPx": {
+        "width": 346,
+        "height": 542
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Details / Transform / Speed Inspector",
+      "rect": {
+        "x": 0.78,
+        "y": 0.058,
+        "w": 0.22,
+        "h": 0.602
+      },
+      "typicalPx": {
+        "width": 317,
+        "height": 542
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Multi-Track Auto-Magnetic Timeline",
+      "rect": {
+        "x": 0,
+        "y": 0.66,
+        "w": 1,
+        "h": 0.34
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 306
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Player Preview Canvas",
+      "rect": {
+        "x": 0.24,
+        "y": 0.058,
+        "w": 0.54,
+        "h": 0.602
+      },
+      "typicalPx": {
+        "width": 778,
+        "height": 542
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Export",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.88,
+      "y": 0.01,
+      "w": 0.105,
+      "h": 0.038
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 317
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+E / Ctrl+B",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Collapse Asset Shelf category labels to icons at 125% Windows scaling.",
+    "scale150Note": "Hide Details Inspector when no clip is selected so Player canvas remains readable."
+  },
+  "copyThis": [
+    "High-contrast cyan/blue top-right Export CTA immediately visible on first squint",
+    "Clean 4-quadrant NLE grid with readable icon+label asset shelf"
+  ],
+  "avoidThis": [
+    "Promotional upsell badges crowding timeline zoom and snap controls"
+  ]
+}

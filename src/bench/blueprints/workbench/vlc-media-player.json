@@ -1,0 +1,98 @@
+{
+  "id": "vlc-media-player",
+  "name": "VLC Media Player",
+  "vendor": "VideoLAN",
+  "mode": "workbench",
+  "archetypeId": "stores-launchers-streaming",
+  "archetypeName": "Stores, Launchers & Streaming",
+  "referenceUrl": "https://www.videolan.org/vlc/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.135,
+  "canvasRatio": 0.865,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Minimal Playback & Subtitle Menu",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.045
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 41
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Timeline Scrubber & Transport Controls",
+      "rect": {
+        "x": 0,
+        "y": 0.91,
+        "w": 1,
+        "h": 0.09
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 81
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "100%-Clean Video Playback Viewport",
+      "rect": {
+        "x": 0,
+        "y": 0.045,
+        "w": 1,
+        "h": 0.865
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 779
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Play / Pause",
+    "quadrant": "bottom-dock",
+    "rect": {
+      "x": 0.02,
+      "y": 0.93,
+      "w": 0.06,
+      "h": 0.045
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": false,
+    "side": "none",
+    "widthPx": 0
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Space / Ctrl+L",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Playlist stays hidden (`Ctrl+L`) during video playback.",
+    "scale150Note": "Scrubber and volume slider keep >=32px hit height at 150% DPI."
+  },
+  "copyThis": [
+    "Maximum >86% video stage ratio with zero side chrome during playback",
+    "Predictable bottom-left Play/Skip + full-width timeline scrubber"
+  ],
+  "avoidThis": [
+    "Overlaying persistent recommendation cards on paused video frames"
+  ]
+}

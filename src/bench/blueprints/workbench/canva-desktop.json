@@ -1,0 +1,98 @@
+{
+  "id": "canva-desktop",
+  "name": "Canva Desktop",
+  "vendor": "Canva",
+  "mode": "workbench",
+  "archetypeId": "design-3d-visual",
+  "archetypeName": "Design, 3D & Visual Canvas",
+  "referenceUrl": "https://www.canva.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2668,
+  "canvasRatio": 0.7332,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Brand Header, Undo & Top-Right Share/Export",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.06
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 54
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Icon Rail + Slide-out Template Drawer",
+      "rect": {
+        "x": 0,
+        "y": 0.06,
+        "w": 0.22,
+        "h": 0.94
+      },
+      "typicalPx": {
+        "width": 317,
+        "height": 846
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Centered Page Canvas + Contextual Floating Toolbar",
+      "rect": {
+        "x": 0.22,
+        "y": 0.06,
+        "w": 0.78,
+        "h": 0.94
+      },
+      "typicalPx": {
+        "width": 1123,
+        "height": 846
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Share / Download",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.865,
+      "y": 0.01,
+      "w": 0.12,
+      "h": 0.04
+    },
+    "accentRole": "high-contrast-neutral"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 317
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+K / /",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Collapse template drawer to thin 64px icon rail once elements are placed.",
+    "scale150Note": "Keep contextual top-of-canvas format bar from wrapping onto 2 rows at 150% DPI."
+  },
+  "copyThis": [
+    "Clean 2-tier left rail (icon bar + collapsible drawer) leaving right edge 100% open",
+    "Contextual selection bar appears above canvas only when an object is selected"
+  ],
+  "avoidThis": [
+    "Showing 40 formatting controls permanently when nothing is selected on canvas"
+  ]
+}

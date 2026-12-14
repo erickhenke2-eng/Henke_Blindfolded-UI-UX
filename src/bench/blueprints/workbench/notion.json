@@ -1,0 +1,98 @@
+{
+  "id": "notion",
+  "name": "Notion",
+  "vendor": "Notion Labs",
+  "mode": "workbench",
+  "archetypeId": "productivity-apple-hig",
+  "archetypeName": "Productivity & Apple HIG Precision",
+  "referenceUrl": "https://www.notion.so/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2115,
+  "canvasRatio": 0.7885,
+  "densityMode": "editorial",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Breadcrumbs, Share & Page Menu",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.05
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 45
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Collapsible Page Tree Sidebar",
+      "rect": {
+        "x": 0,
+        "y": 0.05,
+        "w": 0.17,
+        "h": 0.95
+      },
+      "typicalPx": {
+        "width": 245,
+        "height": 855
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Centered 720px Reading & Block Corridor",
+      "rect": {
+        "x": 0.17,
+        "y": 0.05,
+        "w": 0.83,
+        "h": 0.95
+      },
+      "typicalPx": {
+        "width": 1195,
+        "height": 855
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Share / Publish",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.87,
+      "y": 0.008,
+      "w": 0.115,
+      "h": 0.034
+    },
+    "accentRole": "high-contrast-neutral"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 245
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+P / /",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Auto-collapse left sidebar below 1100px effective width to keep 720px page centered.",
+    "scale150Note": "Maintain comfortable editorial line length (60-72ch) via Full Width toggle."
+  },
+  "copyThis": [
+    "Generous centered reading corridor with zero persistent right-side inspector noise",
+    "Inline `/` slash command menu keeps block creation inside the text cursor"
+  ],
+  "avoidThis": [
+    "Permanent formatting toolbars cluttering document top chrome"
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "signal-desktop",
+  "name": "Signal Desktop",
+  "vendor": "Signal Foundation",
+  "mode": "workbench",
+  "archetypeId": "communication-community",
+  "archetypeName": "Communication & Community",
+  "referenceUrl": "https://signal.org/download/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2795,
+  "canvasRatio": 0.7205,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Verified Contact Header & Call Strip",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.052
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 47
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Encrypted Conversations List",
+      "rect": {
+        "x": 0,
+        "y": 0.052,
+        "w": 0.24,
+        "h": 0.948
+      },
+      "typicalPx": {
+        "width": 346,
+        "height": 853
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Clean Message Stream & Composer",
+      "rect": {
+        "x": 0.24,
+        "y": 0.052,
+        "w": 0.76,
+        "h": 0.948
+      },
+      "typicalPx": {
+        "width": 1094,
+        "height": 853
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Send Message",
+    "quadrant": "bottom-dock",
+    "rect": {
+      "x": 0.935,
+      "y": 0.925,
+      "w": 0.05,
+      "h": 0.05
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 345
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+F / Ctrl+N",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Compact 2-pane layout yields >75% area to message thread.",
+    "scale150Note": "Ensure composer attachment & emoji buttons keep >=32px hit targets."
+  },
+  "copyThis": [
+    "Distraction-free 2-column chat with zero promotional banners or upsells",
+    "Clear safety-number verification badges inside header inspector"
+  ],
+  "avoidThis": [
+    "Cluttering left chat list with unrequested stories or discovery tabs"
+  ]
+}

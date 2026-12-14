@@ -1,0 +1,98 @@
+{
+  "id": "creative-studio-showreel",
+  "name": "Creative Studio Showreel",
+  "vendor": "Showcase Gallery (motionsites.ai / godly.website)",
+  "mode": "showcase",
+  "archetypeId": "showcase-kinetic-hero",
+  "archetypeName": "Showcase: Kinetic Dark Hero & Showreel",
+  "referenceUrl": "https://godly.website/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.28,
+  "canvasRatio": 0.72,
+  "densityMode": "editorial",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Minimal Studio Mark + Work / Contact",
+      "rect": {
+        "x": 0.04,
+        "y": 0.025,
+        "w": 0.92,
+        "h": 0.055
+      },
+      "typicalPx": {
+        "width": 1325,
+        "height": 50
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "hero-stage",
+      "role": "hero-stage",
+      "label": "Full-Bleed 16:9 Showreel Video Canvas",
+      "rect": {
+        "x": 0.04,
+        "y": 0.1,
+        "w": 0.92,
+        "h": 0.62
+      },
+      "typicalPx": {
+        "width": 1325,
+        "height": 558
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "reading-corridor",
+      "role": "reading-corridor",
+      "label": "Studio Manifesto Statement + Reel Credits",
+      "rect": {
+        "x": 0.04,
+        "y": 0.75,
+        "w": 0.64,
+        "h": 0.21
+      },
+      "typicalPx": {
+        "width": 922,
+        "height": 189
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Book a Project",
+    "quadrant": "bottom-dock",
+    "rect": {
+      "x": 0.76,
+      "y": 0.78,
+      "w": 0.19,
+      "h": 0.065
+    },
+    "accentRole": "high-contrast-neutral"
+  },
+  "inspector": {
+    "present": false,
+    "side": "none",
+    "widthPx": 0
+  },
+  "commandSearch": {
+    "present": false,
+    "shortcut": "Space (Play/Mute)",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Maintain 16:9 aspect constraint on showreel container so manifesto stays visible at fold.",
+    "scale150Note": "Keep video sound/play toggle >=40px in bottom-left corner of reel."
+  },
+  "copyThis": [
+    "Unobstructed showreel canvas framed cleanly above fold with zero modal popups",
+    "Minimal 3-link header keeps visual focus 100% on craft portfolio"
+  ],
+  "avoidThis": [
+    "Tiny custom cursor trails lagging pointer input or hiding click feedback"
+  ]
+}

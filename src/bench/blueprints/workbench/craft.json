@@ -1,0 +1,114 @@
+{
+  "id": "craft",
+  "name": "Craft",
+  "vendor": "Luki Labs",
+  "mode": "workbench",
+  "archetypeId": "productivity-apple-hig",
+  "archetypeName": "Productivity & Apple HIG Precision",
+  "referenceUrl": "https://www.craft.do/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.3885,
+  "canvasRatio": 0.6115,
+  "densityMode": "editorial",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Document Path & Share Header",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.052
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 47
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Spaces & Document Folders",
+      "rect": {
+        "x": 0,
+        "y": 0.052,
+        "w": 0.175,
+        "h": 0.948
+      },
+      "typicalPx": {
+        "width": 252,
+        "height": 853
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Contextual Card Style Inspector",
+      "rect": {
+        "x": 0.82,
+        "y": 0.052,
+        "w": 0.18,
+        "h": 0.948
+      },
+      "typicalPx": {
+        "width": 259,
+        "height": 853
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Tactile Document & Card Canvas",
+      "rect": {
+        "x": 0.175,
+        "y": 0.052,
+        "w": 0.645,
+        "h": 0.948
+      },
+      "typicalPx": {
+        "width": 929,
+        "height": 853
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Share / Export",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.875,
+      "y": 0.009,
+      "w": 0.11,
+      "h": 0.036
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 259
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Cmd+O / Cmd+K",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Toggle right Style Inspector off during pure writing.",
+    "scale150Note": "Collapse left Folders rail automatically on narrow windows."
+  },
+  "copyThis": [
+    "Apple-HIG-grade card nesting and tactile typography hierarchy",
+    "Contextual right Style panel updates immediately to block type"
+  ],
+  "avoidThis": [
+    "Mixing dense spreadsheet chrome inside an editorial writing surface"
+  ]
+}

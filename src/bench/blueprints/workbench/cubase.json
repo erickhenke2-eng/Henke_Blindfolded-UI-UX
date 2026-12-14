@@ -1,0 +1,131 @@
+{
+  "id": "cubase",
+  "name": "Cubase",
+  "vendor": "Steinberg",
+  "mode": "workbench",
+  "archetypeId": "daw-audio",
+  "archetypeName": "DAW & Audio Production",
+  "referenceUrl": "https://www.steinberg.net/cubase/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.3792,
+  "canvasRatio": 0.6208,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Project Toolbar & Quantize Strip",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.068
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 61
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Left Zone Track Inspector",
+      "rect": {
+        "x": 0,
+        "y": 0.068,
+        "w": 0.175,
+        "h": 0.712
+      },
+      "typicalPx": {
+        "width": 252,
+        "height": 641
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Right Zone MediaBay / VST Rack",
+      "rect": {
+        "x": 0.84,
+        "y": 0.068,
+        "w": 0.16,
+        "h": 0.712
+      },
+      "typicalPx": {
+        "width": 230,
+        "height": 641
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Lower Zone MixConsole / Key Editor",
+      "rect": {
+        "x": 0,
+        "y": 0.78,
+        "w": 1,
+        "h": 0.22
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 198
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Project Arrangement Zone",
+      "rect": {
+        "x": 0.175,
+        "y": 0.068,
+        "w": 0.665,
+        "h": 0.712
+      },
+      "typicalPx": {
+        "width": 958,
+        "height": 641
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Export Audio Mixdown",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.84,
+      "y": 0.014,
+      "w": 0.145,
+      "h": 0.042
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 252
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+Alt+L/R/B",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Toggle Right Zone MediaBay off during mixing to preserve center arrangement width.",
+    "scale150Note": "Restrict active Zones to Left Inspector OR Lower MixConsole at 150% DPI."
+  },
+  "copyThis": [
+    "Single-window 4-Zone layout (Left, Right, Lower, Center) with independent toggle pills",
+    "Lower Zone inline Key Editor keeps project context visible above"
+  ],
+  "avoidThis": [
+    "Opening Left, Right, and Lower zones simultaneously on <=1366px displays",
+    "Exceeding 40% chrome budget when all Inspector accordions are expanded"
+  ]
+}

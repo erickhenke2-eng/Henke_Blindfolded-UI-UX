@@ -1,0 +1,98 @@
+{
+  "id": "todoist",
+  "name": "Todoist",
+  "vendor": "Doist",
+  "mode": "workbench",
+  "archetypeId": "productivity-apple-hig",
+  "archetypeName": "Productivity & Apple HIG Precision",
+  "referenceUrl": "https://todoist.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2258,
+  "canvasRatio": 0.7742,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "View Options & Project Header",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.05
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 45
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Inbox / Today / Projects Rail",
+      "rect": {
+        "x": 0,
+        "y": 0.05,
+        "w": 0.185,
+        "h": 0.95
+      },
+      "typicalPx": {
+        "width": 266,
+        "height": 855
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Clean Task List / Board Stage",
+      "rect": {
+        "x": 0.185,
+        "y": 0.05,
+        "w": 0.815,
+        "h": 0.95
+      },
+      "typicalPx": {
+        "width": 1174,
+        "height": 855
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Add Task (Q)",
+    "quadrant": "left-rail",
+    "rect": {
+      "x": 0.014,
+      "y": 0.072,
+      "w": 0.155,
+      "h": 0.044
+    },
+    "accentRole": "record-danger"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 266
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Q / Ctrl+K",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Collapse left project sidebar (`M`) when reviewing Today list on 125% laptops.",
+    "scale150Note": "Keep natural-language quick-add modal responsive within 720p viewport."
+  },
+  "copyThis": [
+    "Single-key `Q` natural-language Quick Add available from anywhere in the app",
+    "Calm, airy task rows with inline date/priority chips"
+  ],
+  "avoidThis": [
+    "Cramming 8 action buttons on every idle task row before hover"
+  ]
+}

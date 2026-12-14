@@ -1,0 +1,114 @@
+{
+  "id": "keynote",
+  "name": "Keynote",
+  "vendor": "Apple",
+  "mode": "workbench",
+  "archetypeId": "productivity-apple-hig",
+  "archetypeName": "Productivity & Apple HIG Precision",
+  "referenceUrl": "https://www.apple.com/keynote/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.383,
+  "canvasRatio": 0.617,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Purely Contextual Unified Toolbar",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.058
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 52
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Slide Navigator Strip",
+      "rect": {
+        "x": 0,
+        "y": 0.058,
+        "w": 0.155,
+        "h": 0.942
+      },
+      "typicalPx": {
+        "width": 223,
+        "height": 848
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Contextual Format / Animate Inspector",
+      "rect": {
+        "x": 0.81,
+        "y": 0.058,
+        "w": 0.19,
+        "h": 0.942
+      },
+      "typicalPx": {
+        "width": 274,
+        "height": 848
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Centered 16:9 Slide Canvas",
+      "rect": {
+        "x": 0.155,
+        "y": 0.058,
+        "w": 0.655,
+        "h": 0.942
+      },
+      "typicalPx": {
+        "width": 943,
+        "height": 848
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Play Slideshow",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.45,
+      "y": 0.011,
+      "w": 0.1,
+      "h": 0.036
+    },
+    "accentRole": "high-contrast-neutral"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 274
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Cmd+Opt+P",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Purely contextual top toolbar (~12 icons max) prevents wrapping at 125% DPI.",
+    "scale150Note": "Toggle right Format Inspector off during slide sequencing to widen stage."
+  },
+  "copyThis": [
+    "Purely contextual single-row toolbar containing only high-frequency creation actions",
+    "Right Inspector cleanly separated into Format, Animate, and Document modes"
+  ],
+  "avoidThis": [
+    "10-tab Microsoft Ribbon rows consuming 20% vertical screen height"
+  ]
+}

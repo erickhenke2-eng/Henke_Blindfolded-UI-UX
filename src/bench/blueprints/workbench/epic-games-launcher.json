@@ -1,0 +1,98 @@
+{
+  "id": "epic-games-launcher",
+  "name": "Epic Games Launcher",
+  "vendor": "Epic Games",
+  "mode": "workbench",
+  "archetypeId": "stores-launchers-streaming",
+  "archetypeName": "Stores, Launchers & Streaming",
+  "referenceUrl": "https://store.epicgames.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2057,
+  "canvasRatio": 0.7943,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Search Store & Downloads Header",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.06
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 54
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Store / Library / Unreal Rail",
+      "rect": {
+        "x": 0,
+        "y": 0.06,
+        "w": 0.155,
+        "h": 0.94
+      },
+      "typicalPx": {
+        "width": 223,
+        "height": 846
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Featured Carousel + Library Grid Stage",
+      "rect": {
+        "x": 0.155,
+        "y": 0.06,
+        "w": 0.845,
+        "h": 0.94
+      },
+      "typicalPx": {
+        "width": 1217,
+        "height": 846
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Get / Launch",
+    "quadrant": "center-stage",
+    "rect": {
+      "x": 0.72,
+      "y": 0.44,
+      "w": 0.14,
+      "h": 0.055
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 223
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+K",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Keep left navigation rail slim (<=210px) and avoid 5-column card squishing.",
+    "scale150Note": "Switch Library grid from 5-col to 3-col cleanly at 150% Windows DPI."
+  },
+  "copyThis": [
+    "High-contrast dark showcase tiles with crisp single action button per featured slot",
+    "Downloads drawer pinned directly at bottom-left above user profile"
+  ],
+  "avoidThis": [
+    "Slow heavy WebView transitions blocking quick game launch clicks"
+  ]
+}

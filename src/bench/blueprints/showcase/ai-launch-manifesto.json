@@ -1,0 +1,98 @@
+{
+  "id": "ai-launch-manifesto",
+  "name": "AI Launch Manifesto",
+  "vendor": "Showcase Gallery (darkmodedesign / land-book)",
+  "mode": "showcase",
+  "archetypeId": "showcase-editorial-dark",
+  "archetypeName": "Showcase: Editorial Dark & Manifesto",
+  "referenceUrl": "https://land-book.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.28,
+  "canvasRatio": 0.72,
+  "densityMode": "editorial",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Brand Header + Waitlist / Launch CTA",
+      "rect": {
+        "x": 0.08,
+        "y": 0.02,
+        "w": 0.84,
+        "h": 0.056
+      },
+      "typicalPx": {
+        "width": 1210,
+        "height": 50
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "reading-corridor",
+      "role": "reading-corridor",
+      "label": "Centered Long-Form Research Manifesto (64ch)",
+      "rect": {
+        "x": 0.24,
+        "y": 0.13,
+        "w": 0.52,
+        "h": 0.52
+      },
+      "typicalPx": {
+        "width": 749,
+        "height": 468
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "benchmark-stage",
+      "role": "hero-stage",
+      "label": "Inline Benchmark Chart & Prompt Demo Card",
+      "rect": {
+        "x": 0.18,
+        "y": 0.67,
+        "w": 0.64,
+        "h": 0.28
+      },
+      "typicalPx": {
+        "width": 922,
+        "height": 252
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Read Benchmarks / Try",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.78,
+      "y": 0.028,
+      "w": 0.14,
+      "h": 0.04
+    },
+    "accentRole": "high-contrast-neutral"
+  },
+  "inspector": {
+    "present": false,
+    "side": "none",
+    "widthPx": 0
+  },
+  "commandSearch": {
+    "present": false,
+    "shortcut": "/",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Centered 64ch prose column maintains >20% clean dark margins on left and right.",
+    "scale150Note": "Scale chart SVG labels proportionally so tabular benchmark numbers stay sharp."
+  },
+  "copyThis": [
+    "Linear/Anthropic-inspired editorial manifesto rhythm pairing crisp serif/sans contrast with concrete charts",
+    "Calm, authoritative hierarchy without flashy neon clutter"
+  ],
+  "avoidThis": [
+    "Wall-of-text >90ch wide lines stretching edge-to-edge across 1440px viewports"
+  ]
+}

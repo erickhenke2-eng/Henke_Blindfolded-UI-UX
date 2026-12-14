@@ -1,0 +1,98 @@
+{
+  "id": "arc-browser",
+  "name": "Arc Browser",
+  "vendor": "The Browser Company",
+  "mode": "workbench",
+  "archetypeId": "browsers-research",
+  "archetypeName": "Browsers & Research Workspaces",
+  "referenceUrl": "https://arc.net/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.1775,
+  "canvasRatio": 0.8225,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Minimal Window Framing",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.015
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 14
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Collapsible Spaces, Pinned & Today Tabs",
+      "rect": {
+        "x": 0,
+        "y": 0.015,
+        "w": 0.165,
+        "h": 0.985
+      },
+      "typicalPx": {
+        "width": 238,
+        "height": 887
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Borderless Web Viewport (83%+ Area)",
+      "rect": {
+        "x": 0.165,
+        "y": 0.015,
+        "w": 0.835,
+        "h": 0.985
+      },
+      "typicalPx": {
+        "width": 1202,
+        "height": 887
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Command Bar (Ctrl+T)",
+    "quadrant": "left-rail",
+    "rect": {
+      "x": 0.012,
+      "y": 0.035,
+      "w": 0.14,
+      "h": 0.042
+    },
+    "accentRole": "high-contrast-neutral"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 238
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+T / Ctrl+S",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Toggle vertical sidebar via Ctrl+S for >96% borderless web viewport.",
+    "scale150Note": "Keep URL bar & navigation inside left sidebar so zero top address bar eats height."
+  },
+  "copyThis": [
+    "Vertical sidebar unifying URL bar, Favorites grid, and Spaces without top toolbar bloat",
+    "Ctrl+S instant sidebar hide giving nearly 100% pixels to content"
+  ],
+  "avoidThis": [
+    "Duplicating both a top address bar AND a wide vertical tab sidebar"
+  ]
+}

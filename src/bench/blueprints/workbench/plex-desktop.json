@@ -1,0 +1,98 @@
+{
+  "id": "plex-desktop",
+  "name": "Plex Desktop",
+  "vendor": "Plex",
+  "mode": "workbench",
+  "archetypeId": "stores-launchers-streaming",
+  "archetypeName": "Stores, Launchers & Streaming",
+  "referenceUrl": "https://www.plex.tv/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2151,
+  "canvasRatio": 0.7849,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Global Media Search & Cast Header",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.06
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 54
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Pinned Libraries Sidebar",
+      "rect": {
+        "x": 0,
+        "y": 0.06,
+        "w": 0.165,
+        "h": 0.94
+      },
+      "typicalPx": {
+        "width": 238,
+        "height": 846
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Cinema Poster Hub & Watchlist Stage",
+      "rect": {
+        "x": 0.165,
+        "y": 0.06,
+        "w": 0.835,
+        "h": 0.94
+      },
+      "typicalPx": {
+        "width": 1202,
+        "height": 846
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Play",
+    "quadrant": "center-stage",
+    "rect": {
+      "x": 0.24,
+      "y": 0.42,
+      "w": 0.115,
+      "h": 0.052
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 238
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+K / Space",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Auto-collapse left Libraries rail into icon mode during detail view.",
+    "scale150Note": "Scale poster grid columns gracefully without cropping movie titles."
+  },
+  "copyThis": [
+    "Amber/gold high-contrast Play CTA anchored immediately inside media detail hero",
+    "Clean dark theatrical palette keeping focus on poster artwork"
+  ],
+  "avoidThis": [
+    "Cluttering personal media libraries with unpinnable ad-supported shelves"
+  ]
+}

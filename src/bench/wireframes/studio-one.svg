@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+<rect width="960" height="540" fill="#0b0f17"/>
+<g font-family="ui-monospace,SFMono-Regular,Consolas,monospace">
+<rect x="0" y="0" width="960" height="34" fill="#0f1624" stroke="#1e293b"/>
+<text x="12" y="21" font-size="12" font-weight="700" fill="#f1f5f9">Studio One (daw-audio)</text>
+<rect x="442" y="7" width="164" height="20" rx="3" fill="#172554" stroke="#3b82f6"/>
+<text x="450" y="21" font-size="10" fill="#bfdbfe">CHROME 38% | STAGE 62%</text>
+<rect x="614" y="7" width="166" height="20" rx="3" fill="#1e293b" stroke="#475569"/>
+<text x="622" y="21" font-size="10" fill="#cbd5e1">INSP:LEFT 245px</text>
+<rect x="788" y="7" width="160" height="20" rx="3" fill="#2e1065" stroke="#8b5cf6"/>
+<text x="796" y="21" font-size="10" fill="#ddd6fe">CMD:F4 / F5 / F3</text>
+<rect x="0" y="34" width="960" height="31" rx="3" fill="#182235" stroke="#475569" stroke-width="1.2"/><text x="6" y="49" font-size="10" font-weight="600" fill="#e2e8f0">Tool Strip &amp; Macro Bar</text><text x="6" y="61" font-size="9" fill="#64748b">1440x59</text>
+<rect x="0" y="65" width="163" height="343" rx="3" fill="#151d2e" stroke="#3b4c6b" stroke-width="1.2"/><text x="6" y="80" font-size="10" font-weight="600" fill="#cbd5e1">Channel Inspector</text><text x="6" y="92" font-size="9" fill="#64748b">245x644 [DPI-collapse]</text>
+<rect x="792" y="65" width="168" height="343" rx="3" fill="#151d2e" stroke="#3b4c6b" stroke-width="1.2"/><text x="798" y="80" font-size="10" font-weight="600" fill="#cbd5e1">Drag-and-Drop Instrumen…</text><text x="798" y="92" font-size="9" fill="#64748b">252x644 [DPI-collapse]</text>
+<rect x="0" y="408" width="960" height="106" rx="3" fill="#182235" stroke="#475569" stroke-width="1.2"/><text x="6" y="423" font-size="10" font-weight="600" fill="#e2e8f0">Console / Editor Dock + Transport</text><text x="6" y="435" font-size="9" fill="#64748b">1440x198 [DPI-collapse]</text>
+<rect x="163" y="65" width="629" height="343" rx="3" fill="#0f1726" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 3"/><text x="169" y="80" font-size="10" font-weight="600" fill="#7dd3fc">Single-Window Song Arrangement</text><text x="169" y="92" font-size="9" fill="#64748b">943x644</text>
+<rect x="816" y="40" width="130" height="20" rx="4" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.8"/>
+<text x="821" y="55" font-size="10" font-weight="700" fill="#dbeafe">CTA: Export Mixdown</text>
+<rect x="0" y="514" width="960" height="26" fill="#0f1624" stroke="#1e293b"/>
+<text x="12" y="531" font-size="10" fill="#94a3b8">125%: Collapse F5 Browser after dragging instruments onto track… | 150%: Use F2/F3 single-zone toggle so arrangement canvas …</text>
+</g></svg>

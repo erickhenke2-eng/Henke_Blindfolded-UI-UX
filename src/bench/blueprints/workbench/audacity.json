@@ -1,0 +1,98 @@
+{
+  "id": "audacity",
+  "name": "Audacity",
+  "vendor": "Muse Group",
+  "mode": "workbench",
+  "archetypeId": "daw-audio",
+  "archetypeName": "DAW & Audio Production",
+  "referenceUrl": "https://www.audacityteam.org/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.17,
+  "canvasRatio": 0.83,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Transport, Meter & Edit Toolbars",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.095
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 86
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Selection & Snap Status Footer",
+      "rect": {
+        "x": 0,
+        "y": 0.925,
+        "w": 1,
+        "h": 0.075
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 68
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Multi-Track Waveform Stage",
+      "rect": {
+        "x": 0,
+        "y": 0.095,
+        "w": 1,
+        "h": 0.83
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 747
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Record / Export Audio",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.14,
+      "y": 0.018,
+      "w": 0.11,
+      "h": 0.056
+    },
+    "accentRole": "record-danger"
+  },
+  "inspector": {
+    "present": false,
+    "side": "none",
+    "widthPx": 0
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+Shift+E",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Consolidate stacked toolbar rows into single horizontal grid at 125% DPI.",
+    "scale150Note": "Collapse meter & device selector toolbars to prevent 3-row toolbar wrap."
+  },
+  "copyThis": [
+    "Generous >80% waveform canvas ratio with zero side inspector clutter",
+    "High-visibility red Record button anchored at top-left transport cluster"
+  ],
+  "avoidThis": [
+    "Allowing customizable toolbars to wrap into 3+ vertical rows eating 25% height"
+  ]
+}

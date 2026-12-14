@@ -1,0 +1,114 @@
+{
+  "id": "postman",
+  "name": "Postman",
+  "vendor": "Postman",
+  "mode": "workbench",
+  "archetypeId": "ide-ai-dev",
+  "archetypeName": "IDE & AI Developer Tools",
+  "referenceUrl": "https://www.postman.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.4104,
+  "canvasRatio": 0.5896,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Workspace Header & Search Bar",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.06
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 54
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Collections & Environments Sidebar",
+      "rect": {
+        "x": 0,
+        "y": 0.06,
+        "w": 0.2,
+        "h": 0.94
+      },
+      "typicalPx": {
+        "width": 288,
+        "height": 846
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Request Builder (URL + Params/Headers/Body)",
+      "rect": {
+        "x": 0.2,
+        "y": 0.06,
+        "w": 0.8,
+        "h": 0.4888
+      },
+      "typicalPx": {
+        "width": 1152,
+        "height": 440
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "secondary-panel",
+      "role": "secondary-panel",
+      "label": "Response Body & Status Inspector",
+      "rect": {
+        "x": 0.2,
+        "y": 0.5488,
+        "w": 0.8,
+        "h": 0.4512
+      },
+      "typicalPx": {
+        "width": 1152,
+        "height": 406
+      },
+      "collapsibleAtWindowsDpi": true
+    }
+  ],
+  "primaryCta": {
+    "label": "Send",
+    "quadrant": "center-stage",
+    "rect": {
+      "x": 0.85,
+      "y": 0.105,
+      "w": 0.11,
+      "h": 0.05
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 288
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+K / Ctrl+Enter",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Collapse Collections sidebar (Ctrl+\\) when inspecting large JSON payloads.",
+    "scale150Note": "Auto-collapse right code-snippet drawer at 150% DPI to preserve URL + Send row."
+  },
+  "copyThis": [
+    "Instant Ctrl+Enter Send action paired with distinct blue Send CTA next to URL bar",
+    "Vertical 50/50 split separating Request construction from Response inspection"
+  ],
+  "avoidThis": [
+    "Wrapping URL bar and Send button onto separate rows at 125%/150% DPI"
+  ]
+}

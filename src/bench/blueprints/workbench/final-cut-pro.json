@@ -1,0 +1,132 @@
+{
+  "id": "final-cut-pro",
+  "name": "Final Cut Pro",
+  "vendor": "Apple",
+  "mode": "workbench",
+  "archetypeId": "video-nle-vfx",
+  "archetypeName": "Video NLE & VFX",
+  "referenceUrl": "https://www.apple.com/final-cut-pro/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.4395,
+  "canvasRatio": 0.5605,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Workspace Toggles & Top-Right Share/Export Bar",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.056
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 50
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Libraries & Media Browser (Top-Left)",
+      "rect": {
+        "x": 0,
+        "y": 0.056,
+        "w": 0.23,
+        "h": 0.604
+      },
+      "typicalPx": {
+        "width": 331,
+        "height": 544
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Contextual Inspector (Color/Audio/Info)",
+      "rect": {
+        "x": 0.79,
+        "y": 0.056,
+        "w": 0.21,
+        "h": 0.604
+      },
+      "typicalPx": {
+        "width": 302,
+        "height": 544
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Magnetic Timeline & Skimmer Stage",
+      "rect": {
+        "x": 0,
+        "y": 0.66,
+        "w": 1,
+        "h": 0.34
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 306
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "16:9 Program Viewer Stage",
+      "rect": {
+        "x": 0.23,
+        "y": 0.056,
+        "w": 0.56,
+        "h": 0.604
+      },
+      "typicalPx": {
+        "width": 806,
+        "height": 544
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Export / Share",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.875,
+      "y": 0.01,
+      "w": 0.11,
+      "h": 0.038
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 302
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Cmd+4 / Cmd+E",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Maintain Media/Viewer/Magnetic Timeline triad; toggle Browser (Ctrl+Cmd+1) when color grading.",
+    "scale150Note": "Collapse left Libraries browser and narrow Inspector to preserve 16:9 Viewer >=40% width."
+  },
+  "copyThis": [
+    "Balanced Media Browser + 16:9 Viewer + Magnetic Timeline proportion",
+    "Fixed top-right Share/Export CTA anchor matching Apple pro muscle memory",
+    "Contextual right Inspector switching smoothly across Video, Color, and Audio tabs"
+  ],
+  "avoidThis": [
+    "Moving primary Export action out of top-right chrome strip",
+    "Track collision dialogs instead of magnetic ripple lane behavior"
+  ]
+}

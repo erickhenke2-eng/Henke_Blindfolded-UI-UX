@@ -1,0 +1,114 @@
+{
+  "id": "bitwarden",
+  "name": "Bitwarden",
+  "vendor": "Bitwarden",
+  "mode": "workbench",
+  "archetypeId": "productivity-apple-hig",
+  "archetypeName": "Productivity & Apple HIG Precision",
+  "referenceUrl": "https://bitwarden.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.4388,
+  "canvasRatio": 0.5612,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Vault Search & + New Item Bar",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.056
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 50
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Vault Filters & Folders Rail",
+      "rect": {
+        "x": 0,
+        "y": 0.056,
+        "w": 0.18,
+        "h": 0.944
+      },
+      "typicalPx": {
+        "width": 259,
+        "height": 850
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Vault Items List",
+      "rect": {
+        "x": 0.18,
+        "y": 0.056,
+        "w": 0.369,
+        "h": 0.944
+      },
+      "typicalPx": {
+        "width": 531,
+        "height": 850
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "secondary-panel",
+      "role": "secondary-panel",
+      "label": "Item View / Edit Pane",
+      "rect": {
+        "x": 0.549,
+        "y": 0.056,
+        "w": 0.451,
+        "h": 0.944
+      },
+      "typicalPx": {
+        "width": 649,
+        "height": 850
+      },
+      "collapsibleAtWindowsDpi": true
+    }
+  ],
+  "primaryCta": {
+    "label": "New Item / Copy",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.865,
+      "y": 0.01,
+      "w": 0.12,
+      "h": 0.038
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 410
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+F / Ctrl+Shift+L",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Maintain >=36px copy/launch action targets inside right detail pane.",
+    "scale150Note": "Ensure password generator modal scrolls cleanly inside 720p height."
+  },
+  "copyThis": [
+    "Predictable 3-column Vault -> Item List -> Detail layout with clear Copy icons",
+    "Keyboard-accessible search focus immediately on window open"
+  ],
+  "avoidThis": [
+    "Modal dialogs taller than 720px without internal scroll containers"
+  ]
+}

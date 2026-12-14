@@ -1,0 +1,98 @@
+{
+  "id": "github-desktop",
+  "name": "GitHub Desktop",
+  "vendor": "GitHub",
+  "mode": "workbench",
+  "archetypeId": "ide-ai-dev",
+  "archetypeName": "IDE & AI Developer Tools",
+  "referenceUrl": "https://desktop.github.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2824,
+  "canvasRatio": 0.7176,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Repo, Branch & Fetch/Push Header",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.068
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 61
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Changed Files + Commit Box Rail",
+      "rect": {
+        "x": 0,
+        "y": 0.068,
+        "w": 0.23,
+        "h": 0.932
+      },
+      "typicalPx": {
+        "width": 331,
+        "height": 839
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Unified / Split Diff Inspector Stage",
+      "rect": {
+        "x": 0.23,
+        "y": 0.068,
+        "w": 0.77,
+        "h": 0.932
+      },
+      "typicalPx": {
+        "width": 1109,
+        "height": 839
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Commit / Push",
+    "quadrant": "left-rail",
+    "rect": {
+      "x": 0.015,
+      "y": 0.905,
+      "w": 0.2,
+      "h": 0.052
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 331
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+P / Ctrl+T",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Switch from Split diff to Unified diff automatically below 1200px logical width.",
+    "scale150Note": "Keep commit message box pinned at bottom-left without shrinking file list below 4 rows."
+  },
+  "copyThis": [
+    "Focused 2-column Git workflow: Changed Files + Commit on left, Diff on right",
+    "Single contextual Push/Pull/Fetch CTA in top bar synced with branch state"
+  ],
+  "avoidThis": [
+    "Forcing side-by-side split diffs when effective width drops below 1100px"
+  ]
+}

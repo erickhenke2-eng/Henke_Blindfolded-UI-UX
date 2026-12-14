@@ -1,0 +1,130 @@
+{
+  "id": "studio-one",
+  "name": "Studio One",
+  "vendor": "PreSonus",
+  "mode": "workbench",
+  "archetypeId": "daw-audio",
+  "archetypeName": "DAW & Audio Production",
+  "referenceUrl": "https://www.presonus.com/products/studio-one",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.384,
+  "canvasRatio": 0.616,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Tool Strip & Macro Bar",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.065
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 59
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Channel Inspector",
+      "rect": {
+        "x": 0,
+        "y": 0.065,
+        "w": 0.17,
+        "h": 0.715
+      },
+      "typicalPx": {
+        "width": 245,
+        "height": 644
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Drag-and-Drop Instrument Browser",
+      "rect": {
+        "x": 0.825,
+        "y": 0.065,
+        "w": 0.175,
+        "h": 0.715
+      },
+      "typicalPx": {
+        "width": 252,
+        "height": 644
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Console / Editor Dock + Transport",
+      "rect": {
+        "x": 0,
+        "y": 0.78,
+        "w": 1,
+        "h": 0.22
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 198
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Single-Window Song Arrangement",
+      "rect": {
+        "x": 0.17,
+        "y": 0.065,
+        "w": 0.655,
+        "h": 0.715
+      },
+      "typicalPx": {
+        "width": 943,
+        "height": 644
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Export Mixdown",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.85,
+      "y": 0.012,
+      "w": 0.135,
+      "h": 0.042
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 245
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "F4 / F5 / F3",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Collapse F5 Browser after dragging instruments onto tracks.",
+    "scale150Note": "Use F2/F3 single-zone toggle so arrangement canvas stays >60% area."
+  },
+  "copyThis": [
+    "Clean drag-and-drop workflow from right Browser straight onto tracks",
+    "F4/F3/F5 deterministic toggles for Inspector, Console, and Browser"
+  ],
+  "avoidThis": [
+    "Keeping bottom transport + console + both sidebars pinned simultaneously at 150% DPI"
+  ]
+}

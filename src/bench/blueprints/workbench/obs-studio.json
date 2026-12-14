@@ -1,0 +1,98 @@
+{
+  "id": "obs-studio",
+  "name": "OBS Studio",
+  "vendor": "OBS Project",
+  "mode": "workbench",
+  "archetypeId": "stores-launchers-streaming",
+  "archetypeName": "Stores, Launchers & Streaming",
+  "referenceUrl": "https://obsproject.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.1292,
+  "canvasRatio": 0.8708,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Profile / Scene Collection Menu Bar",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.048
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 43
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Scenes | Sources | Audio Mixer | Controls Dock",
+      "rect": {
+        "x": 0,
+        "y": 0.71,
+        "w": 1,
+        "h": 0.29
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 261
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "16:9 Program / Studio Mode Preview Stage",
+      "rect": {
+        "x": 0,
+        "y": 0.048,
+        "w": 1,
+        "h": 0.662
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 596
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Start Streaming / Recording",
+    "quadrant": "bottom-dock",
+    "rect": {
+      "x": 0.835,
+      "y": 0.76,
+      "w": 0.15,
+      "h": 0.055
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "bottom",
+    "widthPx": 260
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Custom Hotkeys",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Keep 5 bottom docks balanced side-by-side; switch Audio Mixer to vertical bars if narrow.",
+    "scale150Note": "Disable Studio Mode dual-preview on 1366x768 @ 150% so preview stays >=45% height."
+  },
+  "copyThis": [
+    "Dedicated bottom-right Controls dock stacking Start Streaming, Start Recording, Virtual Cam",
+    "Clear >65% unobstructed top preview stage above docks"
+  ],
+  "avoidThis": [
+    "Hiding live Audio Mixer peak meters inside tabs while streaming"
+  ]
+}

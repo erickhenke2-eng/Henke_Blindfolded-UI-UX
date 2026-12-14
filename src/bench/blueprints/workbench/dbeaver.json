@@ -1,0 +1,114 @@
+{
+  "id": "dbeaver",
+  "name": "DBeaver",
+  "vendor": "DBeaver",
+  "mode": "workbench",
+  "archetypeId": "ide-ai-dev",
+  "archetypeName": "IDE & AI Developer Tools",
+  "referenceUrl": "https://dbeaver.io/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.4136,
+  "canvasRatio": 0.5864,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Connection Selector & SQL Action Bar",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.064
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 58
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Database Navigator Schema Tree",
+      "rect": {
+        "x": 0,
+        "y": 0.064,
+        "w": 0.21,
+        "h": 0.936
+      },
+      "typicalPx": {
+        "width": 302,
+        "height": 842
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "SQL Query Editor",
+      "rect": {
+        "x": 0.21,
+        "y": 0.064,
+        "w": 0.79,
+        "h": 0.5054
+      },
+      "typicalPx": {
+        "width": 1138,
+        "height": 455
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "secondary-panel",
+      "role": "secondary-panel",
+      "label": "Tabular Result Grid & Execution Plan",
+      "rect": {
+        "x": 0.21,
+        "y": 0.5694,
+        "w": 0.79,
+        "h": 0.4306
+      },
+      "typicalPx": {
+        "width": 1138,
+        "height": 388
+      },
+      "collapsibleAtWindowsDpi": true
+    }
+  ],
+  "primaryCta": {
+    "label": "Execute SQL",
+    "quadrant": "left-rail",
+    "rect": {
+      "x": 0.22,
+      "y": 0.085,
+      "w": 0.08,
+      "h": 0.042
+    },
+    "accentRole": "status-action"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 302
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+Enter / Ctrl+Shift+E",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Hide schema tree metadata columns when inspecting wide SQL result grids.",
+    "scale150Note": "Keep SQL Execute toolbar vertical strip narrow (<=36px) so editor stays spacious."
+  },
+  "copyThis": [
+    "Ctrl+Enter zero-friction SQL execution right from the editor cursor",
+    "Resizable split between SQL Editor and Result Grid with inline row filter"
+  ],
+  "avoidThis": [
+    "Crowding 25 tiny Eclipse toolbar icons in top chrome without grouping"
+  ]
+}

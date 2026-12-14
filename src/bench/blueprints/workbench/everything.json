@@ -1,0 +1,98 @@
+{
+  "id": "everything",
+  "name": "Everything",
+  "vendor": "voidtools",
+  "mode": "workbench",
+  "archetypeId": "monitoring-finance-dashboards",
+  "archetypeName": "Monitoring, Finance & System Dashboards",
+  "referenceUrl": "https://www.voidtools.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.115,
+  "canvasRatio": 0.885,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Instant Search Input + Filter Bar",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.075
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 68
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Object Count & Selection Size Status Bar",
+      "rect": {
+        "x": 0,
+        "y": 0.96,
+        "w": 1,
+        "h": 0.04
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 36
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Full-Width Virtualized File Result Table",
+      "rect": {
+        "x": 0,
+        "y": 0.075,
+        "w": 1,
+        "h": 0.885
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 797
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Search Input",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.02,
+      "y": 0.032,
+      "w": 0.8,
+      "h": 0.036
+    },
+    "accentRole": "high-contrast-neutral"
+  },
+  "inspector": {
+    "present": false,
+    "side": "none",
+    "widthPx": 0
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+F / Alt+1..4",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Nearly 90% pure result table with zero decorative chrome.",
+    "scale150Note": "Ensure column widths adapt cleanly so Path & Size Modified stay visible."
+  },
+  "copyThis": [
+    "Instant auto-focused top search bar returning millions of indexed rows in <10ms",
+    "Maximum canvas-to-chrome discipline (~88% data stage)"
+  ],
+  "avoidThis": [
+    "Adding animated spinners or multi-panel wizards to a speed-first search utility"
+  ]
+}

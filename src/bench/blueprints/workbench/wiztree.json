@@ -1,0 +1,98 @@
+{
+  "id": "wiztree",
+  "name": "WizTree",
+  "vendor": "Antibody Software",
+  "mode": "workbench",
+  "archetypeId": "monitoring-finance-dashboards",
+  "archetypeName": "Monitoring, Finance & System Dashboards",
+  "referenceUrl": "https://diskanalyzer.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2724,
+  "canvasRatio": 0.7276,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Drive Selector, Scan CTA & Filter Strip",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.072
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 65
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Hierarchical Folder Size Tree Table",
+      "rect": {
+        "x": 0,
+        "y": 0.072,
+        "w": 1,
+        "h": 0.4826
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 434
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "secondary-panel",
+      "role": "secondary-panel",
+      "label": "Proportional Color-Coded Treemap Stage",
+      "rect": {
+        "x": 0,
+        "y": 0.5546,
+        "w": 1,
+        "h": 0.4454
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 401
+      },
+      "collapsibleAtWindowsDpi": true
+    }
+  ],
+  "primaryCta": {
+    "label": "Scan",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.22,
+      "y": 0.015,
+      "w": 0.085,
+      "h": 0.042
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": false,
+    "side": "none",
+    "widthPx": 0
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "F5 / Ctrl+F",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Top-bottom split between Folder Tree and Treemap preserves full horizontal width.",
+    "scale150Note": "Keep percent-of-parent bar columns crisp without truncating GB/MB units."
+  },
+  "copyThis": [
+    "Zero-side-chrome 50/50 split synchronizing hierarchical tree and visual Treemap",
+    "Instant MFT scan button anchored at top-left right beside drive dropdown"
+  ],
+  "avoidThis": [
+    "Hiding largest space hogs behind paginated drill-down folders instead of treemap"
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "id": "screenflow",
+  "name": "ScreenFlow",
+  "vendor": "Telestream",
+  "mode": "workbench",
+  "archetypeId": "video-nle-vfx",
+  "archetypeName": "Video NLE & VFX",
+  "referenceUrl": "https://www.telestream.net/screenflow/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2886,
+  "canvasRatio": 0.7114,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Canvas Toolbar & Export Header",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.056
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 50
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Video / Audio / Callout Inspector + Media",
+      "rect": {
+        "x": 0.77,
+        "y": 0.056,
+        "w": 0.23,
+        "h": 0.634
+      },
+      "typicalPx": {
+        "width": 331,
+        "height": 571
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Clean Multi-Track Screen Timeline",
+      "rect": {
+        "x": 0,
+        "y": 0.69,
+        "w": 1,
+        "h": 0.31
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 279
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Canvas Stage",
+      "rect": {
+        "x": 0,
+        "y": 0.056,
+        "w": 0.77,
+        "h": 0.634
+      },
+      "typicalPx": {
+        "width": 1109,
+        "height": 571
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Export",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.88,
+      "y": 0.01,
+      "w": 0.105,
+      "h": 0.038
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 331
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Cmd+E / K",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Single right inspector rail leaves full left-to-center canvas open.",
+    "scale150Note": "Collapse timeline track height to compact mode at 150% DPI."
+  },
+  "copyThis": [
+    "Minimal 3-pane NLE: Canvas + Right Inspector + Bottom Timeline (zero left rail)",
+    "Instant +Action keyframe button inside contextual Inspector"
+  ],
+  "avoidThis": [
+    "Adding unnecessary left asset drawers when recording-first NLE needs canvas width"
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "id": "adobe-audition",
+  "name": "Adobe Audition",
+  "vendor": "Adobe",
+  "mode": "workbench",
+  "archetypeId": "daw-audio",
+  "archetypeName": "DAW & Audio Production",
+  "referenceUrl": "https://www.adobe.com/products/audition.html",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.4683,
+  "canvasRatio": 0.5317,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Workspace Switcher & Tool Strip",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.062
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 56
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Files & Effects Rack",
+      "rect": {
+        "x": 0,
+        "y": 0.062,
+        "w": 0.18,
+        "h": 0.818
+      },
+      "typicalPx": {
+        "width": 259,
+        "height": 736
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Essential Sound Inspector",
+      "rect": {
+        "x": 0.83,
+        "y": 0.062,
+        "w": 0.17,
+        "h": 0.818
+      },
+      "typicalPx": {
+        "width": 245,
+        "height": 736
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Transport & Level Meters",
+      "rect": {
+        "x": 0,
+        "y": 0.88,
+        "w": 1,
+        "h": 0.12
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 108
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Waveform + Spectral Frequency Stage",
+      "rect": {
+        "x": 0.18,
+        "y": 0.062,
+        "w": 0.65,
+        "h": 0.818
+      },
+      "typicalPx": {
+        "width": 936,
+        "height": 736
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Export Multitrack",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.85,
+      "y": 0.012,
+      "w": 0.135,
+      "h": 0.04
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 245
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+Alt+S",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Switch from Default to Dual-Panel edit workspace to hide Files rack.",
+    "scale150Note": "Collapse Essential Sound right drawer when inspecting Spectral Frequency."
+  },
+  "copyThis": [
+    "Dual Waveform + Spectral Frequency view inside unified central stage",
+    "Essential Sound panel distills complex DSP chains into task presets"
+  ],
+  "avoidThis": [
+    "Floating undocked Effects Rack panels overlapping spectral display"
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "spotlight",
+  "name": "Spotlight",
+  "vendor": "Apple",
+  "mode": "workbench",
+  "archetypeId": "productivity-apple-hig",
+  "archetypeName": "Productivity & Apple HIG Precision",
+  "referenceUrl": "https://support.apple.com/guide/mac-help/spotlight-mchlp1008/mac",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.3994,
+  "canvasRatio": 0.6006,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Centered Floating Search Input Capsule",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.09
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 81
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Ranked Instant Results List",
+      "rect": {
+        "x": 0,
+        "y": 0.09,
+        "w": 0.34,
+        "h": 0.91
+      },
+      "typicalPx": {
+        "width": 490,
+        "height": 819
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Live Contextual Preview Card",
+      "rect": {
+        "x": 0.34,
+        "y": 0.09,
+        "w": 0.66,
+        "h": 0.91
+      },
+      "typicalPx": {
+        "width": 950,
+        "height": 819
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Open / Execute",
+    "quadrant": "center-stage",
+    "rect": {
+      "x": 0.04,
+      "y": 0.12,
+      "w": 0.28,
+      "h": 0.06
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 480
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Cmd+Space",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Floating centered overlay scales proportionally without clipping at 125% DPI.",
+    "scale150Note": "Limit preview pane height to <=70% viewport height on 768p laptops."
+  },
+  "copyThis": [
+    "Zero permanent chrome: summoned in <100ms via Cmd+Space and dismissed on Esc",
+    "Split results list + rich inline preview card preventing blind file opens"
+  ],
+  "avoidThis": [
+    "Full-screen Start menus or web-ad-stuffed search overlays slowing muscle memory"
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "sigmaos",
+  "name": "SigmaOS",
+  "vendor": "SigmaOS",
+  "mode": "workbench",
+  "archetypeId": "browsers-research",
+  "archetypeName": "Browsers & Research Workspaces",
+  "referenceUrl": "https://sigmaos.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.1824,
+  "canvasRatio": 0.8176,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Minimal Borderless Frame",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.015
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 14
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Task-List Workspace Sidebar",
+      "rect": {
+        "x": 0,
+        "y": 0.015,
+        "w": 0.17,
+        "h": 0.985
+      },
+      "typicalPx": {
+        "width": 245,
+        "height": 887
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Single-Key Research Viewport",
+      "rect": {
+        "x": 0.17,
+        "y": 0.015,
+        "w": 0.83,
+        "h": 0.985
+      },
+      "typicalPx": {
+        "width": 1195,
+        "height": 887
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "New Page (Space)",
+    "quadrant": "left-rail",
+    "rect": {
+      "x": 0.014,
+      "y": 0.04,
+      "w": 0.14,
+      "h": 0.042
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 245
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Space / D / Cmd+K",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Hide left page list (`Z`) when reading deep documentation.",
+    "scale150Note": "Keep single-letter keyboard shortcuts scoped cleanly outside text inputs."
+  },
+  "copyThis": [
+    "Treats browser tabs as checkable workspace tasks in a collapsible left list",
+    "Zero top address chrome maximizes vertical reading height"
+  ],
+  "avoidThis": [
+    "Triggering single-key navigation shortcuts while user is typing in page inputs"
+  ]
+}

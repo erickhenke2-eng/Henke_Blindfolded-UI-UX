@@ -1,0 +1,130 @@
+{
+  "id": "adobe-premiere-pro",
+  "name": "Adobe Premiere Pro",
+  "vendor": "Adobe",
+  "mode": "workbench",
+  "archetypeId": "video-nle-vfx",
+  "archetypeName": "Video NLE & VFX",
+  "referenceUrl": "https://www.adobe.com/products/premiere.html",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.4201,
+  "canvasRatio": 0.5799,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Import / Edit / Export Header Bar",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.056
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 50
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Project Bin & Effects Panel",
+      "rect": {
+        "x": 0,
+        "y": 0.056,
+        "w": 0.21,
+        "h": 0.614
+      },
+      "typicalPx": {
+        "width": 302,
+        "height": 553
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Essential Graphics / Lumetri Inspector",
+      "rect": {
+        "x": 0.8,
+        "y": 0.056,
+        "w": 0.2,
+        "h": 0.614
+      },
+      "typicalPx": {
+        "width": 288,
+        "height": 553
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Multi-Track Sequence Timeline + Audio Meters",
+      "rect": {
+        "x": 0,
+        "y": 0.67,
+        "w": 1,
+        "h": 0.33
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 297
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Source & Program Monitor Stage",
+      "rect": {
+        "x": 0.21,
+        "y": 0.056,
+        "w": 0.59,
+        "h": 0.614
+      },
+      "typicalPx": {
+        "width": 850,
+        "height": 553
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Export",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.88,
+      "y": 0.01,
+      "w": 0.105,
+      "h": 0.038
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 288
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+M / ~",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Use `~` full-frame panel maximize when trimming dense timelines.",
+    "scale150Note": "Consolidate Source Monitor into tabbed single monitor at 150% laptop scaling."
+  },
+  "copyThis": [
+    "Unified top Import -> Edit -> Export mode strip with top-right blue Export CTA",
+    "Tilde (`~`) instant full-screen focus on any hovered pane"
+  ],
+  "avoidThis": [
+    "Unbounded nested panel tabs truncating labels into 2-letter ellipses"
+  ]
+}

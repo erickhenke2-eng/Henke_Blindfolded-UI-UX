@@ -1,0 +1,98 @@
+{
+  "id": "handbrake",
+  "name": "HandBrake",
+  "vendor": "HandBrake Team",
+  "mode": "workbench",
+  "archetypeId": "video-nle-vfx",
+  "archetypeName": "Video NLE & VFX",
+  "referenceUrl": "https://handbrake.fr/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2886,
+  "canvasRatio": 0.7114,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Source, Start Encode & Queue Toolbar",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.088
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 79
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Presets Drawer",
+      "rect": {
+        "x": 0.78,
+        "y": 0.088,
+        "w": 0.22,
+        "h": 0.912
+      },
+      "typicalPx": {
+        "width": 317,
+        "height": 821
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Tabbed Encoder Settings (Summary / Video / Audio)",
+      "rect": {
+        "x": 0,
+        "y": 0.088,
+        "w": 0.78,
+        "h": 0.912
+      },
+      "typicalPx": {
+        "width": 1123,
+        "height": 821
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Start Encode",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.26,
+      "y": 0.018,
+      "w": 0.125,
+      "h": 0.052
+    },
+    "accentRole": "status-action"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 317
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+O / Ctrl+S",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Toggle right Presets drawer closed after picking target profile.",
+    "scale150Note": "Ensure tabbed Video/Audio/Subtitles forms scroll cleanly inside 720p height."
+  },
+  "copyThis": [
+    "Clear green Start Encode CTA prominently placed in top toolbar",
+    "Tabbed encoding settings preventing 80-control wall of sliders"
+  ],
+  "avoidThis": [
+    "Unlabelled raw FFmpeg flags exposed without human-readable preset summary"
+  ]
+}

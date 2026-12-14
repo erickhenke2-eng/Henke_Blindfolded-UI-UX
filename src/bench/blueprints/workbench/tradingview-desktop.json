@@ -1,0 +1,130 @@
+{
+  "id": "tradingview-desktop",
+  "name": "TradingView Desktop",
+  "vendor": "TradingView",
+  "mode": "workbench",
+  "archetypeId": "monitoring-finance-dashboards",
+  "archetypeName": "Monitoring, Finance & System Dashboards",
+  "referenceUrl": "https://www.tradingview.com/desktop/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.3208,
+  "canvasRatio": 0.6792,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Symbol Search, Timeframe, Indicators & Publish",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.052
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 47
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Drawing Tools Slim Rail",
+      "rect": {
+        "x": 0,
+        "y": 0.052,
+        "w": 0.042,
+        "h": 0.896
+      },
+      "typicalPx": {
+        "width": 60,
+        "height": 806
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Watchlist, Order Book & Alerts Drawer",
+      "rect": {
+        "x": 0.8,
+        "y": 0.052,
+        "w": 0.2,
+        "h": 0.896
+      },
+      "typicalPx": {
+        "width": 288,
+        "height": 806
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Range Presets & Trading Panel Toggle",
+      "rect": {
+        "x": 0,
+        "y": 0.948,
+        "w": 1,
+        "h": 0.052
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 47
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Multi-Chart Candlestick & Volume Stage",
+      "rect": {
+        "x": 0.042,
+        "y": 0.052,
+        "w": 0.758,
+        "h": 0.896
+      },
+      "typicalPx": {
+        "width": 1092,
+        "height": 806
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Publish / Trade",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.87,
+      "y": 0.009,
+      "w": 0.115,
+      "h": 0.036
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 288
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Alt+A / /",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Collapse right Watchlist via icon tab bar to recover 280px chart width.",
+    "scale150Note": "Use tabular-nums on price axis and limit chart splits to 2x1 at 150% DPI."
+  },
+  "copyThis": [
+    "Tabular monospace numerals on right price scale preventing jitter on ticks",
+    "Ultra-thin 44px left drawing rail + collapsible right Watchlist preserving >=72% chart"
+  ],
+  "avoidThis": [
+    "Proportional fonts on rapidly updating price tickers causing horizontal jitter"
+  ]
+}

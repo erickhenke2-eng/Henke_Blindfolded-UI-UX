@@ -1,0 +1,114 @@
+{
+  "id": "apple-finder",
+  "name": "Apple Finder",
+  "vendor": "Apple",
+  "mode": "workbench",
+  "archetypeId": "productivity-apple-hig",
+  "archetypeName": "Productivity & Apple HIG Precision",
+  "referenceUrl": "https://support.apple.com/guide/mac-help/finder-mchlp2605/mac",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.4254,
+  "canvasRatio": 0.5746,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "View Switcher, Sort & Search Toolbar",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.058
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 52
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Favorites & Locations Sidebar",
+      "rect": {
+        "x": 0,
+        "y": 0.058,
+        "w": 0.18,
+        "h": 0.942
+      },
+      "typicalPx": {
+        "width": 259,
+        "height": 848
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Optional Quick Look Preview Pane",
+      "rect": {
+        "x": 0.79,
+        "y": 0.058,
+        "w": 0.21,
+        "h": 0.942
+      },
+      "typicalPx": {
+        "width": 302,
+        "height": 848
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Column / List File Browser Stage",
+      "rect": {
+        "x": 0.18,
+        "y": 0.058,
+        "w": 0.61,
+        "h": 0.942
+      },
+      "typicalPx": {
+        "width": 878,
+        "height": 848
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Quick Action / Share",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.78,
+      "y": 0.011,
+      "w": 0.1,
+      "h": 0.036
+    },
+    "accentRole": "high-contrast-neutral"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 302
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Cmd+F / Space",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Hide Preview pane (Shift+Cmd+P) by default; rely on Spacebar Quick Look.",
+    "scale150Note": "Cap Miller columns at 3 visible columns cleanly with horizontal scroll."
+  },
+  "copyThis": [
+    "Spacebar Quick Look eliminates need for permanent heavy preview panels",
+    "Miller Column view displays hierarchy path and selection metadata simultaneously"
+  ],
+  "avoidThis": [
+    "Multi-row Windows Explorer ribbons obscuring file lists"
+  ]
+}

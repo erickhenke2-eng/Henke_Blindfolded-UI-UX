@@ -1,0 +1,98 @@
+{
+  "id": "itch-io-desktop",
+  "name": "itch.io Desktop",
+  "vendor": "itch.io",
+  "mode": "workbench",
+  "archetypeId": "stores-launchers-streaming",
+  "archetypeName": "Stores, Launchers & Streaming",
+  "referenceUrl": "https://itch.io/app",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2181,
+  "canvasRatio": 0.7819,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Browser-Style Tabs & Search Bar",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.058
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 52
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Library, Collections & Downloads Rail",
+      "rect": {
+        "x": 0,
+        "y": 0.058,
+        "w": 0.17,
+        "h": 0.942
+      },
+      "typicalPx": {
+        "width": 245,
+        "height": 848
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Indie Storefront / Installed Games Grid",
+      "rect": {
+        "x": 0.17,
+        "y": 0.058,
+        "w": 0.83,
+        "h": 0.942
+      },
+      "typicalPx": {
+        "width": 1195,
+        "height": 848
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Install / Launch",
+    "quadrant": "center-stage",
+    "rect": {
+      "x": 0.21,
+      "y": 0.4,
+      "w": 0.12,
+      "h": 0.05
+    },
+    "accentRole": "record-danger"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 245
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+T / Ctrl+L",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Keep tab bar compact so embedded indie game pages retain >=80% viewport.",
+    "scale150Note": "Reflow game cards to 2-3 columns cleanly at 150% Windows scaling."
+  },
+  "copyThis": [
+    "Browser-like tab bar lets users compare multiple indie builds without losing scroll",
+    "Dedicated Downloads tab inside slim left sidebar"
+  ],
+  "avoidThis": [
+    "Auto-playing heavy hero videos slowing down low-spec storefront browsing"
+  ]
+}

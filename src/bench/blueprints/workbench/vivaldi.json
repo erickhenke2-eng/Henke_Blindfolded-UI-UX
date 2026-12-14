@@ -1,0 +1,114 @@
+{
+  "id": "vivaldi",
+  "name": "Vivaldi",
+  "vendor": "Vivaldi Technologies",
+  "mode": "workbench",
+  "archetypeId": "browsers-research",
+  "archetypeName": "Browsers & Research Workspaces",
+  "referenceUrl": "https://vivaldi.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.1552,
+  "canvasRatio": 0.8448,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Workspaces, Tabs & Address Bar",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.082
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 74
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Collapsible Web Panel Strip",
+      "rect": {
+        "x": 0,
+        "y": 0.082,
+        "w": 0.04,
+        "h": 0.88
+      },
+      "typicalPx": {
+        "width": 58,
+        "height": 792
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Zoom & Page Tiling Status Footer",
+      "rect": {
+        "x": 0,
+        "y": 0.962,
+        "w": 1,
+        "h": 0.038
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 34
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Tiled Split-Screen Research Stage",
+      "rect": {
+        "x": 0.04,
+        "y": 0.082,
+        "w": 0.96,
+        "h": 0.88
+      },
+      "typicalPx": {
+        "width": 1382,
+        "height": 792
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Quick Commands (F2)",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.15,
+      "y": 0.045,
+      "w": 0.58,
+      "h": 0.032
+    },
+    "accentRole": "high-contrast-neutral"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 58
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "F2 / Ctrl+F11",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Use F4 to toggle Panel drawer and F2 Quick Commands instead of permanent sidebars.",
+    "scale150Note": "Keep bottom Status Bar auto-hidden or compact at 150% DPI."
+  },
+  "copyThis": [
+    "F2 Quick Commands overlay searches tabs, bookmarks, and browser commands",
+    "Native Tab Tiling displays 2-4 research pages side-by-side inside one window"
+  ],
+  "avoidThis": [
+    "Keeping top tab bar + side panel + bottom status + bookmark bar all visible on small screens"
+  ]
+}

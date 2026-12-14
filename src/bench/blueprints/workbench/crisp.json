@@ -1,0 +1,114 @@
+{
+  "id": "crisp",
+  "name": "Crisp",
+  "vendor": "Crisp IM",
+  "mode": "workbench",
+  "archetypeId": "communication-community",
+  "archetypeName": "Communication & Community",
+  "referenceUrl": "https://crisp.chat/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.4596,
+  "canvasRatio": 0.5404,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Inbox Status, SLA & Resolve Header",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.052
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 47
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Support Queue & Filters",
+      "rect": {
+        "x": 0,
+        "y": 0.052,
+        "w": 0.22,
+        "h": 0.948
+      },
+      "typicalPx": {
+        "width": 317,
+        "height": 853
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Customer Profile & Session Context",
+      "rect": {
+        "x": 0.79,
+        "y": 0.052,
+        "w": 0.21,
+        "h": 0.948
+      },
+      "typicalPx": {
+        "width": 302,
+        "height": 853
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Live Conversation & Internal Notes",
+      "rect": {
+        "x": 0.22,
+        "y": 0.052,
+        "w": 0.57,
+        "h": 0.948
+      },
+      "typicalPx": {
+        "width": 821,
+        "height": 853
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Resolve / Reply",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.67,
+      "y": 0.009,
+      "w": 0.105,
+      "h": 0.036
+    },
+    "accentRole": "status-action"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 302
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+K / R",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Right Customer Context drawer collapses into toggleable icon tabs.",
+    "scale150Note": "Keep Queue + Reply + Context readable by collapsing left workspace icons at 150% DPI."
+  },
+  "copyThis": [
+    "Clear color distinction between public Reply and yellow Internal Note mode",
+    "Right-hand Customer Context card shows browser, plan, and past tickets inline"
+  ],
+  "avoidThis": [
+    "Mixing internal team notes with customer-facing text without unmistakable background shift"
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "id": "apple-compressor",
+  "name": "Apple Compressor",
+  "vendor": "Apple",
+  "mode": "workbench",
+  "archetypeId": "video-nle-vfx",
+  "archetypeName": "Video NLE & VFX",
+  "referenceUrl": "https://www.apple.com/final-cut-pro/compressor/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.5383,
+  "canvasRatio": 0.4617,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Preset & Destination Header",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.06
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 54
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Encoding Presets & Destinations",
+      "rect": {
+        "x": 0,
+        "y": 0.06,
+        "w": 0.22,
+        "h": 0.855
+      },
+      "typicalPx": {
+        "width": 317,
+        "height": 770
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Codec & Bitrate Inspector",
+      "rect": {
+        "x": 0.76,
+        "y": 0.06,
+        "w": 0.24,
+        "h": 0.855
+      },
+      "typicalPx": {
+        "width": 346,
+        "height": 770
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Batch Progress & Start Batch Footer",
+      "rect": {
+        "x": 0,
+        "y": 0.915,
+        "w": 1,
+        "h": 0.085
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 77
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Batch Queue & Preview Monitor",
+      "rect": {
+        "x": 0.22,
+        "y": 0.06,
+        "w": 0.54,
+        "h": 0.855
+      },
+      "typicalPx": {
+        "width": 778,
+        "height": 770
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Start Batch",
+    "quadrant": "bottom-dock",
+    "rect": {
+      "x": 0.84,
+      "y": 0.905,
+      "w": 0.145,
+      "h": 0.052
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 345
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Cmd+B",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Auto-collapse Presets rail after dragging preset onto batch job.",
+    "scale150Note": "Keep right Codec Inspector docked at <=300px and scroll vertically cleanly."
+  },
+  "copyThis": [
+    "Clean 3-column batch pipeline: Presets -> Job Queue -> Codec Inspector",
+    "Unambiguous Start Batch primary CTA isolated in bottom-right footer"
+  ],
+  "avoidThis": [
+    "Hiding bitrate/codec overrides behind multi-tabbed modal dialogs"
+  ]
+}

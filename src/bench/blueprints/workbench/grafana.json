@@ -1,0 +1,98 @@
+{
+  "id": "grafana",
+  "name": "Grafana",
+  "vendor": "Grafana Labs",
+  "mode": "workbench",
+  "archetypeId": "monitoring-finance-dashboards",
+  "archetypeName": "Monitoring, Finance & System Dashboards",
+  "referenceUrl": "https://grafana.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2205,
+  "canvasRatio": 0.7795,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Breadcrumb + Sticky Time-Range & Refresh Controls",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.072
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 65
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Collapsible Dashboards / Explore Mega-Menu",
+      "rect": {
+        "x": 0,
+        "y": 0.072,
+        "w": 0.16,
+        "h": 0.928
+      },
+      "typicalPx": {
+        "width": 230,
+        "height": 835
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Responsive 24-Column Telemetry Panel Grid",
+      "rect": {
+        "x": 0.16,
+        "y": 0.072,
+        "w": 0.84,
+        "h": 0.928
+      },
+      "typicalPx": {
+        "width": 1210,
+        "height": 835
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Refresh / Save Dashboard",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.85,
+      "y": 0.016,
+      "w": 0.135,
+      "h": 0.04
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 230
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+K / D R",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Collapse left navigation menu (`[`) so 24-col panel grid uses full horizontal span.",
+    "scale150Note": "Ensure time-range picker and variable dropdowns stay single-row without wrapping."
+  },
+  "copyThis": [
+    "Left nav collapsed by default in dashboard view maximizing time-series width",
+    "Consistent top-right Time Range + Auto-Refresh cluster"
+  ],
+  "avoidThis": [
+    "Forcing 4-column tiny sparkline rows unreadable at 150% DPI"
+  ]
+}

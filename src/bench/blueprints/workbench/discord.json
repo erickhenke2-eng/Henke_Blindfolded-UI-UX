@@ -1,0 +1,114 @@
+{
+  "id": "discord",
+  "name": "Discord",
+  "vendor": "Discord",
+  "mode": "workbench",
+  "archetypeId": "communication-community",
+  "archetypeName": "Communication & Community",
+  "referenceUrl": "https://discord.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.411,
+  "canvasRatio": 0.589,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Channel Topic, Pins, Member Toggle & Search",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.05
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 45
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Server Rail (72px) + Channel List + Voice Dock",
+      "rect": {
+        "x": 0,
+        "y": 0.05,
+        "w": 0.21,
+        "h": 0.95
+      },
+      "typicalPx": {
+        "width": 302,
+        "height": 855
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Collapsible Member List Drawer",
+      "rect": {
+        "x": 0.83,
+        "y": 0.05,
+        "w": 0.17,
+        "h": 0.95
+      },
+      "typicalPx": {
+        "width": 245,
+        "height": 855
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Active Channel Message Stream + Composer",
+      "rect": {
+        "x": 0.21,
+        "y": 0.05,
+        "w": 0.62,
+        "h": 0.95
+      },
+      "typicalPx": {
+        "width": 893,
+        "height": 855
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Join Voice / Send",
+    "quadrant": "left-rail",
+    "rect": {
+      "x": 0.055,
+      "y": 0.9,
+      "w": 0.145,
+      "h": 0.048
+    },
+    "accentRole": "status-action"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 245
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+K / Ctrl+F",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Collapse right Member List (`Ctrl+U` / top icon) on 125% DPI to keep chat wide.",
+    "scale150Note": "Preserve persistent bottom-left Voice/Mic/Deafen dock without clipping avatars."
+  },
+  "copyThis": [
+    "Persistent bottom-left Voice & Mute/Deafen status dock always reachable in 1 click",
+    "Ctrl+K Quick Switcher jumps across servers, channels, and DMs instantaneously"
+  ],
+  "avoidThis": [
+    "Keeping right Member List forced open on <=1100px effective viewport widths"
+  ]
+}

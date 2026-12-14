@@ -1,0 +1,114 @@
+{
+  "id": "lm-studio",
+  "name": "LM Studio",
+  "vendor": "Element Labs",
+  "mode": "workbench",
+  "archetypeId": "creative-utilities-nocode",
+  "archetypeName": "Creative Utilities, AI Runners & No-Code",
+  "referenceUrl": "https://lmstudio.ai/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.4242,
+  "canvasRatio": 0.5758,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Loaded Model Selector, VRAM Pill & Eject",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.056
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 50
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Chat History & Mode Switcher (Chat/Dev)",
+      "rect": {
+        "x": 0,
+        "y": 0.056,
+        "w": 0.18,
+        "h": 0.944
+      },
+      "typicalPx": {
+        "width": 259,
+        "height": 850
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Sampling, Context & GPU Offload Inspector",
+      "rect": {
+        "x": 0.79,
+        "y": 0.056,
+        "w": 0.21,
+        "h": 0.944
+      },
+      "typicalPx": {
+        "width": 302,
+        "height": 850
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Local LLM Chat & Structured Output Stage",
+      "rect": {
+        "x": 0.18,
+        "y": 0.056,
+        "w": 0.61,
+        "h": 0.944
+      },
+      "typicalPx": {
+        "width": 878,
+        "height": 850
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Load Model / Send",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.42,
+      "y": 0.01,
+      "w": 0.18,
+      "h": 0.038
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 302
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+L / Ctrl+N",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Collapse right Context/GPU drawer during regular chat sessions.",
+    "scale150Note": "Keep VRAM usage badge visible in top bar without truncating model name."
+  },
+  "copyThis": [
+    "Top-center Model Loader + live RAM/VRAM telemetry pill always visible",
+    "Collapsible right Inference Inspector keeps GPU layer/context controls cleanly grouped"
+  ],
+  "avoidThis": [
+    "Exposing 40 raw llama.cpp CLI flags without sensible beginner vs power-user fold"
+  ]
+}

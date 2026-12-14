@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+<rect width="960" height="540" fill="#0b0f17"/>
+<g font-family="ui-monospace,SFMono-Regular,Consolas,monospace">
+<rect x="0" y="0" width="960" height="34" fill="#0f1624" stroke="#1e293b"/>
+<text x="12" y="21" font-size="12" font-weight="700" fill="#f1f5f9">Architectural Bento Showcase (showcase-prod…</text>
+<rect x="442" y="7" width="164" height="20" rx="3" fill="#172554" stroke="#3b82f6"/>
+<text x="450" y="21" font-size="10" fill="#bfdbfe">CHROME 28% | STAGE 72%</text>
+<rect x="614" y="7" width="166" height="20" rx="3" fill="#1e293b" stroke="#475569"/>
+<text x="622" y="21" font-size="10" fill="#cbd5e1">INSP:NONE</text>
+<rect x="788" y="7" width="160" height="20" rx="3" fill="#2e1065" stroke="#8b5cf6"/>
+<text x="796" y="21" font-size="10" fill="#ddd6fe">CMD:NONE</text>
+<rect x="115" y="45" width="730" height="30" rx="3" fill="#182235" stroke="#475569" stroke-width="1.2"/><text x="121" y="60" font-size="10" font-weight="600" fill="#e2e8f0">Centered Pill Navigation</text><text x="121" y="72" font-size="9" fill="#64748b">1094x56</text>
+<rect x="211" y="87" width="538" height="115" rx="3" fill="#0f1726" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 3"/><text x="217" y="102" font-size="10" font-weight="600" fill="#7dd3fc">Concise Centered Hero + Dual CTA</text><text x="217" y="114" font-size="9" fill="#64748b">806x216</text>
+<rect x="58" y="240" width="845" height="250" rx="3" fill="#131b2b" stroke="#334155" stroke-width="1.2"/><text x="64" y="255" font-size="10" font-weight="600" fill="#94a3b8">Asymmetric 2:1 + 1:1 Architectural Bento Grid</text><text x="64" y="267" font-size="9" fill="#64748b">1267x468</text>
+<rect x="326" y="204" width="144" height="25" rx="4" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.8"/>
+<text x="331" y="219" font-size="10" font-weight="700" fill="#dbeafe">CTA: Get Started F…</text>
+<rect x="0" y="514" width="960" height="26" fill="#0f1624" stroke="#1e293b"/>
+<text x="12" y="531" font-size="10" fill="#94a3b8">125%: Keep consistent 16px/20px bento gutter aligned to 4px rhy… | 150%: Reflow 3-column bento row into 2-column grid to kee…</text>
+</g></svg>

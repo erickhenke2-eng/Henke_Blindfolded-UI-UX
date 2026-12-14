@@ -1,0 +1,98 @@
+{
+  "id": "sharex",
+  "name": "ShareX",
+  "vendor": "ShareX Team",
+  "mode": "workbench",
+  "archetypeId": "creative-utilities-nocode",
+  "archetypeName": "Creative Utilities, AI Runners & No-Code",
+  "referenceUrl": "https://getsharex.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2401,
+  "canvasRatio": 0.7599,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "History Filter & Quick Capture Header",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.056
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 50
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Capture, Upload & Tools Action Rail",
+      "rect": {
+        "x": 0,
+        "y": 0.056,
+        "w": 0.195,
+        "h": 0.944
+      },
+      "typicalPx": {
+        "width": 281,
+        "height": 850
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Capture History Thumbnail Grid + Preview",
+      "rect": {
+        "x": 0.195,
+        "y": 0.056,
+        "w": 0.805,
+        "h": 0.944
+      },
+      "typicalPx": {
+        "width": 1159,
+        "height": 850
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Capture Region",
+    "quadrant": "left-rail",
+    "rect": {
+      "x": 0.014,
+      "y": 0.072,
+      "w": 0.165,
+      "h": 0.046
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 281
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "PrintScreen / Ctrl+PrintScreen",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Enable dark modern theme and keep Capture actions top of left rail.",
+    "scale150Note": "Ensure annotation editor floating toolbar stays within 720p monitor edges."
+  },
+  "copyThis": [
+    "Immediate left-rail task hierarchy: Capture -> Upload -> Workflows -> History",
+    "Instant headless hotkey capture bypassing main window entirely"
+  ],
+  "avoidThis": [
+    "Exposing 60 nested WinForms checkboxes in flat settings dialogs without search"
+  ]
+}

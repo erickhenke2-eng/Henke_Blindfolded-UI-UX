@@ -1,0 +1,114 @@
+{
+  "id": "n8n",
+  "name": "n8n",
+  "vendor": "n8n.io",
+  "mode": "workbench",
+  "archetypeId": "creative-utilities-nocode",
+  "archetypeName": "Creative Utilities, AI Runners & No-Code",
+  "referenceUrl": "https://n8n.io/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.263,
+  "canvasRatio": 0.737,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Workflow Title, Active Toggle & Save",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.058
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 52
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Collapsible Workflows & Executions Nav",
+      "rect": {
+        "x": 0,
+        "y": 0.058,
+        "w": 0.145,
+        "h": 0.862
+      },
+      "typicalPx": {
+        "width": 209,
+        "height": 776
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Floating Test Workflow CTA + Execution Status",
+      "rect": {
+        "x": 0,
+        "y": 0.92,
+        "w": 1,
+        "h": 0.08
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 72
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Node-Graph Automation Canvas",
+      "rect": {
+        "x": 0.145,
+        "y": 0.058,
+        "w": 0.855,
+        "h": 0.862
+      },
+      "typicalPx": {
+        "width": 1231,
+        "height": 776
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Test Workflow / Save",
+    "quadrant": "bottom-dock",
+    "rect": {
+      "x": 0.43,
+      "y": 0.9,
+      "w": 0.14,
+      "h": 0.054
+    },
+    "accentRole": "record-danger"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 360
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+S / Tab",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Collapse left nav into slim icon strip so node graph retains >=80% width.",
+    "scale150Note": "Right node-addition drawer slides cleanly without shifting existing node coordinates."
+  },
+  "copyThis": [
+    "Unmistakable centered bottom Test Workflow CTA pill anchored over canvas",
+    "3-column Input -> Parameters -> Output modal for node editing without guessing shapes"
+  ],
+  "avoidThis": [
+    "Permanently pinning node parameter inspectors over the workflow graph"
+  ]
+}

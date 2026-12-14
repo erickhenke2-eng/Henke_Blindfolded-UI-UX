@@ -1,0 +1,98 @@
+{
+  "id": "task-manager-win11",
+  "name": "Task Manager Win11",
+  "vendor": "Microsoft",
+  "mode": "workbench",
+  "archetypeId": "monitoring-finance-dashboards",
+  "archetypeName": "Monitoring, Finance & System Dashboards",
+  "referenceUrl": "https://support.microsoft.com/en-us/windows/task-manager",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2171,
+  "canvasRatio": 0.7829,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Process Search + Run New Task / End Task",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.068
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 61
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Processes / Performance / Startup Nav",
+      "rect": {
+        "x": 0,
+        "y": 0.068,
+        "w": 0.16,
+        "h": 0.932
+      },
+      "typicalPx": {
+        "width": 230,
+        "height": 839
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Live Resource Heatmap Table / Graphs",
+      "rect": {
+        "x": 0.16,
+        "y": 0.068,
+        "w": 0.84,
+        "h": 0.932
+      },
+      "typicalPx": {
+        "width": 1210,
+        "height": 839
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "End Task",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.865,
+      "y": 0.014,
+      "w": 0.12,
+      "h": 0.04
+    },
+    "accentRole": "record-danger"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 230
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+Shift+Esc / Alt+E",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Win11 Mica navigation collapses to icons at 125%/150% DPI automatically.",
+    "scale150Note": "Keep top End Task & Run New Task action buttons pinned above scrolling process list."
+  },
+  "copyThis": [
+    "Moving End Task into top-right header action bar prevents accidental clicks while list sorts",
+    "Heatmap intensity cells (CPU/Memory/Disk) allow instant 1-second squint triage"
+  ],
+  "avoidThis": [
+    "Placing destructive End Task button directly next to moving table rows"
+  ]
+}

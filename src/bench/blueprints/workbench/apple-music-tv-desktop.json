@@ -1,0 +1,114 @@
+{
+  "id": "apple-music-tv-desktop",
+  "name": "Apple Music / TV Desktop",
+  "vendor": "Apple",
+  "mode": "workbench",
+  "archetypeId": "stores-launchers-streaming",
+  "archetypeName": "Stores, Launchers & Streaming",
+  "referenceUrl": "https://www.apple.com/apple-music/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.4231,
+  "canvasRatio": 0.5769,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Playback Transport + Volume + Lyrics Toggle",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.062
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 56
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Search + Listen Now / Library Sidebar",
+      "rect": {
+        "x": 0,
+        "y": 0.062,
+        "w": 0.175,
+        "h": 0.938
+      },
+      "typicalPx": {
+        "width": 252,
+        "height": 844
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Collapsible Lyrics / Up Next Drawer",
+      "rect": {
+        "x": 0.79,
+        "y": 0.062,
+        "w": 0.21,
+        "h": 0.938
+      },
+      "typicalPx": {
+        "width": 302,
+        "height": 844
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Editorial Album / Video Stage",
+      "rect": {
+        "x": 0.175,
+        "y": 0.062,
+        "w": 0.615,
+        "h": 0.938
+      },
+      "typicalPx": {
+        "width": 886,
+        "height": 844
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Play / Watch Now",
+    "quadrant": "center-stage",
+    "rect": {
+      "x": 0.36,
+      "y": 0.36,
+      "w": 0.125,
+      "h": 0.048
+    },
+    "accentRole": "record-danger"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 302
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Cmd+F / Space",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Lyrics drawer folds cleanly without shifting album cover art layout.",
+    "scale150Note": "Keep top-center LCD playback pill compact so window drag handles remain reachable."
+  },
+  "copyThis": [
+    "Clean top-centered playback LCD + translucent left sidebar hierarchy",
+    "High-legibility synced Lyrics right drawer that never obscures album controls"
+  ],
+  "avoidThis": [
+    "Tiny unclickable scrubber bars or colliding sidebar badges at 150% DPI"
+  ]
+}

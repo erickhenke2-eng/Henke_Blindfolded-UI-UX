@@ -1,0 +1,99 @@
+{
+  "id": "linear",
+  "name": "Linear",
+  "vendor": "Linear",
+  "mode": "workbench",
+  "archetypeId": "productivity-apple-hig",
+  "archetypeName": "Productivity & Apple HIG Precision",
+  "referenceUrl": "https://linear.app/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2068,
+  "canvasRatio": 0.7932,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Filter, Display & View Mode Header",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.05
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 45
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Workspace & Teams Rail",
+      "rect": {
+        "x": 0,
+        "y": 0.05,
+        "w": 0.165,
+        "h": 0.95
+      },
+      "typicalPx": {
+        "width": 238,
+        "height": 855
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Keyboard-First Issue List / Board Stage",
+      "rect": {
+        "x": 0.165,
+        "y": 0.05,
+        "w": 0.835,
+        "h": 0.95
+      },
+      "typicalPx": {
+        "width": 1202,
+        "height": 855
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "New Issue (C)",
+    "quadrant": "left-rail",
+    "rect": {
+      "x": 0.015,
+      "y": 0.07,
+      "w": 0.135,
+      "h": 0.042
+    },
+    "accentRole": "high-contrast-neutral"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 288
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Cmd+K / C / /",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Collapse left rail via `[` key so issue list holds >=82% width at 125% DPI.",
+    "scale150Note": "Ensure issue row metadata pills (Priority, Status, Assignee) never wrap to 2 lines."
+  },
+  "copyThis": [
+    "World reference for dark-mode keyboard density: single-key actions (C, E, S, A, P)",
+    "Cmd+K Command Menu executes every workflow without touching the mouse",
+    "Ultra-clean luminance hierarchy (#0d0e11 bg, #15171c surface, crisp 1px borders)"
+  ],
+  "avoidThis": [
+    "Heavy drop-shadows, oversized 24px card paddings, or slow modal transitions"
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "logic-pro",
+  "name": "Logic Pro",
+  "vendor": "Apple",
+  "mode": "workbench",
+  "archetypeId": "daw-audio",
+  "archetypeName": "DAW & Audio Production",
+  "referenceUrl": "https://www.apple.com/logic-pro/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2684,
+  "canvasRatio": 0.7316,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "LCD Transport & Mode Bar",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.068
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 61
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Contextual Track Inspector",
+      "rect": {
+        "x": 0,
+        "y": 0.068,
+        "w": 0.175,
+        "h": 0.692
+      },
+      "typicalPx": {
+        "width": 252,
+        "height": 623
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Smart Controls / Piano Roll Editor",
+      "rect": {
+        "x": 0,
+        "y": 0.76,
+        "w": 1,
+        "h": 0.24
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 216
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Single-Window Tracks Arrangement Stage",
+      "rect": {
+        "x": 0.175,
+        "y": 0.068,
+        "w": 0.825,
+        "h": 0.692
+      },
+      "typicalPx": {
+        "width": 1188,
+        "height": 623
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Record / Bounce",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.31,
+      "y": 0.012,
+      "w": 0.095,
+      "h": 0.044
+    },
+    "accentRole": "record-danger"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 252
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "I / Y / E",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Keep single-window density; toggle Library (Y) and Smart Controls (B) independently.",
+    "scale150Note": "Fold Library drawer and shrink Smart Controls height so Track Lanes retain >=56% height."
+  },
+  "copyThis": [
+    "Single-window docked architecture with zero floating dialog clutter",
+    "Contextual left Inspector (I) dynamically bound to selected track or region",
+    "Lower Smart Controls dock keeps rotary knobs and Piano Roll one keystroke away"
+  ],
+  "avoidThis": [
+    "Detached overlapping plugin/channel windows obscuring arrangement grid",
+    "Burying transport record/play state outside top fixed LCD bar"
+  ]
+}

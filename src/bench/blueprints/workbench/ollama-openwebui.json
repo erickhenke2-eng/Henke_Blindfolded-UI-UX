@@ -1,0 +1,98 @@
+{
+  "id": "ollama-openwebui",
+  "name": "Ollama / OpenWebUI",
+  "vendor": "Ollama & Open WebUI",
+  "mode": "workbench",
+  "archetypeId": "creative-utilities-nocode",
+  "archetypeName": "Creative Utilities, AI Runners & No-Code",
+  "referenceUrl": "https://openwebui.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2196,
+  "canvasRatio": 0.7804,
+  "densityMode": "editorial",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Model Switcher, Temp Chat & Controls Toggle",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.054
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 49
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Collapsible Thread History Rail",
+      "rect": {
+        "x": 0,
+        "y": 0.054,
+        "w": 0.175,
+        "h": 0.946
+      },
+      "typicalPx": {
+        "width": 252,
+        "height": 851
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Centered Markdown & Code Artifact Stage",
+      "rect": {
+        "x": 0.175,
+        "y": 0.054,
+        "w": 0.825,
+        "h": 0.946
+      },
+      "typicalPx": {
+        "width": 1188,
+        "height": 851
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "New Chat / Send",
+    "quadrant": "left-rail",
+    "rect": {
+      "x": 0.015,
+      "y": 0.068,
+      "w": 0.145,
+      "h": 0.044
+    },
+    "accentRole": "high-contrast-neutral"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 252
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+Shift+O / Ctrl+/",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Auto-hide left history sidebar on narrow windows; right Model Controls stay closed until clicked.",
+    "scale150Note": "Maintain ~760px centered reading corridor for markdown and code blocks."
+  },
+  "copyThis": [
+    "Clean centered chat corridor with top-left Model Switcher and collapsible sidebars",
+    "Right-side Model Parameters drawer stays hidden unless explicitly toggled"
+  ],
+  "avoidThis": [
+    "Stretching prose lines across full 1440px width making code/text hard to scan"
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "id": "spotify-desktop",
+  "name": "Spotify Desktop",
+  "vendor": "Spotify",
+  "mode": "workbench",
+  "archetypeId": "stores-launchers-streaming",
+  "archetypeName": "Stores, Launchers & Streaming",
+  "referenceUrl": "https://open.spotify.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.4792,
+  "canvasRatio": 0.5208,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Home, Centered Search Bar & Profile",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.06
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 54
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Your Library Playlists Rail",
+      "rect": {
+        "x": 0,
+        "y": 0.06,
+        "w": 0.19,
+        "h": 0.84
+      },
+      "typicalPx": {
+        "width": 274,
+        "height": 756
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Collapsible Now Playing View",
+      "rect": {
+        "x": 0.81,
+        "y": 0.06,
+        "w": 0.19,
+        "h": 0.84
+      },
+      "typicalPx": {
+        "width": 274,
+        "height": 756
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Persistent Playback Transport Bar",
+      "rect": {
+        "x": 0,
+        "y": 0.9,
+        "w": 1,
+        "h": 0.1
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 90
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Album / Playlist Tracklist Stage",
+      "rect": {
+        "x": 0.19,
+        "y": 0.06,
+        "w": 0.62,
+        "h": 0.84
+      },
+      "typicalPx": {
+        "width": 893,
+        "height": 756
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Play / Shuffle",
+    "quadrant": "center-stage",
+    "rect": {
+      "x": 0.215,
+      "y": 0.34,
+      "w": 0.06,
+      "h": 0.06
+    },
+    "accentRole": "status-action"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 274
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+K / Space",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Collapse Library to 72px artwork strip and close right Now Playing at 125% DPI.",
+    "scale150Note": "Ensure bottom playback transport preserves track title + scrubber + volume without overlap."
+  },
+  "copyThis": [
+    "Signature green circular Play CTA inside playlist hero header",
+    "Always-visible bottom playback transport dock anchored across every route",
+    "Collapsible left Library (expanded vs icon-only artwork mode)"
+  ],
+  "avoidThis": [
+    "Forcing both right Now Playing + Friend Activity open simultaneously on 1366px screens"
+  ]
+}

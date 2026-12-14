@@ -1,0 +1,116 @@
+{
+  "id": "ableton-live",
+  "name": "Ableton Live",
+  "vendor": "Ableton",
+  "mode": "workbench",
+  "archetypeId": "daw-audio",
+  "archetypeName": "DAW & Audio Production",
+  "referenceUrl": "https://www.ableton.com/en/live/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2674,
+  "canvasRatio": 0.7326,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Link, Tempo, Transport & View Toggle",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.064
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 58
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Devices & Packs Browser",
+      "rect": {
+        "x": 0,
+        "y": 0.064,
+        "w": 0.18,
+        "h": 0.706
+      },
+      "typicalPx": {
+        "width": 259,
+        "height": 635
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Horizontal Device Chain / Clip Detail",
+      "rect": {
+        "x": 0,
+        "y": 0.77,
+        "w": 1,
+        "h": 0.23
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 207
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Session / Arrangement Matrix Stage",
+      "rect": {
+        "x": 0.18,
+        "y": 0.064,
+        "w": 0.82,
+        "h": 0.706
+      },
+      "typicalPx": {
+        "width": 1181,
+        "height": 635
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Session Record",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.43,
+      "y": 0.012,
+      "w": 0.105,
+      "h": 0.042
+    },
+    "accentRole": "record-danger"
+  },
+  "inspector": {
+    "present": true,
+    "side": "bottom",
+    "widthPx": 207
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+F / Tab",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Use Tab to flip Session/Arrangement cleanly and Alt+B to fold Browser rail.",
+    "scale150Note": "Collapse bottom Device Detail view when editing long Session scenes at 150% DPI."
+  },
+  "copyThis": [
+    "Flat single-pane device chain along the bottom with zero modal popups",
+    "Tab key instant flip between Session clip matrix and linear Arrangement",
+    "Ctrl+F instant search inside left browser with zero dialog interruption"
+  ],
+  "avoidThis": [
+    "Deep nested menu trees for audio routing when inline drop-downs suffice",
+    "Low-contrast active clip borders against dark grey matrix cells"
+  ]
+}

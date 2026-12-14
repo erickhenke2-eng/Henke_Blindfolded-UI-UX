@@ -1,0 +1,82 @@
+{
+  "id": "windows-terminal",
+  "name": "Windows Terminal",
+  "vendor": "Microsoft",
+  "mode": "workbench",
+  "archetypeId": "ide-ai-dev",
+  "archetypeName": "IDE & AI Developer Tools",
+  "referenceUrl": "https://learn.microsoft.com/en-us/windows/terminal/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.08,
+  "canvasRatio": 0.92,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Tabbed Titlebar + Profile Dropdown",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.052
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 47
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "GPU-Accelerated Terminal Pane Grid",
+      "rect": {
+        "x": 0,
+        "y": 0.052,
+        "w": 1,
+        "h": 0.948
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 853
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "New Tab / Split",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.24,
+      "y": 0.008,
+      "w": 0.08,
+      "h": 0.036
+    },
+    "accentRole": "high-contrast-neutral"
+  },
+  "inspector": {
+    "present": false,
+    "side": "none",
+    "widthPx": 0
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+Shift+P",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Zero side chrome; preserves >94% viewport for terminal buffers at 125% DPI.",
+    "scale150Note": "Ensure font size scaling respects Windows DPI without clipping tab close buttons."
+  },
+  "copyThis": [
+    "Ultra-thin single-row tab strip yielding >94% screen area to terminal stage",
+    "Built-in Command Palette (Ctrl+Shift+P) for split panes and profiles"
+  ],
+  "avoidThis": [
+    "Adding unnecessary left sidebars or persistent status ribbons to a terminal"
+  ]
+}

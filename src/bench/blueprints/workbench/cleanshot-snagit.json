@@ -1,0 +1,114 @@
+{
+  "id": "cleanshot-snagit",
+  "name": "CleanShot / Snagit",
+  "vendor": "MakeTheWeb / TechSmith",
+  "mode": "workbench",
+  "archetypeId": "creative-utilities-nocode",
+  "archetypeName": "Creative Utilities, AI Runners & No-Code",
+  "referenceUrl": "https://cleanshot.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.3293,
+  "canvasRatio": 0.6707,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Annotation Tools (Arrow, Blur, Crop) & Copy CTA",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.062
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 56
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Background Padding, Shadow & Corner Inspector",
+      "rect": {
+        "x": 0.81,
+        "y": 0.062,
+        "w": 0.19,
+        "h": 0.828
+      },
+      "typicalPx": {
+        "width": 274,
+        "height": 745
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Recent Captures Tray Dock",
+      "rect": {
+        "x": 0,
+        "y": 0.89,
+        "w": 1,
+        "h": 0.11
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 99
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Annotated Screenshot Canvas",
+      "rect": {
+        "x": 0,
+        "y": 0.062,
+        "w": 0.81,
+        "h": 0.828
+      },
+      "typicalPx": {
+        "width": 1166,
+        "height": 745
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Copy / Save",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.865,
+      "y": 0.011,
+      "w": 0.12,
+      "h": 0.04
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 274
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+C / Cmd+Shift+4",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Collapse recent captures tray when annotating tall scrolling screenshots.",
+    "scale150Note": "Keep top annotation tool icons >=32px with crisp active state."
+  },
+  "copyThis": [
+    "Top-center single-row annotation tools + top-right Copy/Save primary CTA",
+    "Quick Access floating overlay thumbnail allows instant Copy/Pin without opening editor"
+  ],
+  "avoidThis": [
+    "Requiring 4 clicks to copy an annotated capture to clipboard"
+  ]
+}

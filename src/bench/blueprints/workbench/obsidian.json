@@ -1,0 +1,114 @@
+{
+  "id": "obsidian",
+  "name": "Obsidian",
+  "vendor": "Obsidian",
+  "mode": "workbench",
+  "archetypeId": "productivity-apple-hig",
+  "archetypeName": "Productivity & Apple HIG Precision",
+  "referenceUrl": "https://obsidian.md/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.3812,
+  "canvasRatio": 0.6188,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Note Tabs & Back/Forward Strip",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.048
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 43
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Vault Files & Quick Switcher",
+      "rect": {
+        "x": 0,
+        "y": 0.048,
+        "w": 0.175,
+        "h": 0.952
+      },
+      "typicalPx": {
+        "width": 252,
+        "height": 857
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Backlinks & Outline Drawer",
+      "rect": {
+        "x": 0.825,
+        "y": 0.048,
+        "w": 0.175,
+        "h": 0.952
+      },
+      "typicalPx": {
+        "width": 252,
+        "height": 857
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Markdown Live-Preview Reading Stage",
+      "rect": {
+        "x": 0.175,
+        "y": 0.048,
+        "w": 0.65,
+        "h": 0.952
+      },
+      "typicalPx": {
+        "width": 936,
+        "height": 857
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "New Note",
+    "quadrant": "left-rail",
+    "rect": {
+      "x": 0.025,
+      "y": 0.065,
+      "w": 0.125,
+      "h": 0.038
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 252
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+O / Ctrl+P",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Both left and right drawers fold into slim vertical icon ribbons.",
+    "scale150Note": "Collapse right Backlinks drawer when splitting 2 notes side-by-side."
+  },
+  "copyThis": [
+    "Symmetric collapsible side drawers preserving clean markdown writing center",
+    "Instant Ctrl+O Quick Switcher + Ctrl+P Command Palette"
+  ],
+  "avoidThis": [
+    "Uncapped plugin status-bar clutter stretching bottom bar past single row"
+  ]
+}

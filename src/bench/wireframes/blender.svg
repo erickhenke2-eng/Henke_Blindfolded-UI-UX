@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+<rect width="960" height="540" fill="#0b0f17"/>
+<g font-family="ui-monospace,SFMono-Regular,Consolas,monospace">
+<rect x="0" y="0" width="960" height="34" fill="#0f1624" stroke="#1e293b"/>
+<text x="12" y="21" font-size="12" font-weight="700" fill="#f1f5f9">Blender (design-3d-visual)</text>
+<rect x="442" y="7" width="164" height="20" rx="3" fill="#172554" stroke="#3b82f6"/>
+<text x="450" y="21" font-size="10" fill="#bfdbfe">CHROME 26% | STAGE 74%</text>
+<rect x="614" y="7" width="166" height="20" rx="3" fill="#1e293b" stroke="#475569"/>
+<text x="622" y="21" font-size="10" fill="#cbd5e1">INSP:RIGHT 302px</text>
+<rect x="788" y="7" width="160" height="20" rx="3" fill="#2e1065" stroke="#8b5cf6"/>
+<text x="796" y="21" font-size="10" fill="#ddd6fe">CMD:F3 / T / N</text>
+<rect x="0" y="34" width="960" height="23" rx="3" fill="#182235" stroke="#475569" stroke-width="1.2"/><text x="6" y="49" font-size="10" font-weight="600" fill="#e2e8f0">Workspace Tabs &amp; Scene/ViewLayer Bar</text>
+<rect x="758" y="57" width="202" height="380" rx="3" fill="#151d2e" stroke="#3b4c6b" stroke-width="1.2"/><text x="764" y="72" font-size="10" font-weight="600" fill="#cbd5e1">Outliner (Top) + Properties…</text><text x="764" y="84" font-size="9" fill="#64748b">302x713 [DPI-collapse]</text>
+<rect x="0" y="437" width="960" height="77" rx="3" fill="#182235" stroke="#475569" stroke-width="1.2"/><text x="6" y="452" font-size="10" font-weight="600" fill="#e2e8f0">Timeline / Dope Sheet Strip</text><text x="6" y="464" font-size="9" fill="#64748b">1440x144 [DPI-collapse]</text>
+<rect x="0" y="57" width="758" height="380" rx="3" fill="#0f1726" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 3"/><text x="6" y="72" font-size="10" font-weight="600" fill="#7dd3fc">3D Viewport Stage (T-Shelf Collapsible)</text><text x="6" y="84" font-size="9" fill="#64748b">1138x713</text>
+<rect x="173" y="38" width="91" height="16" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.8"/>
+<text x="178" y="50" font-size="10" font-weight="700" fill="#0f172a">CTA: Render Image</text>
+<rect x="0" y="514" width="960" height="26" fill="#0f1624" stroke="#1e293b"/>
+<text x="12" y="531" font-size="10" fill="#94a3b8">125%: Use T (left tool shelf) and N (right transform shelf) tog… | 150%: Adjust Resolution Scale cleanly; keep vertical icon…</text>
+</g></svg>

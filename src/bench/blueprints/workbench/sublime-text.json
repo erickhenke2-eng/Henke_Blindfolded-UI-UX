@@ -1,0 +1,98 @@
+{
+  "id": "sublime-text",
+  "name": "Sublime Text",
+  "vendor": "Sublime HQ",
+  "mode": "workbench",
+  "archetypeId": "ide-ai-dev",
+  "archetypeName": "IDE & AI Developer Tools",
+  "referenceUrl": "https://www.sublimetext.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.1953,
+  "canvasRatio": 0.8047,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Minimal File Tab Bar",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.042
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 38
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Folders & Open Files Sidebar",
+      "rect": {
+        "x": 0,
+        "y": 0.042,
+        "w": 0.16,
+        "h": 0.958
+      },
+      "typicalPx": {
+        "width": 230,
+        "height": 862
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Zero-Latency Code Editor + Minimap",
+      "rect": {
+        "x": 0.16,
+        "y": 0.042,
+        "w": 0.84,
+        "h": 0.958
+      },
+      "typicalPx": {
+        "width": 1210,
+        "height": 862
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Goto Anything",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.84,
+      "y": 0.006,
+      "w": 0.14,
+      "h": 0.03
+    },
+    "accentRole": "high-contrast-neutral"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 230
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+P / Ctrl+Shift+P",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Hide sidebar via Ctrl+K, Ctrl+B for >92% pure text stage.",
+    "scale150Note": "Minimap auto-scales cleanly; keep tab close hitboxes >=24px."
+  },
+  "copyThis": [
+    "Benchmark-setting >85% pure code stage ratio with zero decorative chrome",
+    "Instant fuzzy Goto Anything (Ctrl+P) with zero animation latency"
+  ],
+  "avoidThis": [
+    "Adding heavy status sidebars or persistent AI banners to lightweight editors"
+  ]
+}

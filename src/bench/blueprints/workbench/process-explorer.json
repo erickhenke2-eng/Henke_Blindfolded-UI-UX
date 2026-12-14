@@ -1,0 +1,98 @@
+{
+  "id": "process-explorer",
+  "name": "Process Explorer",
+  "vendor": "Microsoft Sysinternals",
+  "mode": "workbench",
+  "archetypeId": "monitoring-finance-dashboards",
+  "archetypeName": "Monitoring, Finance & System Dashboards",
+  "referenceUrl": "https://learn.microsoft.com/en-us/sysinternals/downloads/process-explorer",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.219,
+  "canvasRatio": 0.781,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Find Handle, CPU Sparklines & Kill Toolbar",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.068
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 61
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Color-Coded Process Parent-Child Tree",
+      "rect": {
+        "x": 0,
+        "y": 0.068,
+        "w": 1,
+        "h": 0.5965
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 537
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "secondary-panel",
+      "role": "secondary-panel",
+      "label": "Lower Pane DLL / Handle Inspector",
+      "rect": {
+        "x": 0,
+        "y": 0.6645,
+        "w": 1,
+        "h": 0.3355
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 302
+      },
+      "collapsibleAtWindowsDpi": true
+    }
+  ],
+  "primaryCta": {
+    "label": "Find Handle / DLL",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.36,
+      "y": 0.014,
+      "w": 0.11,
+      "h": 0.04
+    },
+    "accentRole": "high-contrast-neutral"
+  },
+  "inspector": {
+    "present": true,
+    "side": "bottom",
+    "widthPx": 320
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+F / Ctrl+L",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Toggle Lower Pane (`Ctrl+L`) off until inspecting specific process handles/DLLs.",
+    "scale150Note": "Respect Windows DPI font metrics so process tree indentation remains clear."
+  },
+  "copyThis": [
+    "Color-coded process states (service, suspended, packed, .NET) scannable in 1 second",
+    "On-demand Lower Pane (`Ctrl+L`) for DLL & Handle inspection without clutter"
+  ],
+  "avoidThis": [
+    "Forcing lower DLL pane open by default on 768p screens"
+  ]
+}

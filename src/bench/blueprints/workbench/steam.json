@@ -1,0 +1,114 @@
+{
+  "id": "steam",
+  "name": "Steam",
+  "vendor": "Valve",
+  "mode": "workbench",
+  "archetypeId": "stores-launchers-streaming",
+  "archetypeName": "Stores, Launchers & Streaming",
+  "referenceUrl": "https://store.steampowered.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2763,
+  "canvasRatio": 0.7237,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Store / Library / Community Header",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.068
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 61
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Game Library Search & Collection List",
+      "rect": {
+        "x": 0,
+        "y": 0.068,
+        "w": 0.185,
+        "h": 0.888
+      },
+      "typicalPx": {
+        "width": 266,
+        "height": 799
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Downloads & Friends Footer Strip",
+      "rect": {
+        "x": 0,
+        "y": 0.956,
+        "w": 1,
+        "h": 0.044
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 40
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Hero Game Banner + Install/Play Stage",
+      "rect": {
+        "x": 0.185,
+        "y": 0.068,
+        "w": 0.815,
+        "h": 0.888
+      },
+      "typicalPx": {
+        "width": 1174,
+        "height": 799
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Play / Install",
+    "quadrant": "center-stage",
+    "rect": {
+      "x": 0.21,
+      "y": 0.38,
+      "w": 0.135,
+      "h": 0.056
+    },
+    "accentRole": "status-action"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 266
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+F",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Keep Friends list as separate pop-out rather than docking inside main Library.",
+    "scale150Note": "Maintain bright green Play / blue Install button contrast directly below game hero."
+  },
+  "copyThis": [
+    "Unmistakable green Play CTA anchored right below hero artwork on game detail page",
+    "Persistent Downloads progress bar in bottom footer visible from any view"
+  ],
+  "avoidThis": [
+    "Hiding game Launch CTA below promotional DLC carousels"
+  ]
+}

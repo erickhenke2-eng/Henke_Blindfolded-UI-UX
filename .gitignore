@@ -1,6 +1,6 @@
 node_modules/
 dist/
-.blindfold-cache/
+.blindfold-cache
 coverage/
 *.log
 .env

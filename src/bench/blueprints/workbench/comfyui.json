@@ -1,0 +1,98 @@
+{
+  "id": "comfyui",
+  "name": "ComfyUI",
+  "vendor": "ComfyOrg",
+  "mode": "workbench",
+  "archetypeId": "creative-utilities-nocode",
+  "archetypeName": "Creative Utilities, AI Runners & No-Code",
+  "referenceUrl": "https://www.comfy.org/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.0947,
+  "canvasRatio": 0.9053,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Workflow Tabs, Queue Prompt & Manager Strip",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.052
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 47
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Queue / Models / Node Library Rail",
+      "rect": {
+        "x": 0,
+        "y": 0.052,
+        "w": 0.045,
+        "h": 0.948
+      },
+      "typicalPx": {
+        "width": 65,
+        "height": 853
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Full-Viewport Node Graph Canvas",
+      "rect": {
+        "x": 0.045,
+        "y": 0.052,
+        "w": 0.955,
+        "h": 0.948
+      },
+      "typicalPx": {
+        "width": 1375,
+        "height": 853
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Queue Prompt",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.84,
+      "y": 0.009,
+      "w": 0.145,
+      "h": 0.036
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 65
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+Enter / Space",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Modern top-bar + slim left icon rail replaces floating draggable Queue box.",
+    "scale150Note": "Keep Queue sidebar collapsed until inspecting generation history."
+  },
+  "copyThis": [
+    "Modern docked top-bar Queue Prompt CTA replacing legacy floating boxes that occluded nodes",
+    "Ctrl+Enter instant generation queue without moving cursor from graph"
+  ],
+  "avoidThis": [
+    "Floating unpinned control palettes blocking node graph wiring"
+  ]
+}

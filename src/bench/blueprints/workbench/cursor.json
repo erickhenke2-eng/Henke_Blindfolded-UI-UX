@@ -1,0 +1,130 @@
+{
+  "id": "cursor",
+  "name": "Cursor",
+  "vendor": "Anysphere",
+  "mode": "workbench",
+  "archetypeId": "ide-ai-dev",
+  "archetypeName": "IDE & AI Developer Tools",
+  "referenceUrl": "https://www.cursor.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.429,
+  "canvasRatio": 0.571,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Command Center & Layout Toggle Bar",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.046
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 41
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Explorer Sidebar",
+      "rect": {
+        "x": 0,
+        "y": 0.046,
+        "w": 0.18,
+        "h": 0.754
+      },
+      "typicalPx": {
+        "width": 259,
+        "height": 679
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "AI Agent / Composer Right Pane",
+      "rect": {
+        "x": 0.76,
+        "y": 0.046,
+        "w": 0.24,
+        "h": 0.754
+      },
+      "typicalPx": {
+        "width": 346,
+        "height": 679
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Integrated Terminal",
+      "rect": {
+        "x": 0,
+        "y": 0.8,
+        "w": 1,
+        "h": 0.2
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 180
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Code Editor & Inline Diff Stage",
+      "rect": {
+        "x": 0.18,
+        "y": 0.046,
+        "w": 0.58,
+        "h": 0.754
+      },
+      "typicalPx": {
+        "width": 835,
+        "height": 679
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Accept / Apply",
+    "quadrant": "right-inspector",
+    "rect": {
+      "x": 0.83,
+      "y": 0.86,
+      "w": 0.145,
+      "h": 0.044
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 346
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+L / Ctrl+K",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Toggle left Explorer off (Ctrl+B) while keeping AI Composer docked right.",
+    "scale150Note": "Auto-collapse left Explorer when right AI Agent pane opens on <=1280px screens."
+  },
+  "copyThis": [
+    "Dedicated right AI Agent pane keeping inline code diffs front and center",
+    "Ctrl+K inline prompt bar directly anchored to code selection"
+  ],
+  "avoidThis": [
+    "Squeezing code editor under 40% width with both Explorer and AI pane open at 150% DPI"
+  ]
+}

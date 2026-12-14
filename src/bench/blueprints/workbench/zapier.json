@@ -1,0 +1,114 @@
+{
+  "id": "zapier",
+  "name": "Zapier",
+  "vendor": "Zapier",
+  "mode": "workbench",
+  "archetypeId": "creative-utilities-nocode",
+  "archetypeName": "Creative Utilities, AI Runners & No-Code",
+  "referenceUrl": "https://zapier.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.3359,
+  "canvasRatio": 0.6641,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Zap Name, Status & Top-Right Publish CTA",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.058
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 52
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Outline / Versions / Copilot Icon Rail",
+      "rect": {
+        "x": 0,
+        "y": 0.058,
+        "w": 0.045,
+        "h": 0.942
+      },
+      "typicalPx": {
+        "width": 65,
+        "height": 848
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Step Setup & Test Inspector Drawer",
+      "rect": {
+        "x": 0.75,
+        "y": 0.058,
+        "w": 0.25,
+        "h": 0.942
+      },
+      "typicalPx": {
+        "width": 360,
+        "height": 848
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Linear Top-Down Trigger-Action Canvas",
+      "rect": {
+        "x": 0.045,
+        "y": 0.058,
+        "w": 0.705,
+        "h": 0.942
+      },
+      "typicalPx": {
+        "width": 1015,
+        "height": 848
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Publish",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.885,
+      "y": 0.01,
+      "w": 0.1,
+      "h": 0.038
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 360
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+K",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Linear centered step cards remain readable beside 360px right step drawer.",
+    "scale150Note": "Allow collapsing right Step Inspector when reviewing multi-branch Paths."
+  },
+  "copyThis": [
+    "Clean top-right Publish CTA paired with subtle Draft/Live status pill",
+    "Step-by-step App -> Event -> Account -> Test inspector checklist"
+  ],
+  "avoidThis": [
+    "Unclear draft vs published state after editing a single step"
+  ]
+}

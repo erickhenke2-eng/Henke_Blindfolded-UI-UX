@@ -1,0 +1,114 @@
+{
+  "id": "developer-docs-landing",
+  "name": "Developer Docs & API Landing",
+  "vendor": "Showcase Gallery (godly.website / darkmodedesign)",
+  "mode": "showcase",
+  "archetypeId": "showcase-developer-docs",
+  "archetypeName": "Showcase: Developer Docs & High-Contrast Pricing",
+  "referenceUrl": "https://darkmodedesign.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.28,
+  "canvasRatio": 0.72,
+  "densityMode": "editorial",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Docs Header, Version & Cmd+K Search",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.064
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 58
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-toc",
+      "role": "left-rail",
+      "label": "API Reference Navigation Tree",
+      "rect": {
+        "x": 0,
+        "y": 0.064,
+        "w": 0.18,
+        "h": 0.936
+      },
+      "typicalPx": {
+        "width": 259,
+        "height": 842
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "reading-corridor",
+      "role": "reading-corridor",
+      "label": "68ch Prose + Endpoint Spec Corridor",
+      "rect": {
+        "x": 0.2,
+        "y": 0.085,
+        "w": 0.44,
+        "h": 0.88
+      },
+      "typicalPx": {
+        "width": 634,
+        "height": 792
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "code-stage",
+      "role": "right-inspector",
+      "label": "Sticky Multi-Language Code & Response Panel",
+      "rect": {
+        "x": 0.66,
+        "y": 0.064,
+        "w": 0.34,
+        "h": 0.936
+      },
+      "typicalPx": {
+        "width": 490,
+        "height": 842
+      },
+      "collapsibleAtWindowsDpi": true
+    }
+  ],
+  "primaryCta": {
+    "label": "Get API Key",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.86,
+      "y": 0.012,
+      "w": 0.125,
+      "h": 0.04
+    },
+    "accentRole": "status-action"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 490
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Cmd+K",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Keep 3-column Stripe/Mintlify docs pattern clean by capping left TOC at 240px.",
+    "scale150Note": "Move sticky right Code panel inline below prose sections below 1100px effective width."
+  },
+  "copyThis": [
+    "Centered Cmd+K search bar in top header + persistent Copy button on every code snippet",
+    "Clean 3-column Docs architecture: Left Nav + 68ch Prose + Sticky Right Code Examples"
+  ],
+  "avoidThis": [
+    "Forcing horizontal page scroll when long curl/JSON examples appear inside narrow columns"
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "supabase-studio",
+  "name": "Supabase Studio",
+  "vendor": "Supabase",
+  "mode": "workbench",
+  "archetypeId": "monitoring-finance-dashboards",
+  "archetypeName": "Monitoring, Finance & System Dashboards",
+  "referenceUrl": "https://supabase.com/dashboard",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.2179,
+  "canvasRatio": 0.7821,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Org / Project / Branch Switcher + Cmd+K",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.052
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 47
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Icon Rail + Table / SQL Schema List",
+      "rect": {
+        "x": 0,
+        "y": 0.052,
+        "w": 0.175,
+        "h": 0.948
+      },
+      "typicalPx": {
+        "width": 252,
+        "height": 853
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Spreadsheet Table Editor / SQL Workbench",
+      "rect": {
+        "x": 0.175,
+        "y": 0.052,
+        "w": 0.825,
+        "h": 0.948
+      },
+      "typicalPx": {
+        "width": 1188,
+        "height": 853
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Run / Insert Row",
+    "quadrant": "center-stage",
+    "rect": {
+      "x": 0.85,
+      "y": 0.085,
+      "w": 0.125,
+      "h": 0.042
+    },
+    "accentRole": "status-action"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 252
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Cmd+K / Ctrl+Enter",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Collapse secondary table list sidebar when editing wide Postgres tables.",
+    "scale150Note": "Slide-over row editor drawer maintains >=360px width without squishing grid."
+  },
+  "copyThis": [
+    "Emerald green primary action CTA stands out cleanly against neutral slate dark UI",
+    "Dual-tier thin icon rail + collapsible schema list"
+  ],
+  "avoidThis": [
+    "Locking table sidebar open while editing 15-column database tables on laptops"
+  ]
+}

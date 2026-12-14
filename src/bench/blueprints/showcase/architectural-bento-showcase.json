@@ -1,0 +1,98 @@
+{
+  "id": "architectural-bento-showcase",
+  "name": "Architectural Bento Showcase",
+  "vendor": "Showcase Gallery (land-book.com)",
+  "mode": "showcase",
+  "archetypeId": "showcase-product-bento",
+  "archetypeName": "Showcase: Interactive Split & Bento Grid",
+  "referenceUrl": "https://land-book.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.28,
+  "canvasRatio": 0.72,
+  "densityMode": "editorial",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Centered Pill Navigation",
+      "rect": {
+        "x": 0.12,
+        "y": 0.022,
+        "w": 0.76,
+        "h": 0.062
+      },
+      "typicalPx": {
+        "width": 1094,
+        "height": 56
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "hero-copy",
+      "role": "reading-corridor",
+      "label": "Concise Centered Hero + Dual CTA",
+      "rect": {
+        "x": 0.22,
+        "y": 0.11,
+        "w": 0.56,
+        "h": 0.24
+      },
+      "typicalPx": {
+        "width": 806,
+        "height": 216
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "bento-grid",
+      "role": "bento-grid",
+      "label": "Asymmetric 2:1 + 1:1 Architectural Bento Grid",
+      "rect": {
+        "x": 0.06,
+        "y": 0.43,
+        "w": 0.88,
+        "h": 0.52
+      },
+      "typicalPx": {
+        "width": 1267,
+        "height": 468
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Get Started Free",
+    "quadrant": "center-stage",
+    "rect": {
+      "x": 0.34,
+      "y": 0.355,
+      "w": 0.15,
+      "h": 0.052
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": false,
+    "side": "none",
+    "widthPx": 0
+  },
+  "commandSearch": {
+    "present": false,
+    "shortcut": "Ctrl+K",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Keep consistent 16px/20px bento gutter aligned to 4px rhythm at 125% DPI.",
+    "scale150Note": "Reflow 3-column bento row into 2-column grid to keep card text >=14px legible."
+  },
+  "copyThis": [
+    "Strict 4px internal/external rhythm across heterogeneous bento tile spans",
+    "Each bento tile communicates one concrete capability with real UI micro-preview"
+  ],
+  "avoidThis": [
+    "Cramming 6 paragraphs inside narrow 1x1 bento tiles with cramped 8px padding"
+  ]
+}

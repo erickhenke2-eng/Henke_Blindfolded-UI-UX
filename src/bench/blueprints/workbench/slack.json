@@ -1,0 +1,114 @@
+{
+  "id": "slack",
+  "name": "Slack",
+  "vendor": "Salesforce / Slack",
+  "mode": "workbench",
+  "archetypeId": "communication-community",
+  "archetypeName": "Communication & Community",
+  "referenceUrl": "https://slack.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.4549,
+  "canvasRatio": 0.5451,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "History Nav & Global Search Bar",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.052
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 47
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Workspace Rail + Channels / DMs Sidebar",
+      "rect": {
+        "x": 0,
+        "y": 0.052,
+        "w": 0.205,
+        "h": 0.948
+      },
+      "typicalPx": {
+        "width": 295,
+        "height": 853
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Contextual Thread / Huddle Drawer",
+      "rect": {
+        "x": 0.78,
+        "y": 0.052,
+        "w": 0.22,
+        "h": 0.948
+      },
+      "typicalPx": {
+        "width": 317,
+        "height": 853
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Primary Channel Feed & Rich Composer",
+      "rect": {
+        "x": 0.205,
+        "y": 0.052,
+        "w": 0.575,
+        "h": 0.948
+      },
+      "typicalPx": {
+        "width": 828,
+        "height": 853
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "New Message / Huddle",
+    "quadrant": "left-rail",
+    "rect": {
+      "x": 0.16,
+      "y": 0.068,
+      "w": 0.036,
+      "h": 0.04
+    },
+    "accentRole": "high-contrast-neutral"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 317
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+K / Ctrl+Shift+D",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Collapse left Channels sidebar (`Ctrl+Shift+D`) when a Thread drawer is open.",
+    "scale150Note": "Right Thread pane overlays or narrows cleanly so main stream stays >=480px."
+  },
+  "copyThis": [
+    "Centered global Search bar in top chrome + Ctrl+K channel switcher",
+    "Right-side contextual Thread drawer preserves main channel scroll position"
+  ],
+  "avoidThis": [
+    "Opening Thread + Canvas + Sidebar simultaneously squeezing chat to <350px"
+  ]
+}

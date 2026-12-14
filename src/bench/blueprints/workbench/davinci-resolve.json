@@ -1,0 +1,130 @@
+{
+  "id": "davinci-resolve",
+  "name": "DaVinci Resolve",
+  "vendor": "Blackmagic Design",
+  "mode": "workbench",
+  "archetypeId": "video-nle-vfx",
+  "archetypeName": "Video NLE & VFX",
+  "referenceUrl": "https://www.blackmagicdesign.com/products/davinciresolve",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.4102,
+  "canvasRatio": 0.5898,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Page Header & Top-Right Quick Export",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.055
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 50
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Media Pool & Effects Library",
+      "rect": {
+        "x": 0,
+        "y": 0.055,
+        "w": 0.19,
+        "h": 0.595
+      },
+      "typicalPx": {
+        "width": 274,
+        "height": 536
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Contextual Clip Inspector",
+      "rect": {
+        "x": 0.79,
+        "y": 0.055,
+        "w": 0.21,
+        "h": 0.595
+      },
+      "typicalPx": {
+        "width": 302,
+        "height": 536
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Cut/Edit Timeline + Page Switcher Dock",
+      "rect": {
+        "x": 0,
+        "y": 0.65,
+        "w": 1,
+        "h": 0.35
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 315
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Dual Source / Timeline Viewer",
+      "rect": {
+        "x": 0.19,
+        "y": 0.055,
+        "w": 0.6,
+        "h": 0.595
+      },
+      "typicalPx": {
+        "width": 864,
+        "height": 536
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Quick Export",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.87,
+      "y": 0.01,
+      "w": 0.115,
+      "h": 0.038
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 302
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Shift+4..8 / F9",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Switch Dual Viewer to Single Viewer on 125% laptop DPI.",
+    "scale150Note": "Hide Media Pool & Inspector toggles via top-left/top-right icons at 150% DPI."
+  },
+  "copyThis": [
+    "Task-focused bottom Page Switcher (Media, Cut, Edit, Fusion, Color, Fairlight, Deliver)",
+    "Contextual right Inspector toggle + consistent dark neutral luminance"
+  ],
+  "avoidThis": [
+    "Forcing dual viewers on 1280x720 / 150% DPI viewports causing micro thumbnails"
+  ]
+}

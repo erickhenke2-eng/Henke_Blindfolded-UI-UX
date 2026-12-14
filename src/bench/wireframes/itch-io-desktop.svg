@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+<rect width="960" height="540" fill="#0b0f17"/>
+<g font-family="ui-monospace,SFMono-Regular,Consolas,monospace">
+<rect x="0" y="0" width="960" height="34" fill="#0f1624" stroke="#1e293b"/>
+<text x="12" y="21" font-size="12" font-weight="700" fill="#f1f5f9">itch.io Desktop (stores-launchers-streaming)</text>
+<rect x="442" y="7" width="164" height="20" rx="3" fill="#172554" stroke="#3b82f6"/>
+<text x="450" y="21" font-size="10" fill="#bfdbfe">CHROME 22% | STAGE 78%</text>
+<rect x="614" y="7" width="166" height="20" rx="3" fill="#1e293b" stroke="#475569"/>
+<text x="622" y="21" font-size="10" fill="#cbd5e1">INSP:LEFT 245px</text>
+<rect x="788" y="7" width="160" height="20" rx="3" fill="#2e1065" stroke="#8b5cf6"/>
+<text x="796" y="21" font-size="10" fill="#ddd6fe">CMD:Ctrl+T / Ctrl…</text>
+<rect x="0" y="34" width="960" height="28" rx="3" fill="#182235" stroke="#475569" stroke-width="1.2"/><text x="6" y="49" font-size="10" font-weight="600" fill="#e2e8f0">Browser-Style Tabs &amp; Search Bar</text><text x="6" y="61" font-size="9" fill="#64748b">1440x52</text>
+<rect x="0" y="62" width="163" height="452" rx="3" fill="#151d2e" stroke="#3b4c6b" stroke-width="1.2"/><text x="6" y="77" font-size="10" font-weight="600" fill="#cbd5e1">Library, Collections &amp;…</text><text x="6" y="89" font-size="9" fill="#64748b">245x848 [DPI-collapse]</text>
+<rect x="163" y="62" width="797" height="452" rx="3" fill="#0f1726" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 3"/><text x="169" y="77" font-size="10" font-weight="600" fill="#7dd3fc">Indie Storefront / Installed Games Grid</text><text x="169" y="89" font-size="9" fill="#64748b">1195x848</text>
+<rect x="202" y="226" width="115" height="24" rx="4" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.8"/>
+<text x="207" y="241" font-size="10" font-weight="700" fill="#fecaca">CTA: Install / Lau…</text>
+<rect x="0" y="514" width="960" height="26" fill="#0f1624" stroke="#1e293b"/>
+<text x="12" y="531" font-size="10" fill="#94a3b8">125%: Keep tab bar compact so embedded indie game pages retain … | 150%: Reflow game cards to 2-3 columns cleanly at 150% Wi…</text>
+</g></svg>

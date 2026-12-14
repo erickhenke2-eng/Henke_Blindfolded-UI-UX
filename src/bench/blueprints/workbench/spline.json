@@ -1,0 +1,114 @@
+{
+  "id": "spline",
+  "name": "Spline",
+  "vendor": "Spline",
+  "mode": "workbench",
+  "archetypeId": "design-3d-visual",
+  "archetypeName": "Design, 3D & Visual Canvas",
+  "referenceUrl": "https://spline.design/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.3911,
+  "canvasRatio": 0.6089,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "3D Primitives, Play & Export Header",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.056
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 50
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Scene Objects Hierarchy",
+      "rect": {
+        "x": 0,
+        "y": 0.056,
+        "w": 0.165,
+        "h": 0.944
+      },
+      "typicalPx": {
+        "width": 238,
+        "height": 850
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Material, Lighting & Events Inspector",
+      "rect": {
+        "x": 0.81,
+        "y": 0.056,
+        "w": 0.19,
+        "h": 0.944
+      },
+      "typicalPx": {
+        "width": 274,
+        "height": 850
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Interactive WebGL 3D Viewport",
+      "rect": {
+        "x": 0.165,
+        "y": 0.056,
+        "w": 0.645,
+        "h": 0.944
+      },
+      "typicalPx": {
+        "width": 929,
+        "height": 850
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Export / Play",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.865,
+      "y": 0.01,
+      "w": 0.12,
+      "h": 0.036
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 274
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+K / Ctrl+\\",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Minimal dark panels keep >64% viewport for 3D scene orbit.",
+    "scale150Note": "Collapse Scene Objects hierarchy when tuning PBR material layers."
+  },
+  "copyThis": [
+    "Figma-like spatial familiarity applied cleanly to real-time 3D scenes",
+    "Stacked Material layers in right Inspector with instant visual toggles"
+  ],
+  "avoidThis": [
+    "Exposing 30-tab legacy 3D shader trees when layered material cards work"
+  ]
+}

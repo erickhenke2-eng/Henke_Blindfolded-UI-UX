@@ -1,0 +1,130 @@
+{
+  "id": "windsurf",
+  "name": "Windsurf",
+  "vendor": "Windsurf",
+  "mode": "workbench",
+  "archetypeId": "ide-ai-dev",
+  "archetypeName": "IDE & AI Developer Tools",
+  "referenceUrl": "https://windsurf.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.4311,
+  "canvasRatio": 0.5689,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Command Bar & Cascade Toggle",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.048
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 43
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Workspace File Explorer",
+      "rect": {
+        "x": 0,
+        "y": 0.048,
+        "w": 0.18,
+        "h": 0.762
+      },
+      "typicalPx": {
+        "width": 259,
+        "height": 686
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Cascade Agentic Flow Pane",
+      "rect": {
+        "x": 0.76,
+        "y": 0.048,
+        "w": 0.24,
+        "h": 0.762
+      },
+      "typicalPx": {
+        "width": 346,
+        "height": 686
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Terminal & Output Dock",
+      "rect": {
+        "x": 0,
+        "y": 0.81,
+        "w": 1,
+        "h": 0.19
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 171
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Code & Multi-File Diff Stage",
+      "rect": {
+        "x": 0.18,
+        "y": 0.048,
+        "w": 0.58,
+        "h": 0.762
+      },
+      "typicalPx": {
+        "width": 835,
+        "height": 686
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Accept All / Run",
+    "quadrant": "right-inspector",
+    "rect": {
+      "x": 0.83,
+      "y": 0.86,
+      "w": 0.145,
+      "h": 0.044
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 346
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+L / Ctrl+I",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Collapse Explorer when Cascade pane is active so diffs remain legible.",
+    "scale150Note": "Stack Cascade review steps cleanly without horizontal scrollbar."
+  },
+  "copyThis": [
+    "Clean Cascade action timeline separating tool runs from code diff acceptance",
+    "Keyboard-first Ctrl+I inline edit without modal blocking"
+  ],
+  "avoidThis": [
+    "Uncollapsed tool-call logs burying the Accept/Reject diff CTA below fold"
+  ]
+}

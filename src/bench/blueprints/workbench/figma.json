@@ -1,0 +1,130 @@
+{
+  "id": "figma",
+  "name": "Figma",
+  "vendor": "Figma",
+  "mode": "workbench",
+  "archetypeId": "design-3d-visual",
+  "archetypeName": "Design, 3D & Visual Canvas",
+  "referenceUrl": "https://www.figma.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.417,
+  "canvasRatio": 0.583,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Minimal Canvas Header & Share/Present",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.05
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 45
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Layers & Assets Rail",
+      "rect": {
+        "x": 0,
+        "y": 0.05,
+        "w": 0.17,
+        "h": 0.89
+      },
+      "typicalPx": {
+        "width": 245,
+        "height": 801
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Design / Prototype Properties Inspector",
+      "rect": {
+        "x": 0.825,
+        "y": 0.05,
+        "w": 0.175,
+        "h": 0.89
+      },
+      "typicalPx": {
+        "width": 252,
+        "height": 801
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Floating Tool Pill (UI3)",
+      "rect": {
+        "x": 0,
+        "y": 0.94,
+        "w": 1,
+        "h": 0.06
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 54
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Infinite Vector Canvas",
+      "rect": {
+        "x": 0.17,
+        "y": 0.05,
+        "w": 0.655,
+        "h": 0.89
+      },
+      "typicalPx": {
+        "width": 943,
+        "height": 801
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Share / Present",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.86,
+      "y": 0.008,
+      "w": 0.125,
+      "h": 0.036
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 252
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+/ / Ctrl+\\",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Fixed 240px side rails + Ctrl+\\ instant UI toggle keep >=65% infinite canvas.",
+    "scale150Note": "Compact UI3 floating bottom tool pill stays clear of corner overlays at 150% DPI."
+  },
+  "copyThis": [
+    "Slim 240px left Layers + right Properties rails with Ctrl+\\ full-canvas toggle",
+    "Floating bottom tool pill freeing top bar for collaboration & Share CTA"
+  ],
+  "avoidThis": [
+    "Expanding sidebars beyond 280px each on standard 1080p/150% displays"
+  ]
+}
