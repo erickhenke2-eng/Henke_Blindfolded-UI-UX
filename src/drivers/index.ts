@@ -40,8 +40,17 @@ export {
 
 export {
   WebPlaywrightDriver,
+  type ChromePanelRole,
+  type FloatingLayerKind,
+  type GeometryBox,
+  type PostSessionChromePanel,
+  type PostSessionClickable,
+  type PostSessionContainer,
   type PostSessionElementGeometry,
+  type PostSessionFloatingLayer,
   type PostSessionGeometrySnapshot,
+  type PostSessionPadding,
+  type PostSessionTextNode,
   type WebPlaywrightDriverConfig,
 } from './WebPlaywrightDriver.js';
 

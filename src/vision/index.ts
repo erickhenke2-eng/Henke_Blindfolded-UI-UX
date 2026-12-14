@@ -63,3 +63,21 @@ export {
   type CamouflageFlag,
   type FindabilityVerdict,
 } from './ButtonCamouflageScorer.js';
+
+export {
+  DEFAULT_WINDOWS_SPACING_PRESETS,
+  auditSpacingAcrossWindowsPresets,
+  auditSpacingFrame,
+  computeRectUnionArea,
+  type DensityMode,
+  type MultiDpiSpacingReport,
+  type PostSessionGeometryDriver,
+  type PresetSpacingAuditEntry,
+  type SpacingAuditInput,
+  type SpacingAuditReport,
+  type SpacingLawId,
+  type SpacingLawReport,
+  type SpacingViolation,
+  type SpacingViolationCode,
+  type SpacingViolationSeverity,
+} from './SpacingPhysicsEngine.js';
