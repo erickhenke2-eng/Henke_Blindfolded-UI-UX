@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.blindfold-cache/
+coverage/
+*.log
+.env
+.env.*
+*.tgz
