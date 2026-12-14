@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Calibration Lab — Flawed App</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: #1a2333;
+    color: #94a3b8;
+    font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+    overflow: hidden;
+  }
+
+  /* Defect 4: Excess chrome (> 50% viewport footprint) */
+  header.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 150px;
+    background: #1e293b;
+    border-bottom: 1px solid #334155;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 10;
+  }
+
+  .herd-bar {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  /* Defect 1: Primary CTA camouflaged gray-on-gray among 12 identical gray sibling buttons */
+  .herd-btn {
+    background: #273447;
+    color: #475569;
+    border: 1px solid #2b394e;
+    border-radius: 4px;
+    height: 22px;
+    width: 72px;
+    padding: 0 6px;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .herd-btn:focus {
+    outline: none;
+  }
+
+  aside.left-rail {
+    position: fixed;
+    top: 150px;
+    left: 0;
+    bottom: 150px;
+    width: 360px;
+    background: #1a2333;
+    border-right: 1px solid #334155;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  aside.right-inspector {
+    position: fixed;
+    top: 150px;
+    right: 0;
+    bottom: 150px;
+    width: 380px;
+    background: #1a2333;
+    border-left: 1px solid #334155;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  footer.bottom-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 150px;
+    background: #1e293b;
+    border-top: 1px solid #334155;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  /* Central stage squeezed between bloated chrome */
+  main.stage {
+    position: fixed;
+    top: 150px;
+    left: 360px;
+    right: 380px;
+    bottom: 150px;
+    background: transparent;
+    padding: 12px;
+  }
+
+  /* Defect 5: Asymmetric right-side dead-space void (~58%) + overlapping sibling cards */
+  .narrow-left-stack {
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card {
+    background: #222e42;
+    border: 1px solid #36465f;
+    border-radius: 6px;
+    padding: 12px;
+    color: #cbd5e1;
+  }
+
+  .card-overlap {
+    margin-top: -28px;
+    background: #26344b;
+  }
+
+  /* Defect 6 & 7: Mutilated truncated labels & raw developer enum */
+  .enum-pill {
+    display: inline-block;
+    background: #283548;
+    color: #cbd5e1;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 12px;
+  }
+
+  .action-row {
+    display: flex;
+    align-items: center;
+    gap: 4px; /* Defect 8b: < 8px clickable gap & < 16px danger airlock */
+  }
+
+  .safe-btn {
+    background: #283548;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    height: 34px;
+    width: 112px;
+    padding: 0 12px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .danger-btn {
+    background: #dc2626;
+    color: #ffffff;
+    border: 1px solid #ef4444;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  /* Defect 3: Circular trap loop Page A <-> Page B */
+  .loop-panel {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #475569;
+  }
+
+  .loop-panel.state-a {
+    background: #1e3a5f;
+    color: #e0f2fe;
+  }
+
+  .loop-panel.state-b {
+    background: #4a1d4a;
+    color: #fae8ff;
+  }
+
+  .loop-toggle-btn {
+    height: 36px;
+    width: 140px;
+    padding: 0 14px;
+    background: #334155;
+    color: #e2e8f0;
+    border: 1px solid #475569;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  /* Defect 8a: Floating dropdown menu overhanging right viewport edge */
+  .dropdown-menu {
+    position: fixed;
+    top: 84px;
+    left: calc(100vw - 150px);
+    width: 220px;
+    background: #233044;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    padding: 8px;
+    z-index: 40;
+  }
+</style>
+</head>
+<body>
+  <header class="topbar" data-chrome="top">
+    <div style="font-size:14px;font-weight:600;color:#cbd5e1">Studio Workspace v0.9 (Calibration Flawed)</div>
+    <div class="herd-bar">
+      <button type="button" class="herd-btn">Files</button>
+      <button type="button" class="herd-btn">Edit</button>
+      <button type="button" class="herd-btn">View</button>
+      <button type="button" class="herd-btn">Layers</button>
+      <button type="button" class="herd-btn">Tracks</button>
+      <button type="button" class="herd-btn" id="camoPublishBtn">Publish</button>
+      <button type="button" class="herd-btn">Effects</button>
+      <button type="button" class="herd-btn">Audio</button>
+      <button type="button" class="herd-btn">Mixer</button>
+      <button type="button" class="herd-btn">Notes</button>
+      <button type="button" class="herd-btn">Logs</button>
+      <button type="button" class="herd-btn">Share</button>
+    </div>
+    <div class="action-row">
+      <button type="button" class="safe-btn" id="deadClickBtn">Apply Filter</button>
+      <button type="button" class="danger-btn" id="deleteBtn" data-destructive="true">Delete</button>
+      <button type="button" class="herd-btn" id="truncBtn1">Confi...</button>
+      <button type="button" class="herd-btn" id="truncBtn2">Pu...</button>
+      <span class="enum-pill">RAW_ENUM_STATE</span>
+    </div>
+  </header>
+
+  <aside class="left-rail" data-chrome="left">
+    <div style="font-weight:600">Navigation Rail (Bloated 360px)</div>
+    <div id="loopCard" class="loop-panel state-a">
+      <div id="loopHeading" style="font-weight:700;margin-bottom:8px">Page A: Routing Setup</div>
+      <button type="button" class="loop-toggle-btn" id="loopToggleBtn">Switch Page</button>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <div class="narrow-left-stack">
+      <div class="card">
+        <div style="font-weight:600">Sequence Block Alpha</div>
+        <div style="font-size:12px">Anchored left leaving 58% empty stage void.</div>
+      </div>
+      <div class="card card-overlap">
+        <div style="font-weight:600">Overlapping Block Beta</div>
+        <div style="font-size:12px">Overlaps Alpha by 28px due to negative margin.</div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="right-inspector" data-chrome="right">
+    <div style="font-weight:600">Right Inspector (Bloated 380px)</div>
+    <div style="font-size:12px">Excessive fixed chrome starves central canvas.</div>
+  </aside>
+
+  <footer class="bottom-dock" data-chrome="bottom">
+    <div>Bottom Timeline Dock (Bloated 150px)</div>
+  </footer>
+
+  <div class="dropdown-menu" role="menu" data-floating="dropdown">
+    <div style="font-size:12px;color:#e2e8f0">Edge-Clipped Menu</div>
+    <div style="font-size:11px;color:#94a3b8">Overhangs right viewport edge</div>
+  </div>
+
+  <script>
+    (function() {
+      // Dead click: deliberately does nothing
+      var deadBtn = document.getElementById('deadClickBtn');
+      deadBtn.addEventListener('click', function() {
+        // Intentional no-op for DEAD_CLICK_DETECTED calibration
+      });
+
+      // Circular trap loop: Page A <-> Page B forever
+      var isPageA = true;
+      var loopBtn = document.getElementById('loopToggleBtn');
+      var loopCard = document.getElementById('loopCard');
+      var loopHeading = document.getElementById('loopHeading');
+      loopBtn.addEventListener('click', function() {
+        isPageA = !isPageA;
+        if (isPageA) {
+          loopCard.className = 'loop-panel state-a';
+          loopHeading.textContent = 'Page A: Routing Setup';
+        } else {
+          loopCard.className = 'loop-panel state-b';
+          loopHeading.textContent = 'Page B: Return Setup';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

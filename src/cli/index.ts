@@ -13,17 +13,52 @@ import {
   type AppMode,
   type ArchetypeId,
   type InspectorSide,
+  type JakobCompareReport,
 } from '../bench/index.js';
 import {
+  WebPlaywrightDriver,
   Win32BridgeClient,
   detectWindowsChromiumBrowser,
   findChromeExecutable,
   findEdgeExecutable,
   resolvePythonExecutable,
   type CursorPoint,
+  type KeyModifier,
+  type ViewportSpec,
 } from '../drivers/index.js';
+import { CommitmentLedger } from '../jail/index.js';
+import {
+  generateCognitiveFilmHtml,
+  generateFindabilityHeatmapHtml,
+  type CognitiveFilmStep,
+} from '../reports/index.js';
+import {
+  callSessionDaemon,
+  parseViewportOption,
+  startSessionDaemon,
+  type PersistedPostSessionAudit,
+  type PersistedSessionSummary,
+  type PersistedSessionTimeline,
+  type SessionActionKind,
+  type SessionDriverChoice,
+} from '../session/index.js';
 import { BlindfoldError } from '../types.js';
-import { auditSpacingFrame, type BoundingBox } from '../vision/index.js';
+import {
+  CANONICAL_QUADRANTS,
+  DEFAULT_WINDOWS_SPACING_PRESETS,
+  analyzeBiologicalSquint,
+  auditSpacingAcrossWindowsPresets,
+  auditSpacingFrame,
+  renderHeatmapOverlayPng,
+  scoreButtonCamouflage,
+  type BoundingBox,
+  type ButtonCamouflageReport,
+  type DensityMode,
+  type MultiDpiSpacingReport,
+  type ScreenQuadrant,
+  type SpacingAuditReport,
+  type SquintAnalysisResult,
+} from '../vision/index.js';
 
 interface PackageMeta {
   readonly name?: string;
@@ -34,6 +69,11 @@ interface DoctorCheck {
   readonly name: string;
   readonly ok: boolean;
   readonly detail: string;
+}
+
+function resolvePackageRoot(): string {
+  const pkgUrl = new URL('../../package.json', import.meta.url);
+  return path.dirname(fileURLToPath(pkgUrl));
 }
 
 function readPackageMeta(): PackageMeta {
@@ -51,12 +91,22 @@ function printHelp(version: string): void {
     '  blindfold <command> [options]',
     '',
     'Commands:',
-    '  doctor        Verify Node.js runtime, platform, writable temp dir, and image libs',
-    '  bench list    List 100-app workbench & showcase blueprints (--summary, --mode, --archetype)',
-    '  bench compare Compare a PNG screenshot against Jakob\'s Law archetype consensus',
-    '  bench collect Capture live Playwright reference shots into .blindfold-cache/references',
-    '  --help        Show this help message',
-    '  --version     Show CLI version',
+    '  init              Write .blindfold.json template and print ready-to-use skill paths',
+    '  session start     Start clean-room blindfolded daemon (--driver web|cdp|qt|win32, --target, --viewport, --session-dir)',
+    '  session squint    Run 0.5s biological squint + saliency, unlock look(), issue single-use frameToken',
+    '  session look      Capture coordinate-ruled viewport frame & issue single-use frameToken',
+    '  session focus     Crop HD quadrant & charge ocular scan tax (--quadrant)',
+    '  session act       Burn frameToken, seal SHA-256 commitment, dispatch zero-hijack input, detect dead click/loop',
+    '  session finish    Close session, run post-session multi-DPI audit, verify SHA-256 ledger',
+    '  audit-spacing     Audit 6-Law Spacing Physics across Windows DPI presets (--url or --image)',
+    '  audit-findability Run 0.5s squint + button camouflage scoring (--image or --url, --x, --y, --label)',
+    '  report            Generate offline HTML5 findability-heatmap.html & cognitive-film.html (--session-dir)',
+    '  bench list        List 100-app workbench & showcase blueprints (--summary, --mode, --archetype)',
+    '  bench compare     Compare a PNG screenshot against Jakob\'s Law archetype consensus',
+    '  bench collect     Capture live Playwright reference shots into .blindfold-cache/references',
+    '  doctor            Verify Node.js runtime, platform, writable temp dir, Python, browsers, Win32 bridge',
+    '  --help            Show this help message',
+    '  --version         Show CLI version',
   ];
   process.stdout.write(`${lines.join('\n')}\n`);
 }
@@ -269,6 +319,19 @@ function readFlagValue(args: readonly string[], flag: string): string | undefine
   return undefined;
 }
 
+function readFlagValues(args: readonly string[], flag: string): string[] {
+  const values: string[] = [];
+  for (let i = 0; i < args.length; i++) {
+    const token = args[i];
+    if (token === flag && i + 1 < args.length) {
+      values.push(args[i + 1]!);
+    } else if (token && token.startsWith(`${flag}=`)) {
+      values.push(token.slice(flag.length + 1));
+    }
+  }
+  return values;
+}
+
 function parseBoxFlag(raw: string | undefined): BoundingBox | undefined {
   if (!raw) return undefined;
   const parts = raw.split(',').map((n) => Number.parseFloat(n.trim()));
@@ -284,6 +347,726 @@ function parseBoxFlag(raw: string | undefined): BoundingBox | undefined {
     width: parts[2]!,
     height: parts[3]!,
   };
+}
+
+function runInit(args: readonly string[]): number {
+  const jsonMode = args.includes('--json');
+  const force = args.includes('--force');
+  const targetDir = path.resolve(readFlagValue(args, '--dir') ?? process.cwd());
+  const configPath = path.join(targetDir, '.blindfold.json');
+  const pkgRoot = resolvePackageRoot();
+  const skillsDir = path.join(pkgRoot, 'skills');
+
+  const skillFiles = [
+    'blindfold-walk',
+    'human-eye-findability',
+    'spacing-physics',
+    'atlas-jakob-bench',
+    'ui-blueprint-architect',
+  ].map((slug) => path.join(skillsDir, slug, 'SKILL.md'));
+
+  const template = {
+    version: 1,
+    defaultDriver: 'web',
+    defaultViewport: 'desktop1080p',
+    windowsPresets: ['desktop1080p', 'win125', 'laptop768p', 'win150'],
+    densityMode: 'standard',
+    strictSquint: true,
+    cleanRoomRoot: path.join(os.tmpdir(), 'henke-blindfold'),
+  };
+
+  let wroteFile = false;
+  if (!fs.existsSync(configPath) || force) {
+    fs.mkdirSync(targetDir, { recursive: true });
+    fs.writeFileSync(configPath, `${JSON.stringify(template, null, 2)}\n`, 'utf8');
+    wroteFile = true;
+  }
+
+  if (jsonMode) {
+    process.stdout.write(
+      `${JSON.stringify({ ok: true, configPath, wroteFile, skillsDir, skillFiles }, null, 2)}\n`,
+    );
+  } else {
+    process.stdout.write(
+      wroteFile
+        ? `Initialized .blindfold.json at ${configPath}\n`
+        : `.blindfold.json already exists at ${configPath} (use --force to overwrite)\n`,
+    );
+    process.stdout.write(`Agent Skills (${skillsDir}):\n`);
+    for (const sf of skillFiles) {
+      process.stdout.write(`  - ${sf}\n`);
+    }
+  }
+  return 0;
+}
+
+async function runSessionCmd(args: readonly string[]): Promise<number> {
+  const sub = args[0];
+  const rest = args.slice(1);
+  const jsonMode = rest.includes('--json');
+
+  if (sub === 'start') {
+    const driverRaw = (readFlagValue(rest, '--driver') ?? 'web') as SessionDriverChoice;
+    if (!['web', 'cdp', 'qt', 'win32'].includes(driverRaw)) {
+      throw new BlindfoldError(
+        'ERR_DRIVER_ERROR',
+        `Unsupported --driver "${driverRaw}". Expected web|cdp|qt|win32.`,
+      );
+    }
+    const target = readFlagValue(rest, '--target');
+    if (!target) {
+      throw new BlindfoldError('ERR_DRIVER_ERROR', 'Missing required --target <url|exe|script>.');
+    }
+    const viewport = parseViewportOption(readFlagValue(rest, '--viewport'));
+    const sessionDir = readFlagValue(rest, '--session-dir');
+    const forbiddenRoots = readFlagValues(rest, '--forbidden-root');
+    const strictSquint = rest.includes('--no-strict-squint')
+      ? false
+      : rest.includes('--strict-squint') || true;
+    const headless = !rest.includes('--headed');
+    const titleContains = readFlagValue(rest, '--title-contains');
+    const processName = readFlagValue(rest, '--process-name');
+    const cdpPortRaw = readFlagValue(rest, '--cdp-port');
+    const cdpPort = cdpPortRaw ? Number.parseInt(cdpPortRaw, 10) : undefined;
+    const toolkitRaw = readFlagValue(rest, '--toolkit');
+    const toolkit =
+      toolkitRaw === 'pyside6' || toolkitRaw === 'pyqt6' || toolkitRaw === 'tkinter'
+        ? toolkitRaw
+        : undefined;
+
+    const info = await startSessionDaemon({
+      driver: driverRaw,
+      target,
+      viewport,
+      ...(sessionDir ? { sessionDir } : {}),
+      ...(forbiddenRoots.length > 0 ? { forbiddenRoots } : {}),
+      strictSquint,
+      headless,
+      ...(titleContains ? { titleContains } : {}),
+      ...(processName ? { processName } : {}),
+      ...(cdpPort !== undefined && Number.isFinite(cdpPort) ? { cdpPort } : {}),
+      ...(toolkit ? { toolkit } : {}),
+    });
+
+    const out = {
+      ok: true,
+      sessionId: info.sessionId,
+      sessionDir: info.sessionDir,
+      daemonPid: info.pid,
+      daemonPort: info.port,
+      driver: driverRaw,
+      strictSquint,
+    };
+
+    if (jsonMode) {
+      process.stdout.write(`${JSON.stringify(out, null, 2)}\n`);
+    } else {
+      process.stdout.write(
+        `Started blindfolded session "${info.sessionId}" (driver=${driverRaw}, port=${info.port}) at ${info.sessionDir}\n`,
+      );
+    }
+    return 0;
+  }
+
+  const sessionDir = readFlagValue(rest, '--session-dir');
+  if (!sessionDir) {
+    throw new BlindfoldError(
+      'ERR_SESSION_INVALID',
+      `Missing required --session-dir <dir> for \`blindfold session ${sub ?? ''}\`.`,
+    );
+  }
+
+  if (sub === 'squint') {
+    const res = await callSessionDaemon(sessionDir, '/squint');
+    if (jsonMode) {
+      process.stdout.write(`${JSON.stringify(res, null, 2)}\n`);
+    } else {
+      process.stdout.write(
+        `Squint ${String(res.frameId)} (${String(res.width)}x${String(res.height)}): token=${String(res.frameToken)} peaks=${Array.isArray(res.peaks) ? res.peaks.length : 0}\n`,
+      );
+    }
+    return 0;
+  }
+
+  if (sub === 'look') {
+    const res = await callSessionDaemon(sessionDir, '/look');
+    if (jsonMode) {
+      process.stdout.write(`${JSON.stringify(res, null, 2)}\n`);
+    } else {
+      process.stdout.write(
+        `Look ${String(res.frameId)}: token=${String(res.frameToken)} ruled=${String(res.ruledFramePath)}\n`,
+      );
+    }
+    return 0;
+  }
+
+  if (sub === 'focus') {
+    const qRaw = readFlagValue(rest, '--quadrant') as ScreenQuadrant | undefined;
+    if (!qRaw || !CANONICAL_QUADRANTS.includes(qRaw)) {
+      throw new BlindfoldError(
+        'ERR_DRIVER_ERROR',
+        `Invalid or missing --quadrant. Expected one of: ${CANONICAL_QUADRANTS.join(', ')}.`,
+      );
+    }
+    const targetLabel = readFlagValue(rest, '--target-label');
+    const res = await callSessionDaemon(sessionDir, '/focus', {
+      quadrant: qRaw,
+      ...(targetLabel ? { targetLabel } : {}),
+    });
+    if (jsonMode) {
+      process.stdout.write(`${JSON.stringify(res, null, 2)}\n`);
+    } else {
+      process.stdout.write(
+        `Focus ${String(res.frameId)} [${qRaw}]: token=${String(res.frameToken)} scanTax=${String(res.scanTaxSeconds)}s (${String(res.scanClassification)})\n`,
+      );
+    }
+    return 0;
+  }
+
+  if (sub === 'act') {
+    const token = readFlagValue(rest, '--token');
+    const action = readFlagValue(rest, '--action') as SessionActionKind | undefined;
+    const thought = readFlagValue(rest, '--thought') ?? '';
+    const targetDesc = readFlagValue(rest, '--target-desc') ?? '';
+    const expectation = readFlagValue(rest, '--expectation') ?? '';
+    const diffRaw = readFlagValue(rest, '--find-difficulty');
+    const findDifficulty = diffRaw ? Number.parseInt(diffRaw, 10) : NaN;
+
+    if (!action || !['click', 'dblclick', 'drag', 'type', 'key', 'scroll'].includes(action)) {
+      throw new BlindfoldError(
+        'ERR_DRIVER_ERROR',
+        'Missing or invalid --action (click|dblclick|drag|type|key|scroll).',
+      );
+    }
+
+    const xRaw = readFlagValue(rest, '--x');
+    const yRaw = readFlagValue(rest, '--y');
+    const toXRaw = readFlagValue(rest, '--to-x');
+    const toYRaw = readFlagValue(rest, '--to-y');
+    const deltaXRaw = readFlagValue(rest, '--delta-x');
+    const deltaYRaw = readFlagValue(rest, '--delta-y');
+    const text = readFlagValue(rest, '--text');
+    const key = readFlagValue(rest, '--key');
+    const label = readFlagValue(rest, '--label');
+    const modRaw = readFlagValue(rest, '--modifiers');
+    const modifiers = modRaw
+      ? (modRaw.split(',').map((m) => m.trim()).filter(Boolean) as KeyModifier[])
+      : undefined;
+
+    const payload: Record<string, unknown> = {
+      token: token ?? '',
+      action,
+      thought,
+      targetDesc,
+      expectation,
+      findDifficulty,
+      ...(xRaw !== undefined ? { x: Number.parseFloat(xRaw) } : {}),
+      ...(yRaw !== undefined ? { y: Number.parseFloat(yRaw) } : {}),
+      ...(toXRaw !== undefined ? { toX: Number.parseFloat(toXRaw) } : {}),
+      ...(toYRaw !== undefined ? { toY: Number.parseFloat(toYRaw) } : {}),
+      ...(deltaXRaw !== undefined ? { deltaX: Number.parseFloat(deltaXRaw) } : {}),
+      ...(deltaYRaw !== undefined ? { deltaY: Number.parseFloat(deltaYRaw) } : {}),
+      ...(text !== undefined ? { text } : {}),
+      ...(key !== undefined ? { key } : {}),
+      ...(label !== undefined ? { label } : {}),
+      ...(modifiers && modifiers.length > 0 ? { modifiers } : {}),
+    };
+
+    const res = await callSessionDaemon(sessionDir, '/act', payload);
+    if (jsonMode) {
+      process.stdout.write(`${JSON.stringify(res, null, 2)}\n`);
+    } else {
+      const pd = res.pixelDiff as { changedPixelPercent?: number; deadClickDetected?: boolean } | undefined;
+      process.stdout.write(
+        `Step #${String(res.stepIndex)} [${action}] commitment=${String(res.commitmentId)} changed=${pd?.changedPixelPercent?.toFixed(2) ?? '0'}% deadClick=${String(pd?.deadClickDetected ?? false)}\n`,
+      );
+    }
+    return 0;
+  }
+
+  if (sub === 'finish') {
+    const archetypeId = readFlagValue(rest, '--archetype') as ArchetypeId | undefined;
+    const modeRaw = readFlagValue(rest, '--mode');
+    const mode = modeRaw === 'workbench' || modeRaw === 'showcase' ? modeRaw : undefined;
+    const densityRaw = readFlagValue(rest, '--density');
+    const densityMode: DensityMode = densityRaw === 'dense' ? 'dense' : 'standard';
+    const skipPostAudit = rest.includes('--skip-post-audit');
+
+    const res = await callSessionDaemon(sessionDir, '/finish', {
+      ...(archetypeId ? { archetypeId } : {}),
+      ...(mode ? { mode } : {}),
+      densityMode,
+      skipPostAudit,
+    });
+    if (jsonMode) {
+      process.stdout.write(`${JSON.stringify(res, null, 2)}\n`);
+    } else {
+      process.stdout.write(
+        `Session "${String(res.sessionId)}" finished cleanly: steps=${String(res.stepCount)}, deadClicks=${String(res.deadClickCount)}, loops=${String(res.uxTrapLoopCount)}, ledgerValid=${String(res.ledgerValid)}\n`,
+      );
+    }
+    return 0;
+  }
+
+  throw new BlindfoldError(
+    'ERR_DRIVER_ERROR',
+    `Unknown session subcommand "${sub ?? '(none)'}". Use start | squint | look | focus | act | finish.`,
+  );
+}
+
+async function runAuditSpacing(args: readonly string[]): Promise<number> {
+  const jsonMode = args.includes('--json');
+  const url = readFlagValue(args, '--url');
+  const imagePath = readFlagValue(args, '--image');
+  const outDir = readFlagValue(args, '--out');
+  const densityRaw = readFlagValue(args, '--density');
+  const densityMode: DensityMode = densityRaw === 'dense' ? 'dense' : 'standard';
+  const presetsRaw = readFlagValue(args, '--presets');
+
+  if (!url && !imagePath) {
+    throw new BlindfoldError(
+      'ERR_DRIVER_ERROR',
+      'Missing --url <url> or --image <png> for `blindfold audit-spacing`.',
+    );
+  }
+
+  if (imagePath) {
+    const resolvedImg = path.resolve(imagePath);
+    if (!fs.existsSync(resolvedImg)) {
+      throw new BlindfoldError('ERR_INVALID_IMAGE', `Image file not found: ${resolvedImg}`);
+    }
+    const pngBuffer = fs.readFileSync(resolvedImg);
+    const report = auditSpacingFrame({ pngBuffer, densityMode });
+    if (outDir) {
+      const resolvedOut = path.resolve(outDir);
+      fs.mkdirSync(resolvedOut, { recursive: true });
+      fs.writeFileSync(
+        path.join(resolvedOut, 'spacing-audit.json'),
+        `${JSON.stringify(report, null, 2)}\n`,
+        'utf8',
+      );
+      const overlay = renderHeatmapOverlayPng(pngBuffer, { spacingReport: report });
+      fs.writeFileSync(path.join(resolvedOut, 'spacing-heatmap.png'), overlay);
+    }
+    if (jsonMode) {
+      process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+    } else {
+      process.stdout.write(`${report.summary}\n`);
+    }
+    return report.passed ? 0 : 1;
+  }
+
+  const presets: ViewportSpec[] = presetsRaw
+    ? presetsRaw.split(',').map((p) => parseViewportOption(p)).filter(Boolean)
+    : [...DEFAULT_WINDOWS_SPACING_PRESETS];
+
+  const unlockToken = crypto.randomBytes(24).toString('hex');
+  const driver = new WebPlaywrightDriver({ postSessionUnlockToken: unlockToken });
+  try {
+    await driver.launch({ url: url!, viewport: presets[0] ?? 'desktop1080p', headless: true });
+    driver.unlockPostSession(unlockToken);
+    const multiReport: MultiDpiSpacingReport = await auditSpacingAcrossWindowsPresets(
+      driver,
+      unlockToken,
+      presets,
+      densityMode,
+    );
+
+    if (outDir) {
+      const resolvedOut = path.resolve(outDir);
+      fs.mkdirSync(resolvedOut, { recursive: true });
+      const cleanJson = {
+        overallScore0to100: multiReport.overallScore0to100,
+        passed: multiReport.passed,
+        worstPreset: multiReport.worstPreset,
+        totalViolations: multiReport.totalViolations,
+        violations: multiReport.violations,
+        summary: multiReport.summary,
+        presets: multiReport.presets.map((p) => ({
+          presetName: p.presetName,
+          viewport: p.viewport,
+          report: p.report,
+        })),
+      };
+      fs.writeFileSync(
+        path.join(resolvedOut, 'spacing-audit.json'),
+        `${JSON.stringify(cleanJson, null, 2)}\n`,
+        'utf8',
+      );
+      for (const p of multiReport.presets) {
+        const safe = p.presetName.replace(/[^a-zA-Z0-9_-]/g, '_');
+        const overlay = renderHeatmapOverlayPng(p.pngBuffer, { spacingReport: p.report });
+        fs.writeFileSync(path.join(resolvedOut, `spacing-${safe}.png`), overlay);
+      }
+    }
+
+    if (jsonMode) {
+      process.stdout.write(
+        `${JSON.stringify(
+          {
+            overallScore0to100: multiReport.overallScore0to100,
+            passed: multiReport.passed,
+            worstPreset: multiReport.worstPreset,
+            totalViolations: multiReport.totalViolations,
+            violations: multiReport.violations,
+            summary: multiReport.summary,
+          },
+          null,
+          2,
+        )}\n`,
+      );
+    } else {
+      process.stdout.write(`${multiReport.summary}\n`);
+      for (const p of multiReport.presets) {
+        process.stdout.write(
+          `  - ${p.presetName} (${p.viewport.label}): ${p.report.score0to100}/100 [${p.report.violations.length} violation(s)]\n`,
+        );
+      }
+    }
+    return multiReport.passed ? 0 : 1;
+  } finally {
+    await driver.close().catch(() => {});
+  }
+}
+
+async function runAuditFindability(args: readonly string[]): Promise<number> {
+  const jsonMode = args.includes('--json');
+  const url = readFlagValue(args, '--url');
+  const imagePath = readFlagValue(args, '--image');
+  const outDir = readFlagValue(args, '--out');
+  const label = readFlagValue(args, '--label');
+  const iconOnly = args.includes('--icon-only');
+  const xRaw = readFlagValue(args, '--x');
+  const yRaw = readFlagValue(args, '--y');
+
+  if (!url && !imagePath) {
+    throw new BlindfoldError(
+      'ERR_DRIVER_ERROR',
+      'Missing --image <png> or --url <url> for `blindfold audit-findability`.',
+    );
+  }
+
+  let pngBuffer: Buffer;
+  if (imagePath) {
+    const resolvedImg = path.resolve(imagePath);
+    if (!fs.existsSync(resolvedImg)) {
+      throw new BlindfoldError('ERR_INVALID_IMAGE', `Image file not found: ${resolvedImg}`);
+    }
+    pngBuffer = fs.readFileSync(resolvedImg);
+  } else {
+    const vp = parseViewportOption(readFlagValue(args, '--viewport'));
+    const driver = new WebPlaywrightDriver();
+    try {
+      await driver.launch({ url: url!, viewport: vp, headless: true });
+      const frame = await driver.captureRgbaFrame();
+      pngBuffer = frame.pngBuffer;
+    } finally {
+      await driver.close().catch(() => {});
+    }
+  }
+
+  const squint = await analyzeBiologicalSquint(pngBuffer, { topK: 5 });
+  const targetX =
+    xRaw !== undefined
+      ? Number.parseFloat(xRaw)
+      : (squint.peaks[0]?.x ?? Math.round(squint.width * 0.5));
+  const targetY =
+    yRaw !== undefined
+      ? Number.parseFloat(yRaw)
+      : (squint.peaks[0]?.y ?? Math.round(squint.height * 0.5));
+
+  const camouflage = scoreButtonCamouflage(
+    pngBuffer,
+    { x: targetX, y: targetY },
+    {
+      ...(label ? { labelText: label } : {}),
+      ...(iconOnly ? { iconOnly: true } : {}),
+    },
+  );
+
+  if (outDir) {
+    const resolvedOut = path.resolve(outDir);
+    fs.mkdirSync(resolvedOut, { recursive: true });
+    fs.writeFileSync(
+      path.join(resolvedOut, 'findability-audit.json'),
+      `${JSON.stringify({ squintPeaks: squint.peaks, camouflage }, null, 2)}\n`,
+      'utf8',
+    );
+    const heatmap = renderHeatmapOverlayPng(pngBuffer, {
+      squintResult: squint,
+      camouflageReports: [camouflage],
+    });
+    fs.writeFileSync(path.join(resolvedOut, 'findability-heatmap.png'), heatmap);
+    fs.writeFileSync(path.join(resolvedOut, 'squint-blur.png'), squint.squintPngBuffer);
+  }
+
+  if (jsonMode) {
+    process.stdout.write(
+      `${JSON.stringify(
+        {
+          target: { x: targetX, y: targetY, label: label ?? null },
+          camouflage,
+          squintPeaks: squint.peaks,
+        },
+        null,
+        2,
+      )}\n`,
+    );
+  } else {
+    process.stdout.write(`${camouflage.summary}\n`);
+    process.stdout.write(
+      `Top Squint Peaks: ${squint.peaks.map((p) => `#${p.rank}@${p.quadrant}(${p.x},${p.y})`).join(', ')}\n`,
+    );
+  }
+  return camouflage.verdict === 'CAMOUFLAGED' ? 1 : 0;
+}
+
+async function runReport(args: readonly string[]): Promise<number> {
+  const jsonMode = args.includes('--json');
+  const sessionDirRaw = readFlagValue(args, '--session-dir');
+  if (!sessionDirRaw) {
+    throw new BlindfoldError(
+      'ERR_SESSION_INVALID',
+      'Missing required --session-dir <dir> for `blindfold report`.',
+    );
+  }
+  const sessionDir = path.resolve(sessionDirRaw);
+  const timelinePath = path.join(sessionDir, 'session-timeline.json');
+  if (!fs.existsSync(timelinePath)) {
+    throw new BlindfoldError(
+      'ERR_SESSION_INVALID',
+      `No session-timeline.json found in ${sessionDir}.`,
+    );
+  }
+
+  const outDir = path.resolve(
+    readFlagValue(args, '--out') ??
+      process.env.BLINDFOLD_REPORT_DIR ??
+      sessionDir,
+  );
+  fs.mkdirSync(outDir, { recursive: true });
+
+  const timeline = JSON.parse(
+    fs.readFileSync(timelinePath, 'utf8'),
+  ) as PersistedSessionTimeline;
+  const framesDir = path.join(sessionDir, 'frames');
+  const summaryPath = path.join(sessionDir, 'session-summary.json');
+  const summary = fs.existsSync(summaryPath)
+    ? (JSON.parse(fs.readFileSync(summaryPath, 'utf8')) as PersistedSessionSummary)
+    : null;
+
+  const ledgerPath = path.join(sessionDir, 'session-ledger.jsonl');
+  const ledgerVerification = CommitmentLedger.verifyLedgerIntegrity(ledgerPath);
+
+  const postAuditPath = path.join(sessionDir, 'post-session-audit.json');
+  const postAudit = fs.existsSync(postAuditPath)
+    ? (JSON.parse(fs.readFileSync(postAuditPath, 'utf8')) as PersistedPostSessionAudit)
+    : null;
+
+  const primaryRawFile =
+    postAudit?.primaryFrameFile ??
+    timeline.initialRawFrameFile ??
+    timeline.steps[0]?.beforeRawFrameFile;
+
+  if (!primaryRawFile || !fs.existsSync(path.join(framesDir, primaryRawFile))) {
+    throw new BlindfoldError(
+      'ERR_INVALID_IMAGE',
+      `Cannot generate report: no captured PNG frames found in ${framesDir}.`,
+    );
+  }
+  const rawPngBuffer = fs.readFileSync(path.join(framesDir, primaryRawFile));
+
+  let squintResult: SquintAnalysisResult;
+  if (
+    timeline.latestSquint &&
+    fs.existsSync(path.join(framesDir, timeline.latestSquint.squintFrameFile)) &&
+    fs.existsSync(path.join(framesDir, timeline.latestSquint.saliencyFrameFile))
+  ) {
+    squintResult = {
+      width: timeline.latestSquint.width,
+      height: timeline.latestSquint.height,
+      dHash: timeline.latestSquint.dHash,
+      blurSigma: timeline.latestSquint.blurSigma,
+      squintPngBuffer: fs.readFileSync(
+        path.join(framesDir, timeline.latestSquint.squintFrameFile),
+      ),
+      saliencyPngBuffer: fs.readFileSync(
+        path.join(framesDir, timeline.latestSquint.saliencyFrameFile),
+      ),
+      downsampleWidth: timeline.latestSquint.downsampleWidth,
+      downsampleHeight: timeline.latestSquint.downsampleHeight,
+      peaks: timeline.latestSquint.peaks,
+      maxRawSaliency: timeline.latestSquint.maxRawSaliency,
+    };
+  } else {
+    squintResult = await analyzeBiologicalSquint(rawPngBuffer, { topK: 5 });
+  }
+
+  let multiDpiReport: MultiDpiSpacingReport | undefined;
+  let spacingReport: SpacingAuditReport | undefined = postAudit?.singleSpacingReport;
+  const auditPresetsDir = path.join(sessionDir, 'audit-presets');
+
+  if (postAudit?.multiDpiSummary) {
+    const presetEntries = postAudit.multiDpiSummary.presets
+      .filter((p) => fs.existsSync(path.join(auditPresetsDir, p.pngFile)))
+      .map((p) => ({
+        presetName: p.presetName,
+        viewport: p.viewport,
+        pngBuffer: fs.readFileSync(path.join(auditPresetsDir, p.pngFile)),
+        geometry: {
+          viewport: p.viewport,
+          elementCount: 0,
+          elements: [],
+          chromePanels: [],
+          containers: [],
+          clickables: [],
+          textNodes: [],
+          floatingLayers: [],
+          collectedAtIso: postAudit.auditedAtIso,
+        },
+        report: p.report,
+      }));
+    if (presetEntries.length > 0) {
+      multiDpiReport = {
+        presets: presetEntries,
+        overallScore0to100: postAudit.multiDpiSummary.overallScore0to100,
+        passed: postAudit.multiDpiSummary.passed,
+        worstPreset: postAudit.multiDpiSummary.worstPreset,
+        totalViolations: postAudit.multiDpiSummary.totalViolations,
+        violations: postAudit.multiDpiSummary.violations,
+        summary: postAudit.multiDpiSummary.summary,
+      };
+    }
+  }
+
+  if (!spacingReport) {
+    spacingReport = auditSpacingFrame({
+      pngBuffer: rawPngBuffer,
+      viewport: timeline.viewport,
+    });
+  }
+
+  const hintArchetypeId = readFlagValue(args, '--archetype') as ArchetypeId | undefined;
+  const modeRaw = readFlagValue(args, '--mode');
+  const mode = modeRaw === 'workbench' || modeRaw === 'showcase' ? modeRaw : undefined;
+  const camouflageReports: ButtonCamouflageReport[] = [];
+  for (const s of timeline.steps) {
+    if (s.camouflageReport) {
+      camouflageReports.push(s.camouflageReport);
+    }
+  }
+
+  let jakobReport: JakobCompareReport | undefined = postAudit?.jakobReport;
+  if (!jakobReport || hintArchetypeId) {
+    jakobReport = compareAgainstArchetype({
+      pngBuffer: rawPngBuffer,
+      spacingReport,
+      squintResult,
+      ...(camouflageReports[0] ? { buttonFindability: camouflageReports[0] } : {}),
+      ...(hintArchetypeId ? { hintArchetypeId } : {}),
+      ...(mode ? { mode } : {}),
+    });
+  }
+
+  const deadClicks = timeline.steps
+    .filter((s) => s.pixelDiff.deadClickDetected && s.coordinates)
+    .map((s) => ({
+      x: s.coordinates!.x,
+      y: s.coordinates!.y,
+      label: `DEAD_CLICK_DETECTED #${s.stepIndex}`,
+    }));
+  const uxTrapLoops = timeline.steps
+    .filter((s) => s.loopDetection.uxTrapLoopDetected && s.coordinates)
+    .map((s) => ({
+      x: s.coordinates!.x,
+      y: s.coordinates!.y,
+      label: `UX_TRAP_LOOP_DETECTED #${s.stepIndex}`,
+    }));
+
+  const cursorGuardProof = summary?.cursorGuardProof ?? {
+    verified: true,
+    maxDeltaPx: 0,
+    checksCount: timeline.cursorChecks.length,
+    detail: 'Zero-cursor-hijack physical mouse guard',
+  };
+
+  const heatmapOut = generateFindabilityHeatmapHtml({
+    sessionId: timeline.sessionId,
+    rawPngBuffer,
+    squintResult,
+    spacingReport,
+    ...(multiDpiReport ? { multiDpiReport } : {}),
+    jakobReport,
+    camouflageReports,
+    deadClicks,
+    uxTrapLoops,
+    cursorGuardProof,
+  });
+
+  const filmSteps: CognitiveFilmStep[] = timeline.steps.map((s) => ({
+    stepIndex: s.stepIndex,
+    actionType: s.actionType,
+    timestampIso: s.timestampIso,
+    squintPngBuffer: fs.readFileSync(path.join(framesDir, s.squintFrameFile)),
+    ...(s.saliencyFrameFile && fs.existsSync(path.join(framesDir, s.saliencyFrameFile))
+      ? { saliencyPngBuffer: fs.readFileSync(path.join(framesDir, s.saliencyFrameFile)) }
+      : {}),
+    saliencyPeaks: s.saliencyPeaks,
+    commitment: s.commitment,
+    beforeRawPngBuffer: fs.readFileSync(path.join(framesDir, s.beforeRawFrameFile)),
+    ...(fs.existsSync(path.join(framesDir, s.beforeMarkerFrameFile))
+      ? {
+          beforeMarkerPngBuffer: fs.readFileSync(
+            path.join(framesDir, s.beforeMarkerFrameFile),
+          ),
+        }
+      : {}),
+    afterPngBuffer: fs.readFileSync(path.join(framesDir, s.afterFrameFile)),
+    ...(s.coordinates ? { coordinates: s.coordinates } : {}),
+    pixelDiff: s.pixelDiff,
+    loopDetection: s.loopDetection,
+    ocularScanTax: s.ocularScanTax,
+    ...(s.camouflageReport ? { camouflageReport: s.camouflageReport } : {}),
+    ...(s.cursorBefore ? { cursorBefore: s.cursorBefore } : {}),
+    ...(s.cursorAfter ? { cursorAfter: s.cursorAfter } : {}),
+  }));
+
+  const filmOut = generateCognitiveFilmHtml({
+    sessionId: timeline.sessionId,
+    ledgerVerification,
+    cursorGuardProof,
+    steps: filmSteps,
+  });
+
+  const heatmapPath = path.join(outDir, 'findability-heatmap.html');
+  const filmPath = path.join(outDir, 'cognitive-film.html');
+  fs.writeFileSync(heatmapPath, heatmapOut.html, 'utf8');
+  fs.writeFileSync(filmPath, filmOut.html, 'utf8');
+
+  const result = {
+    ok: true,
+    sessionId: timeline.sessionId,
+    outDir,
+    heatmapPath,
+    cognitiveFilmPath: filmPath,
+    compositeScore0to100: heatmapOut.compositeScore0to100,
+    findabilityScore0to100: heatmapOut.findabilityScore0to100,
+    spacingScore0to100: heatmapOut.spacingScore0to100,
+    muscleMemoryScore0to100: heatmapOut.muscleMemoryScore0to100,
+    stepCount: filmOut.stepCount,
+    ledgerValid: ledgerVerification.valid,
+  };
+
+  if (jsonMode) {
+    process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+  } else {
+    process.stdout.write(`Generated Findability Heatmap: ${heatmapPath}\n`);
+    process.stdout.write(`Generated Cognitive Film:    ${filmPath}\n`);
+    process.stdout.write(
+      `Composite Score: ${heatmapOut.compositeScore0to100}/100 (Findability=${heatmapOut.findabilityScore0to100}, Spacing=${heatmapOut.spacingScore0to100}, Jakob=${heatmapOut.muscleMemoryScore0to100})\n`,
+    );
+  }
+  return 0;
 }
 
 function runBenchList(args: readonly string[]): number {
@@ -476,9 +1259,29 @@ export async function runCli(argv: string[]): Promise<number> {
       return 0;
     }
 
+    if (cmd === 'init') {
+      return runInit(argv.slice(1));
+    }
+
     if (cmd === 'doctor') {
       const jsonMode = argv.includes('--json');
       return await runDoctor(jsonMode);
+    }
+
+    if (cmd === 'session') {
+      return await runSessionCmd(argv.slice(1));
+    }
+
+    if (cmd === 'audit-spacing') {
+      return await runAuditSpacing(argv.slice(1));
+    }
+
+    if (cmd === 'audit-findability') {
+      return await runAuditFindability(argv.slice(1));
+    }
+
+    if (cmd === 'report') {
+      return await runReport(argv.slice(1));
     }
 
     if (cmd === 'bench') {

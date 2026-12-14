@@ -85,3 +85,13 @@ export {
   type SpacingViolationCode,
   type SpacingViolationSeverity,
 } from './SpacingPhysicsEngine.js';
+
+export {
+  HEATMAP_COLORS,
+  renderClickMarkerOverlayPng,
+  renderHeatmapOverlayPng,
+  type HeatmapOverlayOptions,
+  type HeatmapOverlayRegion,
+  type HeatmapPointAlert,
+  type HeatmapZoneSeverity,
+} from './HeatmapOverlayRenderer.js';
