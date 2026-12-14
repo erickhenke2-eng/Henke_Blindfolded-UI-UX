@@ -20,6 +20,7 @@
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
+    "security-check": "node scripts/prepublish-security-check.mjs",
     "test": "vitest run"
   },
   "dependencies": {
