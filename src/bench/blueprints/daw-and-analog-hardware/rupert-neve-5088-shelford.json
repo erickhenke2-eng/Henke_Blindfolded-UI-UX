@@ -1,0 +1,115 @@
+{
+  "id": "rupert-neve-5088-shelford",
+  "name": "Rupert Neve Designs 5088 / Shelford",
+  "vendor": "Rupert Neve Designs",
+  "mode": "daw-and-analog-hardware",
+  "archetypeId": "daw-and-analog-hardware",
+  "archetypeName": "DAW & Analog Hardware Console Strips",
+  "referenceUrl": "https://rupertneve.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.3481,
+  "canvasRatio": 0.6519,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Silk Red/Blue Mode & Bypass Bridge",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.075
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 68
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Anodized Chassis Plate with Stepped Detent Dials",
+      "rect": {
+        "x": 0,
+        "y": 0.075,
+        "w": 0.82,
+        "h": 0.795
+      },
+      "typicalPx": {
+        "width": 1181,
+        "height": 716
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Recessed Transformer Meter & <=3% Status LEDs",
+      "rect": {
+        "x": 0.82,
+        "y": 0.075,
+        "w": 0.18,
+        "h": 0.795
+      },
+      "typicalPx": {
+        "width": 259,
+        "height": 716
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Texture Drive & HPF Detent Strip",
+      "rect": {
+        "x": 0,
+        "y": 0.87,
+        "w": 1,
+        "h": 0.13
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 117
+      },
+      "collapsibleAtWindowsDpi": true
+    }
+  ],
+  "primaryCta": {
+    "label": "Silk / Bypass",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.83,
+      "y": 0.015,
+      "w": 0.15,
+      "h": 0.044
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 259
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "S / B",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Keep stepped detent tick marks sharp around anodized rotary dials at 125% DPI.",
+    "scale150Note": "Restrict Silk Red/Blue emissive status LEDs to <=3% surface area at 150% DPI."
+  },
+  "copyThis": [
+    "Anodized chassis plate with tactile stepped detents and crisp engraved scale markings",
+    "Silk Red/Blue status LED <=3% emissive area inside matte dark bezel"
+  ],
+  "avoidThis": [
+    "Neon full-panel glow exceeding <=3% emissive status budget",
+    "Continuous unquantized sliders replacing stepped frequency detents"
+  ]
+}

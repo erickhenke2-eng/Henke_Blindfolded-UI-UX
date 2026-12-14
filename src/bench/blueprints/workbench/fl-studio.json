@@ -107,10 +107,12 @@
   "copyThis": [
     "Ultra-agile Piano Roll with inline per-note velocity bar directly underneath",
     "Channel Rack step sequencer with fast 1-click mute/solo LEDs",
-    "Instant F5/F6/F7 view focus switching between Playlist, Rack, and Piano Roll"
+    "Instant F5/F6/F7 view focus switching between Playlist, Rack, and Piano Roll",
+    "Controlled status LEDs inside dark anodized rails without loose floating window chaos"
   ],
   "avoidThis": [
     "Floating overlapping child windows (Playlist + Mixer + Rack fighting for Z-index)",
-    "Sub-12px micro-sliders inside crowded channel strips at 150% Windows DPI"
+    "Sub-12px micro-sliders inside crowded channel strips at 150% Windows DPI",
+    "Unbounded emissive LEDs exceeding <=3% surface telemetry budget"
   ]
 }

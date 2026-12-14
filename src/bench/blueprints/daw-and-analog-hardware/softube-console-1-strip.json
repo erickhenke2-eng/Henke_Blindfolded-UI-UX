@@ -1,0 +1,115 @@
+{
+  "id": "softube-console-1-strip",
+  "name": "Softube Console 1 Hardware-Mapped Strip",
+  "vendor": "Softube",
+  "mode": "daw-and-analog-hardware",
+  "archetypeId": "daw-and-analog-hardware",
+  "archetypeName": "DAW & Analog Hardware Console Strips",
+  "referenceUrl": "https://www.softube.com/console-1",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.346,
+  "canvasRatio": 0.654,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Track Selector, Bypass & Metering Header",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.072
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 65
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Full-Bay Gate / EQ / Comp / Drive Sections",
+      "rect": {
+        "x": 0,
+        "y": 0.072,
+        "w": 0.83,
+        "h": 0.788
+      },
+      "typicalPx": {
+        "width": 1195,
+        "height": 709
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Dark Recessed Input/GR/Output Meters",
+      "rect": {
+        "x": 0.83,
+        "y": 0.072,
+        "w": 0.17,
+        "h": 0.788
+      },
+      "typicalPx": {
+        "width": 245,
+        "height": 709
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Console Track Bank & Shape Strip",
+      "rect": {
+        "x": 0,
+        "y": 0.86,
+        "w": 1,
+        "h": 0.14
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 126
+      },
+      "collapsibleAtWindowsDpi": true
+    }
+  ],
+  "primaryCta": {
+    "label": "Strip Bypass",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.84,
+      "y": 0.013,
+      "w": 0.14,
+      "h": 0.044
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 245
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "1-9 (Track Bank)",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Maintain 4-column Gate/EQ/Comp/Drive bay symmetry with 1px dark dividers at 125% DPI.",
+    "scale150Note": "Fold bottom track bank strip before shrinking primary knob legibility at 150% DPI."
+  },
+  "copyThis": [
+    "Full-bay hardware-mapped Gate/EQ/Comp/Drive layout matching tactile surface 1:1",
+    "Dark recessed meters separating signal flow stages cleanly without visual noise"
+  ],
+  "avoidThis": [
+    "Breaking 1:1 left-to-right signal flow (Input -> Gate -> EQ -> Comp -> Drive)",
+    "Overlapping popovers occluding active EQ/Comp rotary values"
+  ]
+}

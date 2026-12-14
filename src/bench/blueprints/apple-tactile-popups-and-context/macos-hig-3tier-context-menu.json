@@ -1,0 +1,99 @@
+{
+  "id": "macos-hig-3tier-context-menu",
+  "name": "Apple macOS HIG 3-Tier Context Menu",
+  "vendor": "Apple HIG Reference",
+  "mode": "apple-tactile-popups-and-context",
+  "archetypeId": "apple-tactile-popups-and-context",
+  "archetypeName": "Apple HIG Tactile Popups, Context Menus & Coachmarks",
+  "referenceUrl": "https://developer.apple.com/design/human-interface-guidelines/menus",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.18,
+  "canvasRatio": 0.82,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Host Workstation Header & Context Trigger",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.064
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 58
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Live Canvas Preserving Selection Under Menu",
+      "rect": {
+        "x": 0,
+        "y": 0.064,
+        "w": 0.66,
+        "h": 0.936
+      },
+      "typicalPx": {
+        "width": 950,
+        "height": 842
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "floating-palette",
+      "role": "floating-palette",
+      "label": "3-Tier Menu: Quick Actions + Micro-Sliders + Coachmark",
+      "rect": {
+        "x": 0.68,
+        "y": 0.1,
+        "w": 0.29,
+        "h": 0.72
+      },
+      "typicalPx": {
+        "width": 418,
+        "height": 648
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Apply Quick Action",
+    "quadrant": "right-inspector",
+    "rect": {
+      "x": 0.7,
+      "y": 0.12,
+      "w": 0.25,
+      "h": 0.055
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 418
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Right-Click / Shift+F10",
+    "quadrant": "center-stage"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Clamp 3-tier context popup >=12px inside viewport edges at 125% DPI.",
+    "scale150Note": "Auto-flip popup above/left of cursor at 150% DPI while keeping open latency <60ms."
+  },
+  "copyThis": [
+    "Rich 3-tier right-click menu (<60ms): Tier 1 Quick Actions + Tier 2 In-Place Micro-Sliders + Tier 3 Smart/Coachmark",
+    "Enforces >=12px viewport edge margin without scrolling or dropping canvas selection"
+  ],
+  "avoidThis": [
+    "Native browser unstyled text-only context menu or >200ms animated fade delay",
+    "Popup clipping off bottom/right screen edge on 125%/150% Windows DPI"
+  ]
+}

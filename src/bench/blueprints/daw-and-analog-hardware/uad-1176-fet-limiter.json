@@ -1,0 +1,115 @@
+{
+  "id": "uad-1176-fet-limiter",
+  "name": "Universal Audio UAD 1176LN FET Limiter",
+  "vendor": "Universal Audio",
+  "mode": "daw-and-analog-hardware",
+  "archetypeId": "daw-and-analog-hardware",
+  "archetypeName": "DAW & Analog Hardware Console Strips",
+  "referenceUrl": "https://www.uaudio.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.42,
+  "canvasRatio": 0.58,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Instant A/B Compare, Headroom & Power",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.085
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 77
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Brushed Dark Plate (1px Top Specular Bevel) + Knobs",
+      "rect": {
+        "x": 0,
+        "y": 0.085,
+        "w": 0.64,
+        "h": 0.795
+      },
+      "typicalPx": {
+        "width": 922,
+        "height": 716
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Recessed VU/GR Well & 4-Button Ratio Cluster",
+      "rect": {
+        "x": 0.64,
+        "y": 0.085,
+        "w": 0.36,
+        "h": 0.795
+      },
+      "typicalPx": {
+        "width": 518,
+        "height": 716
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Meter Mode (GR / +4 / +8) & Mix Strip",
+      "rect": {
+        "x": 0,
+        "y": 0.88,
+        "w": 1,
+        "h": 0.12
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 108
+      },
+      "collapsibleAtWindowsDpi": true
+    }
+  ],
+  "primaryCta": {
+    "label": "Instant A/B",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.82,
+      "y": 0.018,
+      "w": 0.155,
+      "h": 0.048
+    },
+    "accentRole": "status-action"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 518
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "A / B",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Preserve 1px top specular bevel and crisp ratio button cluster alignment at 125% DPI.",
+    "scale150Note": "Scale VU needle arc and recessed meter bezel cleanly with zero pixel blur at 150% DPI."
+  },
+  "copyThis": [
+    "Brushed dark plate with 1px top specular bevel and recessed VU/GR analog meter well",
+    "Tactile 4-button Ratio cluster (4:1, 8:1, 12:1, 20:1) plus instant A/B compare"
+  ],
+  "avoidThis": [
+    "Flat CSS gradients faking brushed metal without crisp 1px specular top edge",
+    "Hiding Ratio selection inside a dropdown instead of 4-button tactile cluster"
+  ]
+}

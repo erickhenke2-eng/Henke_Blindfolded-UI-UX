@@ -1,0 +1,115 @@
+{
+  "id": "waves-ssl-cla-hybrid",
+  "name": "Waves CLA / StudioRack Hybrid Strip",
+  "vendor": "Waves Audio",
+  "mode": "daw-and-analog-hardware",
+  "archetypeId": "daw-and-analog-hardware",
+  "archetypeName": "DAW & Analog Hardware Console Strips",
+  "referenceUrl": "https://www.waves.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.3664,
+  "canvasRatio": 0.6336,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Persistent A/B Bank + Copy A->B + Load Bar",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.078
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 70
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Zero-Scroll Macro Controls & Analog VU Faceplate",
+      "rect": {
+        "x": 0,
+        "y": 0.078,
+        "w": 0.8,
+        "h": 0.792
+      },
+      "typicalPx": {
+        "width": 1152,
+        "height": 713
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Output Trim & Recessed Peak Meter Bay",
+      "rect": {
+        "x": 0.8,
+        "y": 0.078,
+        "w": 0.2,
+        "h": 0.792
+      },
+      "typicalPx": {
+        "width": 288,
+        "height": 713
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Macro Assignment & Parallel Mix Footer",
+      "rect": {
+        "x": 0,
+        "y": 0.87,
+        "w": 1,
+        "h": 0.13
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 117
+      },
+      "collapsibleAtWindowsDpi": true
+    }
+  ],
+  "primaryCta": {
+    "label": "Copy A->B",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.78,
+      "y": 0.015,
+      "w": 0.2,
+      "h": 0.046
+    },
+    "accentRole": "high-contrast-neutral"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 288
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+Shift+C",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Keep A/B bank and Copy A->B controls pinned in single-row top bar at 125% DPI.",
+    "scale150Note": "Ensure zero vertical or horizontal scrollbars appear inside macro bay at 150% DPI."
+  },
+  "copyThis": [
+    "Persistent A/B bank + Copy A->B bar anchored at top header for zero-friction auditioning",
+    "Zero-scroll macro controls visible simultaneously without tab-hunting"
+  ],
+  "avoidThis": [
+    "Burying A/B compare or Copy A->B inside nested hamburger menus",
+    "Scrollable macro racks clipping fader caps on 768p laptops"
+  ]
+}

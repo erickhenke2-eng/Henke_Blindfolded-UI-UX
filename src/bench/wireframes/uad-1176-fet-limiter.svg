@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+<rect width="960" height="540" fill="#0b0f17"/>
+<g font-family="ui-monospace,SFMono-Regular,Consolas,monospace">
+<rect x="0" y="0" width="960" height="34" fill="#0f1624" stroke="#1e293b"/>
+<text x="12" y="21" font-size="12" font-weight="700" fill="#f1f5f9">Universal Audio UAD 1176LN FET Limiter (daw…</text>
+<rect x="442" y="7" width="164" height="20" rx="3" fill="#172554" stroke="#3b82f6"/>
+<text x="450" y="21" font-size="10" fill="#bfdbfe">CHROME 42% | STAGE 58%</text>
+<rect x="614" y="7" width="166" height="20" rx="3" fill="#1e293b" stroke="#475569"/>
+<text x="622" y="21" font-size="10" fill="#cbd5e1">INSP:RIGHT 518px</text>
+<rect x="788" y="7" width="160" height="20" rx="3" fill="#2e1065" stroke="#8b5cf6"/>
+<text x="796" y="21" font-size="10" fill="#ddd6fe">CMD:A / B</text>
+<rect x="0" y="34" width="960" height="41" rx="3" fill="#182235" stroke="#475569" stroke-width="1.2"/><text x="6" y="49" font-size="10" font-weight="600" fill="#e2e8f0">Instant A/B Compare, Headroom &amp; Power</text><text x="6" y="61" font-size="9" fill="#64748b">1440x77</text>
+<rect x="0" y="75" width="614" height="382" rx="3" fill="#0f1726" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 3"/><text x="6" y="90" font-size="10" font-weight="600" fill="#7dd3fc">Brushed Dark Plate (1px Top Specular Bevel) + Knobs</text><text x="6" y="102" font-size="9" fill="#64748b">922x716</text>
+<rect x="614" y="75" width="346" height="382" rx="3" fill="#151d2e" stroke="#3b4c6b" stroke-width="1.2"/><text x="620" y="90" font-size="10" font-weight="600" fill="#cbd5e1">Recessed VU/GR Well &amp; 4-Button Ratio Cluster</text><text x="620" y="102" font-size="9" fill="#64748b">518x716</text>
+<rect x="0" y="456" width="960" height="58" rx="3" fill="#182235" stroke="#475569" stroke-width="1.2"/><text x="6" y="471" font-size="10" font-weight="600" fill="#e2e8f0">Meter Mode (GR / +4 / +8) &amp; Mix Strip</text><text x="6" y="483" font-size="9" fill="#64748b">1440x108 [DPI-collapse]</text>
+<rect x="787" y="43" width="149" height="23" rx="4" fill="#064e3b" stroke="#10b981" stroke-width="1.8"/>
+<text x="792" y="58" font-size="10" font-weight="700" fill="#a7f3d0">CTA: Instant A/B</text>
+<rect x="0" y="514" width="960" height="26" fill="#0f1624" stroke="#1e293b"/>
+<text x="12" y="531" font-size="10" fill="#94a3b8">125%: Preserve 1px top specular bevel and crisp ratio button cl… | 150%: Scale VU needle arc and recessed meter bezel cleanl…</text>
+</g></svg>

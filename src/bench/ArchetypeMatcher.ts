@@ -5,6 +5,8 @@ import { BlindfoldError } from '../types.js';
 import { extractCvZoneTelemetry, type CvZoneTelemetry } from '../vision/SpacingPhysicsEngine.js';
 import {
   ALL_CATALOG_BLUEPRINTS,
+  APPLE_TACTILE_ARCHETYPES,
+  DAW_ANALOG_ARCHETYPES,
   SHOWCASE_ARCHETYPES,
   WORKBENCH_ARCHETYPES,
 } from './catalogData.js';
@@ -47,7 +49,12 @@ export function validateBlueprint(bp: AppAnatomicalBlueprint): void {
   if (!bp.id || !bp.name || !bp.vendor) {
     throw new BlindfoldError('ERR_DRIVER_ERROR', `Invalid blueprint identity: ${JSON.stringify(bp)}`);
   }
-  if (bp.mode !== 'workbench' && bp.mode !== 'showcase') {
+  if (
+    bp.mode !== 'workbench' &&
+    bp.mode !== 'showcase' &&
+    bp.mode !== 'daw-and-analog-hardware' &&
+    bp.mode !== 'apple-tactile-popups-and-context'
+  ) {
     throw new BlindfoldError('ERR_DRIVER_ERROR', `Invalid mode on blueprint ${bp.id}: ${String(bp.mode)}`);
   }
   if (!Array.isArray(bp.zones) || bp.zones.length === 0) {
@@ -116,7 +123,9 @@ export function loadAllBlueprints(forceReload = false): readonly AppAnatomicalBl
   const root = resolveBlueprintsRoot();
   const wb = readJsonDir(path.join(root, 'workbench'));
   const sc = readJsonDir(path.join(root, 'showcase'));
-  const combined = [...wb, ...sc];
+  const dawAnalog = readJsonDir(path.join(root, 'daw-and-analog-hardware'));
+  const appleTactile = readJsonDir(path.join(root, 'apple-tactile-popups-and-context'));
+  const combined = [...wb, ...sc, ...dawAnalog, ...appleTactile];
   if (combined.length > 0) {
     cachedBlueprints = combined;
     return combined;
@@ -155,9 +164,13 @@ export function getBlueprintById(id: string): AppAnatomicalBlueprint | undefined
 export function getAllArchetypeIds(mode?: AppMode): readonly ArchetypeId[] {
   const wbIds = Object.keys(WORKBENCH_ARCHETYPES) as ArchetypeId[];
   const scIds = Object.keys(SHOWCASE_ARCHETYPES) as ArchetypeId[];
+  const dawAnalogIds = Object.keys(DAW_ANALOG_ARCHETYPES) as ArchetypeId[];
+  const appleTactileIds = Object.keys(APPLE_TACTILE_ARCHETYPES) as ArchetypeId[];
   if (mode === 'workbench') return wbIds;
   if (mode === 'showcase') return scIds;
-  return [...wbIds, ...scIds];
+  if (mode === 'daw-and-analog-hardware') return dawAnalogIds;
+  if (mode === 'apple-tactile-popups-and-context') return appleTactileIds;
+  return [...wbIds, ...scIds, ...dawAnalogIds, ...appleTactileIds];
 }
 
 function median(values: readonly number[]): number {
@@ -189,6 +202,8 @@ const ARCHETYPE_CHAMPION_PRIORITY: Readonly<Record<ArchetypeId, readonly string[
   'showcase-editorial-dark': ['editorial-dark-showcase', 'ai-launch-manifesto'],
   'showcase-product-bento': ['split-interactive-demo', 'architectural-bento-showcase'],
   'showcase-developer-docs': ['developer-docs-landing', 'high-contrast-pricing-showcase'],
+  'daw-and-analog-hardware': ['logic-pro-single-window', 'ssl-4000-eg-channel-strip', 'fabfilter-pro-q-pro-c'],
+  'apple-tactile-popups-and-context': ['apple-cherry-pick-decision-popup', 'macos-hig-3tier-context-menu', 'apple-instant-bypass-ab-compare'],
 };
 
 export function computeArchetypeConsensus(
@@ -345,7 +360,11 @@ export function computeArchetypeConsensus(
   const meta =
     first.mode === 'workbench'
       ? WORKBENCH_ARCHETYPES[archetypeId as keyof typeof WORKBENCH_ARCHETYPES]
-      : SHOWCASE_ARCHETYPES[archetypeId as keyof typeof SHOWCASE_ARCHETYPES];
+      : first.mode === 'showcase'
+        ? SHOWCASE_ARCHETYPES[archetypeId as keyof typeof SHOWCASE_ARCHETYPES]
+        : first.mode === 'daw-and-analog-hardware'
+          ? DAW_ANALOG_ARCHETYPES[archetypeId as keyof typeof DAW_ANALOG_ARCHETYPES]
+          : APPLE_TACTILE_ARCHETYPES[archetypeId as keyof typeof APPLE_TACTILE_ARCHETYPES];
 
   return {
     archetypeId,
@@ -389,6 +408,8 @@ const ARCHETYPE_KEYWORDS: Readonly<Record<ArchetypeId, readonly string[]>> = {
   'showcase-editorial-dark': ['editorial', 'manifesto', 'darkmodedesign', 'typography', 'essay', 'corridor'],
   'showcase-product-bento': ['bento', 'split', 'demo', 'interactive', 'godly', 'land-book', 'cards'],
   'showcase-developer-docs': ['docs', 'documentation', 'api', 'pricing', 'tiers', 'reference'],
+  'daw-and-analog-hardware': ['daw', 'analog', 'hardware', 'channel strip', 'ssl', 'uad', '1176', 'la-2a', 'neve', 'fabfilter', 'pro-q', 'console', 'rack', 'meter', 'vu', 'fader', 'bypass', 'a/b'],
+  'apple-tactile-popups-and-context': ['apple', 'hig', 'macos', 'popup', 'context menu', 'cherry-pick', 'coachmark', 'radial', 'marking menu', 'autorescue', 'traffic light', 'bypass', 'micro-slider'],
 };
 
 function scoreBlueprintMatch(

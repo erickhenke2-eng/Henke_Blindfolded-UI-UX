@@ -1,0 +1,115 @@
+{
+  "id": "fl-studio-piano-roll-rack",
+  "name": "FL Studio Piano Roll & Channel Rack",
+  "vendor": "Image-Line",
+  "mode": "daw-and-analog-hardware",
+  "archetypeId": "daw-and-analog-hardware",
+  "archetypeName": "DAW & Analog Hardware Console Strips",
+  "referenceUrl": "https://www.image-line.com/fl-studio/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.42,
+  "canvasRatio": 0.58,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Transport, Pattern & Snap Bridge",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.068
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 61
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Channel Rack & Step Sequencer",
+      "rect": {
+        "x": 0,
+        "y": 0.068,
+        "w": 0.2,
+        "h": 0.712
+      },
+      "typicalPx": {
+        "width": 288,
+        "height": 641
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Agile Piano Roll Note Grid",
+      "rect": {
+        "x": 0.2,
+        "y": 0.068,
+        "w": 0.8,
+        "h": 0.712
+      },
+      "typicalPx": {
+        "width": 1152,
+        "height": 641
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Velocity & Parameter Event Lane",
+      "rect": {
+        "x": 0,
+        "y": 0.78,
+        "w": 1,
+        "h": 0.22
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 198
+      },
+      "collapsibleAtWindowsDpi": true
+    }
+  ],
+  "primaryCta": {
+    "label": "Pattern / Song Play",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.24,
+      "y": 0.012,
+      "w": 0.12,
+      "h": 0.044
+    },
+    "accentRole": "record-danger"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 288
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "F5 / F6 / F7",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Keep Piano Roll and velocity lane docked under one parent window at 125% DPI.",
+    "scale150Note": "Fold Channel Rack rail with F6 when editing dense chords on 150% DPI displays."
+  },
+  "copyThis": [
+    "Piano Roll ágil com velocity lane alinhada diretamente abaixo das notas",
+    "Channel Rack integrado com LEDs controlados sem caos de janelas soltas"
+  ],
+  "avoidThis": [
+    "Floating overlapping child windows colliding over the Piano Roll grid",
+    "Excessive emissive LED bloom distracting from note velocity edits"
+  ]
+}

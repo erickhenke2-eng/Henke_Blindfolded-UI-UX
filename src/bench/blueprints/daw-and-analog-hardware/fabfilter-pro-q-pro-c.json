@@ -1,0 +1,115 @@
+{
+  "id": "fabfilter-pro-q-pro-c",
+  "name": "FabFilter Pro-Q / Pro-C",
+  "vendor": "FabFilter",
+  "mode": "daw-and-analog-hardware",
+  "archetypeId": "daw-and-analog-hardware",
+  "archetypeName": "DAW & Analog Hardware Console Strips",
+  "referenceUrl": "https://www.fabfilter.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.3103,
+  "canvasRatio": 0.6897,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "A/B Compare, Undo/Redo & Analyzer Bridge",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.068
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 61
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Deep Recessed Dark Spectrum / Transfer Well",
+      "rect": {
+        "x": 0,
+        "y": 0.068,
+        "w": 0.86,
+        "h": 0.802
+      },
+      "typicalPx": {
+        "width": 1238,
+        "height": 722
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Anodized Telemetry & Recessed Meter Bridge",
+      "rect": {
+        "x": 0.86,
+        "y": 0.068,
+        "w": 0.14,
+        "h": 0.802
+      },
+      "typicalPx": {
+        "width": 202,
+        "height": 722
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Node Parameters, Output Level & Phase Mode Bar",
+      "rect": {
+        "x": 0,
+        "y": 0.87,
+        "w": 1,
+        "h": 0.13
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 117
+      },
+      "collapsibleAtWindowsDpi": true
+    }
+  ],
+  "primaryCta": {
+    "label": "A/B Compare",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.82,
+      "y": 0.012,
+      "w": 0.16,
+      "h": 0.044
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": true,
+    "side": "bottom",
+    "widthPx": 117
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+Z / A-B",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Keep spectrum curve well >=74% area framed by subtle anodized telemetry bridges.",
+    "scale150Note": "Anchor in-place node micro-sliders >=12px inside spectrum viewport edges at 150% DPI."
+  },
+  "copyThis": [
+    "Deep recessed dark spectrum/transfer well framed by subtle anodized telemetry bridges",
+    "In-place micro-sliders on node right-click plus instant A/B compare in top bridge"
+  ],
+  "avoidThis": [
+    "Cluttering spectrum canvas with permanent floating parameter cards",
+    "Stealing canvas area for oversized decorative sidebars"
+  ]
+}

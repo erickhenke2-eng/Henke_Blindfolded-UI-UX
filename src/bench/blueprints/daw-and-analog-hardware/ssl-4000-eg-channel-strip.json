@@ -1,0 +1,115 @@
+{
+  "id": "ssl-4000-eg-channel-strip",
+  "name": "SSL 4000 E/G Channel Strip",
+  "vendor": "Solid State Logic",
+  "mode": "daw-and-analog-hardware",
+  "archetypeId": "daw-and-analog-hardware",
+  "archetypeName": "DAW & Analog Hardware Console Strips",
+  "referenceUrl": "https://www.solidstatelogic.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.3563,
+  "canvasRatio": 0.6437,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Preset Bank, Instant Bypass A/B & Trim",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.075
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 68
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Anodized Faceplate: Color-Coded EQ & Dynamics Bays",
+      "rect": {
+        "x": 0,
+        "y": 0.075,
+        "w": 0.82,
+        "h": 0.785
+      },
+      "typicalPx": {
+        "width": 1181,
+        "height": 707
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Recessed LED GR Ladder & Output Fader",
+      "rect": {
+        "x": 0.82,
+        "y": 0.075,
+        "w": 0.18,
+        "h": 0.785
+      },
+      "typicalPx": {
+        "width": 259,
+        "height": 707
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Routing Order (Dyn/EQ) & Analog THD Footer",
+      "rect": {
+        "x": 0,
+        "y": 0.86,
+        "w": 1,
+        "h": 0.14
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 126
+      },
+      "collapsibleAtWindowsDpi": true
+    }
+  ],
+  "primaryCta": {
+    "label": "Bypass A/B",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.83,
+      "y": 0.015,
+      "w": 0.15,
+      "h": 0.045
+    },
+    "accentRole": "high-contrast-neutral"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 259
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Space / B",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Maintain 40% anodized faceplate structure and color-coded EQ knob caps at 125% DPI.",
+    "scale150Note": "Keep tabular dB readouts crisp inside recessed LED GR bay without clipping knob labels."
+  },
+  "copyThis": [
+    "40% analog anodized faceplate framing color-coded LF/LMF/HMF/HF EQ and Dynamics sections",
+    "Recessed LED Gain Reduction ladder with instant Bypass A/B toggle in top bridge"
+  ],
+  "avoidThis": [
+    "Unlabeled identical monochrome knobs lacking SSL E/G band color coding",
+    "Scrollable vertical overflow inside a single channel strip faceplate"
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "id": "uad-api-vision-strip",
+  "name": "Universal Audio API Vision Channel Strip",
+  "vendor": "Universal Audio",
+  "mode": "daw-and-analog-hardware",
+  "archetypeId": "daw-and-analog-hardware",
+  "archetypeName": "DAW & Analog Hardware Console Strips",
+  "referenceUrl": "https://www.uaudio.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.3297,
+  "canvasRatio": 0.6703,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Module Order, A/B Bank & Tabular Output Bridge",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.072
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 65
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Docked Modular 212L Pre + 550L EQ + 225L Comp Bays",
+      "rect": {
+        "x": 0,
+        "y": 0.072,
+        "w": 0.84,
+        "h": 0.798
+      },
+      "typicalPx": {
+        "width": 1210,
+        "height": 718
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Ruby Clip LED Bezel & Tabular dB Readouts",
+      "rect": {
+        "x": 0.84,
+        "y": 0.072,
+        "w": 0.16,
+        "h": 0.798
+      },
+      "typicalPx": {
+        "width": 230,
+        "height": 718
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "500-Series Slot Power & Polarity Strip",
+      "rect": {
+        "x": 0,
+        "y": 0.87,
+        "w": 1,
+        "h": 0.13
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 117
+      },
+      "collapsibleAtWindowsDpi": true
+    }
+  ],
+  "primaryCta": {
+    "label": "Compare A/B",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.84,
+      "y": 0.013,
+      "w": 0.14,
+      "h": 0.044
+    },
+    "accentRole": "record-danger"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 230
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+K / B",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Maintain distinct 1px module dividers separating 212L, 550L, and 225L vertical bays.",
+    "scale150Note": "Preserve tabular-nums alignment on stepped frequency and gain readouts at 150% DPI."
+  },
+  "copyThis": [
+    "Docked modular 212L/550L/225L bays with crisp vertical slot dividers",
+    "Ruby clip LED housed inside dark bezel paired with tabular numeric dB readouts"
+  ],
+  "avoidThis": [
+    "Proportional jittering fonts on dB gain readouts causing layout shift",
+    "Oversized emissive LEDs bleeding glow across adjacent 500-series modules"
+  ]
+}

@@ -107,10 +107,12 @@
   "copyThis": [
     "Single-window docked architecture with zero floating dialog clutter",
     "Contextual left Inspector (I) dynamically bound to selected track or region",
-    "Lower Smart Controls dock keeps rotary knobs and Piano Roll one keystroke away"
+    "Lower Smart Controls dock keeps rotary knobs and Piano Roll one keystroke away",
+    "Persistent top LCD transport bridge with instant A/B compare and crisp recessed meter wells"
   ],
   "avoidThis": [
     "Detached overlapping plugin/channel windows obscuring arrangement grid",
-    "Burying transport record/play state outside top fixed LCD bar"
+    "Burying transport record/play state outside top fixed LCD bar",
+    "Unrestrained glowing neon chrome competing with waveform and meter telemetry"
   ]
 }

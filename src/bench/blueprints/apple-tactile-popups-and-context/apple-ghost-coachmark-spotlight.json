@@ -1,0 +1,99 @@
+{
+  "id": "apple-ghost-coachmark-spotlight",
+  "name": "Apple Ghost Coachmark \"Mostrar na Mao\"",
+  "vendor": "Apple HIG Reference",
+  "mode": "apple-tactile-popups-and-context",
+  "archetypeId": "apple-tactile-popups-and-context",
+  "archetypeName": "Apple HIG Tactile Popups, Context Menus & Coachmarks",
+  "referenceUrl": "https://developer.apple.com/design/human-interface-guidelines/onboarding",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.18,
+  "canvasRatio": 0.82,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Dimmed Header with Live Step Progress (1/3)",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.068
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 61
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Live UI Behind Scrim with Spotlight Cutout",
+      "rect": {
+        "x": 0,
+        "y": 0.068,
+        "w": 1,
+        "h": 0.932
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 839
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "floating-palette",
+      "role": "floating-palette",
+      "label": "Anchored Ghost Coachmark Card (\"Mostrar na Mao\")",
+      "rect": {
+        "x": 0.34,
+        "y": 0.28,
+        "w": 0.32,
+        "h": 0.24
+      },
+      "typicalPx": {
+        "width": 461,
+        "height": 216
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Mostrar na Mao",
+    "quadrant": "center-stage",
+    "rect": {
+      "x": 0.51,
+      "y": 0.44,
+      "w": 0.13,
+      "h": 0.05
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": false,
+    "side": "none",
+    "widthPx": 0
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Enter / Esc",
+    "quadrant": "center-stage"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Anchor spotlight cutout directly to live DOM bounding box with >=12px margin at 125% DPI.",
+    "scale150Note": "Reposition coachmark card to opposite quadrant when viewport shrinks at 150% DPI."
+  },
+  "copyThis": [
+    "Ghost Coachmark \"Mostrar na Mão\" interactive spotlight anchoring the real live control step-by-step",
+    "Allows clicking the real spotlighted control immediately instead of passive slideshow text"
+  ],
+  "avoidThis": [
+    "Dead static onboarding carousel blocking access to the real interface",
+    "Hardcoded pixel offsets drifting off the target control on 125%/150% Windows DPI"
+  ]
+}

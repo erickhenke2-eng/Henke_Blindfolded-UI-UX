@@ -4,15 +4,49 @@ import { BlindfoldError } from '../types.js';
 import { classifyPointQuadrant, type ScreenQuadrant } from '../vision/QuadrantScanTax.js';
 import {
   getArchetypeConsensus,
+  loadAllBlueprints,
   matchArchetypeFromScreen,
   resolveWireframesRoot,
 } from './ArchetypeMatcher.js';
 import type {
+  AppAnatomicalBlueprint,
+  AppMode,
+  ArchetypeId,
   InspectorSide,
+  JakobAuditProfile,
   JakobCompareInput,
   JakobCompareReport,
   JakobLawFinding,
 } from './types.js';
+
+const WORKSTATION_DAW_CHAMPION_IDS = [
+  'logic-pro',
+  'fl-studio',
+  'pro-tools',
+  'ssl-4000-eg-channel-strip',
+  'fabfilter-pro-q-pro-c',
+] as const;
+
+const CAPCUT_APPLE_DAW_HYBRID_CHAMPION_IDS = [
+  'capcut-desktop',
+  'final-cut-pro',
+  'logic-pro',
+  'fl-studio',
+  'pro-tools',
+  'apple-cherry-pick-decision-popup',
+  'macos-hig-3tier-context-menu',
+] as const;
+
+function resolveProfileChampions(
+  ids: readonly string[],
+  fallback: readonly AppAnatomicalBlueprint[],
+): readonly AppAnatomicalBlueprint[] {
+  const byId = new Map(loadAllBlueprints().map((bp) => [bp.id, bp] as const));
+  const resolved = ids
+    .map((id) => byId.get(id))
+    .filter((bp): bp is AppAnatomicalBlueprint => Boolean(bp));
+  return resolved.length > 0 ? resolved : fallback;
+}
 
 function inferImageDimensions(pngBuffer: Buffer): { width: number; height: number } {
   try {
@@ -63,20 +97,96 @@ function inferObservedCtaQuadrant(
 
 export function compareAgainstArchetype(input: JakobCompareInput): JakobCompareReport {
   const dims = inferImageDimensions(input.pngBuffer);
+  const appliedProfile: JakobAuditProfile = input.profile ?? 'default';
+
+  const effectiveMode: AppMode | undefined =
+    input.mode ??
+    (appliedProfile === 'workstation-daw' || appliedProfile === 'capcut-apple-daw-hybrid'
+      ? 'workbench'
+      : undefined);
+
+  const effectiveHintArchetypeId: ArchetypeId | undefined =
+    input.hintArchetypeId ??
+    (appliedProfile === 'workstation-daw'
+      ? 'daw-audio'
+      : appliedProfile === 'capcut-apple-daw-hybrid'
+        ? 'video-nle-vfx'
+        : undefined);
+
+  const effectiveKeywords: readonly string[] | undefined =
+    input.keywords && input.keywords.length > 0
+      ? input.keywords
+      : appliedProfile === 'workstation-daw'
+        ? ['daw', 'audio', 'mixer', 'piano roll', 'analog', 'channel strip']
+        : appliedProfile === 'capcut-apple-daw-hybrid'
+          ? ['capcut', 'timeline', 'video', 'daw', 'apple', 'hig', 'cherry-pick', 'context']
+          : undefined;
+
   const match = matchArchetypeFromScreen({
     pngBuffer: input.pngBuffer,
-    ...(input.mode ? { mode: input.mode } : {}),
-    ...(input.hintArchetypeId ? { hintArchetypeId: input.hintArchetypeId } : {}),
-    ...(input.keywords ? { keywords: input.keywords } : {}),
+    ...(effectiveMode ? { mode: effectiveMode } : {}),
+    ...(effectiveHintArchetypeId ? { hintArchetypeId: effectiveHintArchetypeId } : {}),
+    ...(effectiveKeywords ? { keywords: effectiveKeywords } : {}),
   });
 
   const bestArch = match.bestArchetype;
   const consensus = getArchetypeConsensus(bestArch.archetypeId);
-  const championNames = consensus.topChampions.map((c) => c.name);
+
+  const topChampions: readonly AppAnatomicalBlueprint[] =
+    appliedProfile === 'workstation-daw'
+      ? resolveProfileChampions(WORKSTATION_DAW_CHAMPION_IDS, bestArch.topChampions)
+      : appliedProfile === 'capcut-apple-daw-hybrid'
+        ? resolveProfileChampions(CAPCUT_APPLE_DAW_HYBRID_CHAMPION_IDS, bestArch.topChampions)
+        : bestArch.topChampions;
+
+  const championNames =
+    appliedProfile === 'default'
+      ? consensus.topChampions.map((c) => c.name)
+      : topChampions.map((c) => c.name);
   const championSummary = championNames.join(', ');
 
   const findings: JakobLawFinding[] = [];
   const recommendations: string[] = [];
+
+  // 0. Profile Workstation / Hybrid Structural Ergonomics Check
+  const law1Chrome = input.spacingReport?.laws.law1.metrics.chromeRatio;
+  const observedChrome =
+    typeof law1Chrome === 'number' ? law1Chrome : match.extractedChromeRatio;
+
+  if (appliedProfile === 'workstation-daw' || appliedProfile === 'capcut-apple-daw-hybrid') {
+    const hasTop = match.detectedPanelRoles.includes('top');
+    const hasBottom = match.detectedPanelRoles.includes('bottom');
+    const hasSide =
+      match.detectedPanelRoles.includes('left') || match.detectedPanelRoles.includes('right');
+    const hasDockedBridgeStructure = hasTop && (hasBottom || hasSide);
+    const severeChromeBloat = observedChrome > 0.52 || match.extractedCanvasRatio < 0.45;
+
+    if (!hasTop || !hasDockedBridgeStructure || severeChromeBloat) {
+      const reasonParts: string[] = [];
+      if (!hasTop) reasonParts.push('missing persistent top transport/mode bridge');
+      if (!hasBottom && !hasSide) {
+        reasonParts.push('missing docked bottom rack or side rail/inspector structure');
+      }
+      if (severeChromeBloat) {
+        reasonParts.push(
+          `severe chrome bloat (${Math.round(observedChrome * 100)}% chrome / ${Math.round(match.extractedCanvasRatio * 100)}% stage)`,
+        );
+      }
+      findings.push({
+        code: 'JAKOB_WORKSTATION_PROFILE_MISMATCH',
+        severity: 'critical',
+        title: `Screen violates "${appliedProfile}" docked workstation topology`,
+        message: `Profile "${appliedProfile}" (${championSummary}) requires a persistent top transport/mode bridge and docked panel structure with an unobstructed primary working stage, but observed: ${reasonParts.join('; ')}.`,
+        consensusPct: 100,
+        championExamples: championNames,
+        expected: 'Persistent top bridge + docked rack/inspector panel(s) with >=55% primary stage',
+        observed: `${match.detectedPanelRoles.join(',') || 'stage-only'} (${Math.round(observedChrome * 100)}% chrome)`,
+      });
+      recommendations.push(
+        `Restore a persistent top transport/toolbar bridge and docked inspector/bottom rack modeled after ${championSummary}.`,
+      );
+    }
+  }
 
   // 1. Primary CTA Quadrant Muscle Memory Check
   const observedCtaQuadrant = inferObservedCtaQuadrant(input, dims.width, dims.height);
@@ -102,22 +212,24 @@ export function compareAgainstArchetype(input: JakobCompareInput): JakobCompareR
   }
 
   // 2. Chrome vs Canvas Budget Check
-  const law1Chrome = input.spacingReport?.laws.law1.metrics.chromeRatio;
-  const observedChrome =
-    typeof law1Chrome === 'number' ? law1Chrome : match.extractedChromeRatio;
-  const maxAllowedChrome = Math.min(0.45, consensus.medianChromeBudgetRatio + 0.12);
+  const maxAllowedChrome =
+    appliedProfile === 'workstation-daw'
+      ? Math.min(0.38, consensus.medianChromeBudgetRatio + 0.08)
+      : Math.min(0.45, consensus.medianChromeBudgetRatio + 0.12);
+  const chromeHardCeiling = appliedProfile === 'workstation-daw' ? 0.38 : 0.42;
 
-  if (observedChrome > maxAllowedChrome || observedChrome > 0.42) {
+  if (observedChrome > maxAllowedChrome || observedChrome > chromeHardCeiling) {
     const obsPct = Math.round(observedChrome * 100);
     const medPct = Math.round(consensus.medianChromeBudgetRatio * 100);
+    const ceilingPct = Math.round(Math.min(maxAllowedChrome, chromeHardCeiling) * 100);
     findings.push({
       code: 'JAKOB_CHROME_BUDGET_EXCEEDS_ARCHETYPE',
       severity: observedChrome > 0.5 ? 'critical' : 'major',
       title: 'Fixed chrome budget starves primary working stage',
-      message: `${consensus.archetypeName} champions (${championSummary}) maintain a median chrome budget of ${medPct}% (${Math.round(consensus.medianCanvasRatio * 100)}% stage), while this frame dedicates ${obsPct}% to chrome.`,
+      message: `${consensus.archetypeName} champions (${championSummary}) maintain a median chrome budget of ${medPct}% (${Math.round(consensus.medianCanvasRatio * 100)}% stage), while this frame dedicates ${obsPct}% to chrome (ceiling <= ${ceilingPct}%).`,
       consensusPct: Math.round(consensus.medianCanvasRatio * 100),
       championExamples: championNames,
-      expected: `<= ${Math.round(maxAllowedChrome * 100)}% chrome`,
+      expected: `<= ${ceilingPct}% chrome`,
       observed: `${obsPct}% chrome`,
     });
     recommendations.push(
@@ -246,7 +358,6 @@ export function compareAgainstArchetype(input: JakobCompareInput): JakobCompareR
   const muscleMemoryScore = Math.max(0, Math.min(100, 100 - totalPenalty));
   const passed = findings.length === 0;
 
-  const topChampions = bestArch.topChampions;
   const wireframesRoot = resolveWireframesRoot();
   const leadChampionId = topChampions[0]?.id ?? consensus.topChampions[0]?.id ?? 'linear';
   const championWireframeSvgPath = path.join(wireframesRoot, `${leadChampionId}.svg`);
@@ -256,17 +367,27 @@ export function compareAgainstArchetype(input: JakobCompareInput): JakobCompareR
     `${consensus.archetypeId}.svg`,
   );
 
-  if (recommendations.length === 0 && topChampions[0]) {
+  if (appliedProfile === 'workstation-daw') {
+    recommendations.push(
+      `Workstation DAW/Hardware guidance (${championSummary}): keep anodized telemetry bridges <=38% chrome, recessed dark VU/LED meter wells with peak-hold, and instant A/B bypass.`,
+    );
+  } else if (appliedProfile === 'capcut-apple-daw-hybrid') {
+    recommendations.push(
+      `Tactile Hybrid guidance (${championSummary}): pair docked timeline/inspector layout with <60ms Apple macOS HIG 3-tier context menus (>=12px edge margin), Apple Cherry-Pick Decision Sheet score bars, and Hold-to-Compare A/B bypass.`,
+    );
+  } else if (recommendations.length === 0 && topChampions[0]) {
     recommendations.push(
       `Aligned with ${consensus.archetypeName} consensus (${championSummary}). Preserve ${topChampions[0].copyThis[0] ?? 'current chrome/canvas balance'}.`,
     );
   }
 
+  const profileTag = appliedProfile === 'default' ? '' : ` [${appliedProfile}]`;
   const summary = passed
-    ? `JAKOB PASS (${muscleMemoryScore}/100): Matches "${consensus.archetypeName}" consensus (${championSummary}) with 0 muscle-memory breaks.`
-    : `JAKOB FAIL (${muscleMemoryScore}/100): ${findings.length} muscle-memory break(s) against "${consensus.archetypeName}" (${championSummary}) [${findings.map((f) => f.code).join(', ')}].`;
+    ? `JAKOB PASS (${muscleMemoryScore}/100)${profileTag}: Matches "${consensus.archetypeName}" consensus (${championSummary}) with 0 muscle-memory breaks.`
+    : `JAKOB FAIL (${muscleMemoryScore}/100)${profileTag}: ${findings.length} muscle-memory break(s) against "${consensus.archetypeName}" (${championSummary}) [${findings.map((f) => f.code).join(', ')}].`;
 
   return {
+    appliedProfile,
     matchedArchetype: bestArch,
     consensus,
     muscleMemoryScore,

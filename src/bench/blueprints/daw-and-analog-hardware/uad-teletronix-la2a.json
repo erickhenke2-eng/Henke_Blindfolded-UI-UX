@@ -1,0 +1,115 @@
+{
+  "id": "uad-teletronix-la2a",
+  "name": "Universal Audio Teletronix LA-2A",
+  "vendor": "Universal Audio",
+  "mode": "daw-and-analog-hardware",
+  "archetypeId": "daw-and-analog-hardware",
+  "archetypeName": "DAW & Analog Hardware Console Strips",
+  "referenceUrl": "https://www.uaudio.com/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.42,
+  "canvasRatio": 0.58,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Preset Selector, Bypass & Mix Bar",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.085
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 77
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "2-Knob Restrained Faceplate (Peak Reduction & Gain)",
+      "rect": {
+        "x": 0,
+        "y": 0.085,
+        "w": 0.68,
+        "h": 0.805
+      },
+      "typicalPx": {
+        "width": 979,
+        "height": 725
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Recessed Optical Meter Well & Comp/Limit Switch",
+      "rect": {
+        "x": 0.68,
+        "y": 0.085,
+        "w": 0.32,
+        "h": 0.805
+      },
+      "typicalPx": {
+        "width": 461,
+        "height": 725
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Meter Calibration & Emphasis Trim Footer",
+      "rect": {
+        "x": 0,
+        "y": 0.89,
+        "w": 1,
+        "h": 0.11
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 99
+      },
+      "collapsibleAtWindowsDpi": true
+    }
+  ],
+  "primaryCta": {
+    "label": "Bypass A/B",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.83,
+      "y": 0.018,
+      "w": 0.15,
+      "h": 0.048
+    },
+    "accentRole": "high-contrast-neutral"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 461
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "B",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Keep generous spacing around the 2 primary rotary controls at 125% DPI.",
+    "scale150Note": "Prevent auxiliary trim screws or decorative badges from crowding Peak Reduction dial."
+  },
+  "copyThis": [
+    "2-knob restrained ergonomics (Peak Reduction + Gain) with recessed optical meter well",
+    "Zero decoration bloat — every faceplate element maps to an authentic electrical control"
+  ],
+  "avoidThis": [
+    "Cramming 15 extra DSP sub-knobs onto a classic 2-knob optical faceplate",
+    "Low-contrast meter needle markings inside recessed glass well"
+  ]
+}

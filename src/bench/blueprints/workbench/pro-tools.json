@@ -106,10 +106,13 @@
   },
   "copyThis": [
     "Smart Tool cursor zone transitions without switching toolbar icons",
-    "Pinned Transport & Counter cluster anchored at top Edit strip"
+    "Pinned Transport & Counter cluster anchored at top Edit strip",
+    "Segmented green/amber/ruby LED ladders with peak-hold inside dark recessed meter housings",
+    "Always-visible Inserts and Sends channel slots with tabular dB readouts"
   ],
   "avoidThis": [
     "Leaving both left Track List and right Clip List pinned open on laptop screens",
-    "Tiny 18px automation lane toggles violating dense target minimums"
+    "Tiny 18px automation lane toggles violating dense target minimums",
+    "Flat unframed meters without dark recessed housings or peak-hold markers"
   ]
 }

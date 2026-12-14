@@ -3,7 +3,11 @@ import type { ButtonCamouflageReport } from '../vision/ButtonCamouflageScorer.js
 import type { ScreenQuadrant } from '../vision/QuadrantScanTax.js';
 import type { SpacingAuditReport } from '../vision/SpacingPhysicsEngine.js';
 
-export type AppMode = 'workbench' | 'showcase';
+export type AppMode =
+  | 'workbench'
+  | 'showcase'
+  | 'daw-and-analog-hardware'
+  | 'apple-tactile-popups-and-context';
 export type AppDensityMode = 'dense' | 'standard' | 'editorial';
 export type InspectorSide = 'left' | 'right' | 'bottom' | 'none';
 export type CtaAccentRole =
@@ -30,7 +34,19 @@ export type ShowcaseArchetypeId =
   | 'showcase-product-bento'
   | 'showcase-developer-docs';
 
-export type ArchetypeId = WorkbenchArchetypeId | ShowcaseArchetypeId;
+export type HardwareDawArchetypeId = 'daw-and-analog-hardware';
+export type TactileContextArchetypeId = 'apple-tactile-popups-and-context';
+
+export type ArchetypeId =
+  | WorkbenchArchetypeId
+  | ShowcaseArchetypeId
+  | HardwareDawArchetypeId
+  | TactileContextArchetypeId;
+
+export type JakobAuditProfile =
+  | 'default'
+  | 'workstation-daw'
+  | 'capcut-apple-daw-hybrid';
 
 export interface NormalizedRect {
   readonly x: number;
@@ -160,7 +176,8 @@ export type JakobViolationCode =
   | 'JAKOB_INSPECTOR_SIDE_INVERTED'
   | 'JAKOB_WINDOWS_DPI_DRAWER_STARVATION'
   | 'JAKOB_QUICK_COMMAND_MISSING'
-  | 'JAKOB_ANTI_PATTERN_WARNING';
+  | 'JAKOB_ANTI_PATTERN_WARNING'
+  | 'JAKOB_WORKSTATION_PROFILE_MISMATCH';
 
 export type JakobViolationSeverity = 'critical' | 'major' | 'minor';
 
@@ -178,6 +195,7 @@ export interface JakobLawFinding {
 export interface JakobCompareInput {
   readonly pngBuffer: Buffer;
   readonly mode?: AppMode;
+  readonly profile?: JakobAuditProfile;
   readonly hintArchetypeId?: ArchetypeId;
   readonly keywords?: readonly string[];
   readonly spacingReport?: SpacingAuditReport;
@@ -192,6 +210,7 @@ export interface JakobCompareInput {
 }
 
 export interface JakobCompareReport {
+  readonly appliedProfile: JakobAuditProfile;
   readonly matchedArchetype: ArchetypeMatchCandidate;
   readonly consensus: ArchetypeConsensus;
   readonly muscleMemoryScore: number;

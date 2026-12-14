@@ -1,0 +1,115 @@
+{
+  "id": "logic-pro-single-window",
+  "name": "Logic Pro Single-Window Workstation",
+  "vendor": "Apple",
+  "mode": "daw-and-analog-hardware",
+  "archetypeId": "daw-and-analog-hardware",
+  "archetypeName": "DAW & Analog Hardware Console Strips",
+  "referenceUrl": "https://www.apple.com/logic-pro/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.4129,
+  "canvasRatio": 0.5871,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "LCD Transport & Mode Bridge",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.064
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 58
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Contextual Track Inspector (I)",
+      "rect": {
+        "x": 0,
+        "y": 0.064,
+        "w": 0.18,
+        "h": 0.716
+      },
+      "typicalPx": {
+        "width": 259,
+        "height": 644
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Zero-Waste Single-Window Tracks Stage",
+      "rect": {
+        "x": 0.18,
+        "y": 0.064,
+        "w": 0.82,
+        "h": 0.716
+      },
+      "typicalPx": {
+        "width": 1181,
+        "height": 644
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Smart Controls & Analog Strip Dock",
+      "rect": {
+        "x": 0,
+        "y": 0.78,
+        "w": 1,
+        "h": 0.22
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 198
+      },
+      "collapsibleAtWindowsDpi": true
+    }
+  ],
+  "primaryCta": {
+    "label": "Record / Bounce",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.31,
+      "y": 0.011,
+      "w": 0.11,
+      "h": 0.042
+    },
+    "accentRole": "record-danger"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 259
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "I / B / E",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Maintain single-window zero-waste framing with independent I and B toggles at 125% DPI.",
+    "scale150Note": "Collapse lower Smart Controls bay via B key when editing 16+ tracks at 150% DPI."
+  },
+  "copyThis": [
+    "Janela única zero desperdício com Inspetor esquerdo contextual e Smart Controls inferiores",
+    "Tactile anodized rotary controls docked cleanly below timeline without modal popups"
+  ],
+  "avoidThis": [
+    "Detached floating inspector palettes covering arrangement regions",
+    "Scrollbars inside Smart Controls macro rack"
+  ]
+}

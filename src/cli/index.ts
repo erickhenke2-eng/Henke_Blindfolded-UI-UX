@@ -13,6 +13,7 @@ import {
   type AppMode,
   type ArchetypeId,
   type InspectorSide,
+  type JakobAuditProfile,
   type JakobCompareReport,
 } from '../bench/index.js';
 import {
@@ -101,8 +102,8 @@ function printHelp(version: string): void {
     '  audit-spacing     Audit 6-Law Spacing Physics across Windows DPI presets (--url or --image)',
     '  audit-findability Run 0.5s squint + button camouflage scoring (--image or --url, --x, --y, --label)',
     '  report            Generate offline HTML5 findability-heatmap.html & cognitive-film.html (--session-dir)',
-    '  bench list        List 100-app workbench & showcase blueprints (--summary, --mode, --archetype)',
-    '  bench compare     Compare a PNG screenshot against Jakob\'s Law archetype consensus',
+    '  bench list        List atlas blueprints (--summary, --mode workbench|showcase|daw-and-analog-hardware|apple-tactile-popups-and-context, --archetype)',
+    '  bench compare     Compare a PNG screenshot against Jakob\'s Law archetype consensus (--profile default|workstation-daw|capcut-apple-daw-hybrid)',
     '  bench collect     Capture live Playwright reference shots into .blindfold-cache/references',
     '  doctor            Verify Node.js runtime, platform, writable temp dir, Python, browsers, Win32 bridge',
     '  --help            Show this help message',
@@ -1069,14 +1070,31 @@ async function runReport(args: readonly string[]): Promise<number> {
   return 0;
 }
 
+const VALID_APP_MODES: readonly AppMode[] = [
+  'workbench',
+  'showcase',
+  'daw-and-analog-hardware',
+  'apple-tactile-popups-and-context',
+];
+
+const VALID_JAKOB_PROFILES: readonly JakobAuditProfile[] = [
+  'default',
+  'workstation-daw',
+  'capcut-apple-daw-hybrid',
+];
+
+function parseAppModeFlag(raw: string | undefined): AppMode | undefined {
+  if (!raw) return undefined;
+  return (VALID_APP_MODES as readonly string[]).includes(raw)
+    ? (raw as AppMode)
+    : undefined;
+}
+
 function runBenchList(args: readonly string[]): number {
   const jsonMode = args.includes('--json');
   const summaryMode = args.includes('--summary');
   const modeRaw = readFlagValue(args, '--mode');
-  const mode =
-    modeRaw === 'workbench' || modeRaw === 'showcase'
-      ? (modeRaw as AppMode)
-      : undefined;
+  const mode = parseAppModeFlag(modeRaw);
   const archRaw = readFlagValue(args, '--archetype') as ArchetypeId | undefined;
   const query = readFlagValue(args, '--query');
 
@@ -1102,13 +1120,15 @@ function runBenchList(args: readonly string[]): number {
     });
     const workbenchTotal = items.filter((b) => b.mode === 'workbench').length;
     const showcaseTotal = items.filter((b) => b.mode === 'showcase').length;
+    const dawAnalogTotal = items.filter((b) => b.mode === 'daw-and-analog-hardware').length;
+    const appleTactileTotal = items.filter((b) => b.mode === 'apple-tactile-popups-and-context').length;
     if (jsonMode) {
       process.stdout.write(
-        `${JSON.stringify({ total: items.length, workbenchTotal, showcaseTotal, archetypes: byArchetype }, null, 2)}\n`,
+        `${JSON.stringify({ total: items.length, workbenchTotal, showcaseTotal, dawAnalogTotal, appleTactileTotal, archetypes: byArchetype }, null, 2)}\n`,
       );
     } else {
       process.stdout.write(
-        `Atlas Bench Catalog: total=${items.length} (workbench=${workbenchTotal}, showcase=${showcaseTotal})\n`,
+        `Atlas Bench Catalog: total=${items.length} (workbench=${workbenchTotal}, showcase=${showcaseTotal}, daw-and-analog-hardware=${dawAnalogTotal}, apple-tactile-popups-and-context=${appleTactileTotal})\n`,
       );
       for (const a of byArchetype) {
         process.stdout.write(
@@ -1147,10 +1167,15 @@ function runBenchCompare(args: readonly string[]): number {
 
   const pngBuffer = fs.readFileSync(resolvedImage);
   const modeRaw = readFlagValue(args, '--mode');
-  const mode =
-    modeRaw === 'workbench' || modeRaw === 'showcase'
-      ? (modeRaw as AppMode)
-      : undefined;
+  const mode = parseAppModeFlag(modeRaw);
+  const profileRaw = readFlagValue(args, '--profile');
+  if (profileRaw && !(VALID_JAKOB_PROFILES as readonly string[]).includes(profileRaw)) {
+    throw new BlindfoldError(
+      'ERR_DRIVER_ERROR',
+      `Invalid --profile "${profileRaw}". Expected one of: ${VALID_JAKOB_PROFILES.join(' | ')}.`,
+    );
+  }
+  const profile = profileRaw as JakobAuditProfile | undefined;
   const hintArchetypeId = readFlagValue(args, '--archetype') as ArchetypeId | undefined;
   const kwRaw = readFlagValue(args, '--keywords');
   const keywords = kwRaw
@@ -1171,6 +1196,7 @@ function runBenchCompare(args: readonly string[]): number {
     pngBuffer,
     spacingReport,
     ...(mode ? { mode } : {}),
+    ...(profile ? { profile } : {}),
     ...(hintArchetypeId ? { hintArchetypeId } : {}),
     ...(keywords ? { keywords } : {}),
     ...(declaredCtaBox ? { declaredCtaBox } : {}),
@@ -1186,7 +1212,7 @@ function runBenchCompare(args: readonly string[]): number {
   } else {
     process.stdout.write(`${report.summary}\n`);
     process.stdout.write(
-      `Matched Archetype: ${report.consensus.archetypeName} (score=${report.matchedArchetype.similarityScore}/100)\n`,
+      `Profile: ${report.appliedProfile} | Matched Archetype: ${report.consensus.archetypeName} (score=${report.matchedArchetype.similarityScore}/100)\n`,
     );
     process.stdout.write(
       `Champions: ${report.topChampions.map((c) => c.name).join(', ')}\n`,
@@ -1214,10 +1240,7 @@ async function runBenchCollect(args: readonly string[]): Promise<number> {
   const sample = sampleRaw ? Number.parseInt(sampleRaw, 10) : undefined;
   const limit = limitRaw ? Number.parseInt(limitRaw, 10) : undefined;
   const shotsPerSite = shotsRaw ? Number.parseInt(shotsRaw, 10) : undefined;
-  const mode =
-    modeRaw === 'workbench' || modeRaw === 'showcase'
-      ? (modeRaw as AppMode)
-      : undefined;
+  const mode = parseAppModeFlag(modeRaw);
 
   const manifest = await collectReferences({
     ...(sample && Number.isFinite(sample) ? { sample } : {}),

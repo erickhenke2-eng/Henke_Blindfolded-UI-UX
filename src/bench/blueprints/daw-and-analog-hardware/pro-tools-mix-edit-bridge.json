@@ -1,0 +1,115 @@
+{
+  "id": "pro-tools-mix-edit-bridge",
+  "name": "Pro Tools Mix & Edit Bridge",
+  "vendor": "Avid",
+  "mode": "daw-and-analog-hardware",
+  "archetypeId": "daw-and-analog-hardware",
+  "archetypeName": "DAW & Analog Hardware Console Strips",
+  "referenceUrl": "https://www.avid.com/pro-tools",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.3792,
+  "canvasRatio": 0.6208,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Edit Mode, Transport & Counters",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.072
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 65
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "left-rail",
+      "role": "left-rail",
+      "label": "Inserts A-E & Sends Slots Bay",
+      "rect": {
+        "x": 0,
+        "y": 0.072,
+        "w": 0.17,
+        "h": 0.748
+      },
+      "typicalPx": {
+        "width": 245,
+        "height": 673
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Edit / Mix Strip & Recessed LED Meters",
+      "rect": {
+        "x": 0.17,
+        "y": 0.072,
+        "w": 0.83,
+        "h": 0.748
+      },
+      "typicalPx": {
+        "width": 1195,
+        "height": 673
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Master Bus & Peak-Hold Meter Bridge",
+      "rect": {
+        "x": 0,
+        "y": 0.82,
+        "w": 1,
+        "h": 0.18
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 162
+      },
+      "collapsibleAtWindowsDpi": true
+    }
+  ],
+  "primaryCta": {
+    "label": "Record Arm / Bounce",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.62,
+      "y": 0.013,
+      "w": 0.12,
+      "h": 0.046
+    },
+    "accentRole": "record-danger"
+  },
+  "inspector": {
+    "present": true,
+    "side": "left",
+    "widthPx": 245
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Ctrl+=",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Keep Inserts/Sends slot labels readable with tabular dB readouts at 125% DPI.",
+    "scale150Note": "Auto-fold secondary clip list so LED meter ladders keep >=2px segment clarity."
+  },
+  "copyThis": [
+    "Escadas de LEDs verde/âmbar/rubi com peak-hold em alojamento escuro rebaixado",
+    "Slots de Inserts e Sends sempre visíveis com leitura tabular de ganho"
+  ],
+  "avoidThis": [
+    "Hiding Inserts/Sends behind hover-only accordions during live mixing",
+    "Low-contrast meters lacking peak-hold clip differentiation"
+  ]
+}

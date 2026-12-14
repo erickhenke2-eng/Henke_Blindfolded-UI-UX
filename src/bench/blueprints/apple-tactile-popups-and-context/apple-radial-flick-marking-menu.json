@@ -1,0 +1,99 @@
+{
+  "id": "apple-radial-flick-marking-menu",
+  "name": "Apple Radial Flick Marking Menu",
+  "vendor": "Apple / Pro Motion Interaction",
+  "mode": "apple-tactile-popups-and-context",
+  "archetypeId": "apple-tactile-popups-and-context",
+  "archetypeName": "Apple HIG Tactile Popups, Context Menus & Coachmarks",
+  "referenceUrl": "https://developer.apple.com/design/human-interface-guidelines/menus",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.18,
+  "canvasRatio": 0.82,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Workstation Mode & Gesture Telemetry Strip",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.064
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 58
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Interactive Canvas Accepting Right-Hold + 24px Flick",
+      "rect": {
+        "x": 0,
+        "y": 0.064,
+        "w": 1,
+        "h": 0.936
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 842
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "floating-palette",
+      "role": "floating-palette",
+      "label": "4-Way Radial Marking Ring (up|right|down|left <250ms)",
+      "rect": {
+        "x": 0.36,
+        "y": 0.28,
+        "w": 0.28,
+        "h": 0.44
+      },
+      "typicalPx": {
+        "width": 403,
+        "height": 396
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Flick Action (Up/Right)",
+    "quadrant": "center-stage",
+    "rect": {
+      "x": 0.44,
+      "y": 0.31,
+      "w": 0.12,
+      "h": 0.05
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": false,
+    "side": "none",
+    "widthPx": 0
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Right-Hold + 24px Flick",
+    "quadrant": "center-stage"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Clamp radial ring >=12px inside viewport edges when invoked near borders at 125% DPI.",
+    "scale150Note": "Maintain 24px directional flick threshold and <250ms commit window across DPI presets."
+  },
+  "copyThis": [
+    "Right-hold + 24px directional flick (<250ms) radial marking menu (up|right|down|left)",
+    "Muscle-memory expert path executes immediately on flick release without waiting for ring paint"
+  ],
+  "avoidThis": [
+    "Overloading radial ring with >8 tiny pie slices causing mis-flick errors",
+    "Menu opening outside viewport edge without edge-clamping"
+  ]
+}

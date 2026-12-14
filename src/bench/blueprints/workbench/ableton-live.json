@@ -107,10 +107,12 @@
   "copyThis": [
     "Flat single-pane device chain along the bottom with zero modal popups",
     "Tab key instant flip between Session clip matrix and linear Arrangement",
-    "Ctrl+F instant search inside left browser with zero dialog interruption"
+    "Ctrl+F instant search inside left browser with zero dialog interruption",
+    "Single-screen docked device chain bay with crisp 1px-2px dividers and recessed clip/waveform wells"
   ],
   "avoidThis": [
     "Deep nested menu trees for audio routing when inline drop-downs suffice",
-    "Low-contrast active clip borders against dark grey matrix cells"
+    "Low-contrast active clip borders against dark grey matrix cells",
+    "Detached floating plugin dialogs breaking single-screen tactile flow"
   ]
 }

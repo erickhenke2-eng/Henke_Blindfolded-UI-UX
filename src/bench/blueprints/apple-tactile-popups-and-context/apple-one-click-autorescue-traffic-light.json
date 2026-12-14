@@ -1,0 +1,115 @@
+{
+  "id": "apple-one-click-autorescue-traffic-light",
+  "name": "Apple One-Click Auto-Rescue Traffic Light",
+  "vendor": "Apple HIG Reference",
+  "mode": "apple-tactile-popups-and-context",
+  "archetypeId": "apple-tactile-popups-and-context",
+  "archetypeName": "Apple HIG Tactile Popups, Context Menus & Coachmarks",
+  "referenceUrl": "https://developer.apple.com/design/human-interface-guidelines/feedback",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.4095,
+  "canvasRatio": 0.5905,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Preventive Traffic Light Pill (Green/Amber/Red) + Status",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.072
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 65
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Protected Primary Workspace Canvas",
+      "rect": {
+        "x": 0,
+        "y": 0.072,
+        "w": 0.74,
+        "h": 0.798
+      },
+      "typicalPx": {
+        "width": 1066,
+        "height": 718
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "1-Click Auto-Rescue & Safe Undo Diagnostics",
+      "rect": {
+        "x": 0.74,
+        "y": 0.072,
+        "w": 0.26,
+        "h": 0.798
+      },
+      "typicalPx": {
+        "width": 374,
+        "height": 718
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Human-Readable Recovery Summary Footer",
+      "rect": {
+        "x": 0,
+        "y": 0.87,
+        "w": 1,
+        "h": 0.13
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 117
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Auto-Rescue Now",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.81,
+      "y": 0.014,
+      "w": 0.17,
+      "h": 0.044
+    },
+    "accentRole": "status-action"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 374
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Cmd/Ctrl+Shift+R",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Keep preventive traffic light status pill and 1-click Auto-Rescue CTA visible at 125% DPI.",
+    "scale150Note": "Replace raw stack traces with 1-line human diagnosis + single Auto-Rescue action button."
+  },
+  "copyThis": [
+    "Preventive 🟢/🟡/🔴 traffic light indicator paired with 1-click Auto-Rescue",
+    "Replaces raw technical error dumps with actionable plain-language recovery and instant undo"
+  ],
+  "avoidThis": [
+    "Exposing raw exception stack traces or cryptic hex codes to end users",
+    "Blocking the entire screen with a dead-end modal error offering only Dismiss"
+  ]
+}

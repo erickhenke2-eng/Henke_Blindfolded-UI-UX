@@ -1,0 +1,115 @@
+{
+  "id": "apple-instant-bypass-ab-compare",
+  "name": "Apple Instant Hold-to-Compare Bypass A/B",
+  "vendor": "Apple HIG / Pro Apps Reference",
+  "mode": "apple-tactile-popups-and-context",
+  "archetypeId": "apple-tactile-popups-and-context",
+  "archetypeName": "Apple HIG Tactile Popups, Context Menus & Coachmarks",
+  "referenceUrl": "https://www.apple.com/logic-pro/",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.3456,
+  "canvasRatio": 0.6544,
+  "densityMode": "dense",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Persistent A/B Antes/Depois Pill & Status Bridge",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.072
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 65
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "Unmoved Stage Preserving Scroll & Selection State",
+      "rect": {
+        "x": 0,
+        "y": 0.072,
+        "w": 0.8,
+        "h": 0.818
+      },
+      "typicalPx": {
+        "width": 1152,
+        "height": 736
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "right-inspector",
+      "role": "right-inspector",
+      "label": "Delta Telemetry Inspector (Antes vs Depois)",
+      "rect": {
+        "x": 0.8,
+        "y": 0.072,
+        "w": 0.2,
+        "h": 0.818
+      },
+      "typicalPx": {
+        "width": 288,
+        "height": 736
+      },
+      "collapsibleAtWindowsDpi": true
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Hold-to-Compare Keyboard Hint Footer",
+      "rect": {
+        "x": 0,
+        "y": 0.89,
+        "w": 1,
+        "h": 0.11
+      },
+      "typicalPx": {
+        "width": 1440,
+        "height": 99
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Hold A/B Antes/Depois",
+    "quadrant": "top-bar",
+    "rect": {
+      "x": 0.79,
+      "y": 0.014,
+      "w": 0.19,
+      "h": 0.044
+    },
+    "accentRole": "high-contrast-neutral"
+  },
+  "inspector": {
+    "present": true,
+    "side": "right",
+    "widthPx": 288
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Hold \\ / B",
+    "quadrant": "top-bar"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Keep A/B Antes/Depois pill pinned in top bridge without shifting scroll offset.",
+    "scale150Note": "Preserve exact selection highlight and scroll position during rapid A/B toggles."
+  },
+  "copyThis": [
+    "Instant Hold-to-Compare Bypass A/B Antes/Depois with zero frame flicker",
+    "Preserves scroll position, active track selection, and zoom level across comparisons"
+  ],
+  "avoidThis": [
+    "Resetting scroll to top or clearing user selection when toggling A/B preview",
+    "Opening a separate modal window just to inspect Before vs After"
+  ]
+}

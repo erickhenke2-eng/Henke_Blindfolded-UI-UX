@@ -1,0 +1,99 @@
+{
+  "id": "apple-cherry-pick-decision-popup",
+  "name": "Apple Cherry-Pick Decision Sheet",
+  "vendor": "Apple HIG Reference",
+  "mode": "apple-tactile-popups-and-context",
+  "archetypeId": "apple-tactile-popups-and-context",
+  "archetypeName": "Apple HIG Tactile Popups, Context Menus & Coachmarks",
+  "referenceUrl": "https://developer.apple.com/design/human-interface-guidelines/sheets",
+  "canonicalResolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromeBudgetRatio": 0.42,
+  "canvasRatio": 0.58,
+  "densityMode": "standard",
+  "zones": [
+    {
+      "id": "top-bar",
+      "role": "top-bar",
+      "label": "Sheet Header & Score Summary Strip",
+      "rect": {
+        "x": 0.14,
+        "y": 0.08,
+        "w": 0.72,
+        "h": 0.08
+      },
+      "typicalPx": {
+        "width": 1037,
+        "height": 72
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "primary-stage",
+      "role": "primary-stage",
+      "label": "10 Weighted Score Bars + 1-Line [✓] Items",
+      "rect": {
+        "x": 0.14,
+        "y": 0.16,
+        "w": 0.72,
+        "h": 0.64
+      },
+      "typicalPx": {
+        "width": 1037,
+        "height": 576
+      },
+      "collapsibleAtWindowsDpi": false
+    },
+    {
+      "id": "bottom-dock",
+      "role": "bottom-dock",
+      "label": "Aplicar Selecionados / Aceitar Tudo / Manter Original",
+      "rect": {
+        "x": 0.14,
+        "y": 0.8,
+        "w": 0.72,
+        "h": 0.11
+      },
+      "typicalPx": {
+        "width": 1037,
+        "height": 99
+      },
+      "collapsibleAtWindowsDpi": false
+    }
+  ],
+  "primaryCta": {
+    "label": "Aplicar Selecionados",
+    "quadrant": "bottom-dock",
+    "rect": {
+      "x": 0.62,
+      "y": 0.825,
+      "w": 0.22,
+      "h": 0.056
+    },
+    "accentRole": "primary-accent"
+  },
+  "inspector": {
+    "present": false,
+    "side": "none",
+    "widthPx": 0
+  },
+  "commandSearch": {
+    "present": true,
+    "shortcut": "Space / Enter / Esc",
+    "quadrant": "bottom-dock"
+  },
+  "windowsDpiAdaptations": {
+    "scale125Note": "Keep all 10 weighted score bars and 3 action buttons visible without vertical scroll at 125% DPI.",
+    "scale150Note": "Preserve single-line item scannability and >=40px keyboard-focusable action pills at 150% DPI."
+  },
+  "copyThis": [
+    "Zero text wall: 10 weighted score bars + crisp 1-line items with [✓] checkboxes",
+    "Deterministic footer trio: Aplicar Selecionados / Aceitar Tudo / Manter Original with Space/Enter/Esc"
+  ],
+  "avoidThis": [
+    "Multi-paragraph prose dumps inside decision modals forcing users to read walls of text",
+    "Ambiguous OK/Cancel buttons hiding selective cherry-pick control"
+  ]
+}

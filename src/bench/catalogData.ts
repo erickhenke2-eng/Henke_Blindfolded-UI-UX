@@ -4,18 +4,21 @@ import type {
   AnatomicalZoneRole,
   AppAnatomicalBlueprint,
   AppDensityMode,
+  AppMode,
   ArchetypeId,
   CtaAccentRole,
+  HardwareDawArchetypeId,
   InspectorSide,
   NormalizedRect,
   ShowcaseArchetypeId,
+  TactileContextArchetypeId,
   WorkbenchArchetypeId,
 } from './types.js';
 
 export interface ArchetypeMeta {
   readonly id: ArchetypeId;
   readonly name: string;
-  readonly mode: 'workbench' | 'showcase';
+  readonly mode: AppMode;
   readonly windowsDpiNote: string;
 }
 
@@ -120,6 +123,26 @@ export const SHOWCASE_ARCHETYPES: Readonly<Record<ShowcaseArchetypeId, Archetype
     mode: 'showcase',
     windowsDpiNote:
       'Collapse left TOC rail into a top sticky jumper and preserve monospaced code block horizontal scroll containment at 125%/150% DPI.',
+  },
+};
+
+export const DAW_ANALOG_ARCHETYPES: Readonly<Record<HardwareDawArchetypeId, ArchetypeMeta>> = {
+  'daw-and-analog-hardware': {
+    id: 'daw-and-analog-hardware',
+    name: 'DAW & Analog Hardware Console Strips',
+    mode: 'daw-and-analog-hardware',
+    windowsDpiNote:
+      'Keep anodized hardware strip ratios intact with crisp 1px-2px dividers, recessed dark meter wells, and instant A/B bypass bar pinned at 125%/150% DPI.',
+  },
+};
+
+export const APPLE_TACTILE_ARCHETYPES: Readonly<Record<TactileContextArchetypeId, ArchetypeMeta>> = {
+  'apple-tactile-popups-and-context': {
+    id: 'apple-tactile-popups-and-context',
+    name: 'Apple HIG Tactile Popups, Context Menus & Coachmarks',
+    mode: 'apple-tactile-popups-and-context',
+    windowsDpiNote:
+      'Enforce >=12px viewport edge margin for 3-tier context menus, radial flick surfaces, and cherry-pick sheets at 125%/150% DPI without losing scroll or selection.',
   },
 };
 
@@ -418,10 +441,12 @@ const WORKBENCH_SPECS: readonly WorkbenchSpecInput[] = [
       'Single-window docked architecture with zero floating dialog clutter',
       'Contextual left Inspector (I) dynamically bound to selected track or region',
       'Lower Smart Controls dock keeps rotary knobs and Piano Roll one keystroke away',
+      'Persistent top LCD transport bridge with instant A/B compare and crisp recessed meter wells',
     ],
     avoidThis: [
       'Detached overlapping plugin/channel windows obscuring arrangement grid',
       'Burying transport record/play state outside top fixed LCD bar',
+      'Unrestrained glowing neon chrome competing with waveform and meter telemetry',
     ],
   },
   {
@@ -451,10 +476,12 @@ const WORKBENCH_SPECS: readonly WorkbenchSpecInput[] = [
       'Ultra-agile Piano Roll with inline per-note velocity bar directly underneath',
       'Channel Rack step sequencer with fast 1-click mute/solo LEDs',
       'Instant F5/F6/F7 view focus switching between Playlist, Rack, and Piano Roll',
+      'Controlled status LEDs inside dark anodized rails without loose floating window chaos',
     ],
     avoidThis: [
       'Floating overlapping child windows (Playlist + Mixer + Rack fighting for Z-index)',
       'Sub-12px micro-sliders inside crowded channel strips at 150% Windows DPI',
+      'Unbounded emissive LEDs exceeding <=3% surface telemetry budget',
     ],
   },
   {
@@ -484,10 +511,12 @@ const WORKBENCH_SPECS: readonly WorkbenchSpecInput[] = [
       'Flat single-pane device chain along the bottom with zero modal popups',
       'Tab key instant flip between Session clip matrix and linear Arrangement',
       'Ctrl+F instant search inside left browser with zero dialog interruption',
+      'Single-screen docked device chain bay with crisp 1px-2px dividers and recessed clip/waveform wells',
     ],
     avoidThis: [
       'Deep nested menu trees for audio routing when inline drop-downs suffice',
       'Low-contrast active clip borders against dark grey matrix cells',
+      'Detached floating plugin dialogs breaking single-screen tactile flow',
     ],
   },
   {
@@ -548,10 +577,13 @@ const WORKBENCH_SPECS: readonly WorkbenchSpecInput[] = [
     copyThis: [
       'Smart Tool cursor zone transitions without switching toolbar icons',
       'Pinned Transport & Counter cluster anchored at top Edit strip',
+      'Segmented green/amber/ruby LED ladders with peak-hold inside dark recessed meter housings',
+      'Always-visible Inserts and Sends channel slots with tabular dB readouts',
     ],
     avoidThis: [
       'Leaving both left Track List and right Clip List pinned open on laptop screens',
       'Tiny 18px automation lane toggles violating dense target minimums',
+      'Flat unframed meters without dark recessed housings or peak-hold markers',
     ],
   },
   {
@@ -3834,13 +3866,691 @@ function buildShowcaseBlueprint(spec: ShowcaseSpecInput): AppAnatomicalBlueprint
   };
 }
 
+interface CustomModeSpecInput {
+  readonly id: string;
+  readonly name: string;
+  readonly vendor: string;
+  readonly mode: 'daw-and-analog-hardware' | 'apple-tactile-popups-and-context';
+  readonly archetypeId: HardwareDawArchetypeId | TactileContextArchetypeId;
+  readonly referenceUrl: string;
+  readonly densityMode: AppDensityMode;
+  readonly zones: readonly {
+    readonly id: string;
+    readonly role: AnatomicalZoneRole;
+    readonly label: string;
+    readonly rect: NormalizedRect;
+    readonly collapsibleAtWindowsDpi: boolean;
+  }[];
+  readonly ctaLabel: string;
+  readonly ctaQuadrant: ScreenQuadrant;
+  readonly ctaRect: NormalizedRect;
+  readonly ctaAccentRole?: CtaAccentRole;
+  readonly inspectorSide: InspectorSide;
+  readonly inspectorWidthPx: number;
+  readonly shortcut: string;
+  readonly shortcutPresent?: boolean;
+  readonly commandQuadrant?: ScreenQuadrant;
+  readonly scale125Note: string;
+  readonly scale150Note: string;
+  readonly copyThis: readonly string[];
+  readonly avoidThis: readonly string[];
+}
+
+function buildCustomModeBlueprint(spec: CustomModeSpecInput): AppAnatomicalBlueprint {
+  const archMeta =
+    spec.mode === 'daw-and-analog-hardware'
+      ? DAW_ANALOG_ARCHETYPES[spec.archetypeId as HardwareDawArchetypeId]
+      : APPLE_TACTILE_ARCHETYPES[spec.archetypeId as TactileContextArchetypeId];
+
+  const zones = spec.zones.map((z) =>
+    makeZone(z.id, z.role, z.label, z.rect, RES_WORKBENCH, z.collapsibleAtWindowsDpi),
+  );
+  const stageRoles = new Set<AnatomicalZoneRole>([
+    'primary-stage',
+    'secondary-panel',
+    'floating-palette',
+  ]);
+  const stageArea = zones
+    .filter((z) => stageRoles.has(z.role))
+    .reduce((acc, z) => acc + z.rect.w * z.rect.h, 0);
+  const canvasRatio = Math.max(0.58, Math.min(0.82, round4(stageArea)));
+  const chromeBudgetRatio = round4(1 - canvasRatio);
+
+  return {
+    id: spec.id,
+    name: spec.name,
+    vendor: spec.vendor,
+    mode: spec.mode,
+    archetypeId: spec.archetypeId,
+    archetypeName: archMeta.name,
+    referenceUrl: spec.referenceUrl,
+    canonicalResolution: RES_WORKBENCH,
+    chromeBudgetRatio,
+    canvasRatio,
+    densityMode: spec.densityMode,
+    zones,
+    primaryCta: {
+      label: spec.ctaLabel,
+      quadrant: spec.ctaQuadrant,
+      rect: spec.ctaRect,
+      accentRole: spec.ctaAccentRole ?? 'primary-accent',
+    },
+    inspector: {
+      present: spec.inspectorSide !== 'none',
+      side: spec.inspectorSide,
+      widthPx: spec.inspectorWidthPx,
+    },
+    commandSearch: {
+      present: spec.shortcutPresent ?? true,
+      shortcut: spec.shortcut,
+      quadrant: spec.commandQuadrant ?? 'top-bar',
+    },
+    windowsDpiAdaptations: {
+      scale125Note: spec.scale125Note,
+      scale150Note: spec.scale150Note,
+    },
+    copyThis: spec.copyThis,
+    avoidThis: spec.avoidThis,
+  };
+}
+
+const DAW_ANALOG_SPECS: readonly CustomModeSpecInput[] = [
+  {
+    id: 'fl-studio-piano-roll-rack',
+    name: 'FL Studio Piano Roll & Channel Rack',
+    vendor: 'Image-Line',
+    mode: 'daw-and-analog-hardware',
+    archetypeId: 'daw-and-analog-hardware',
+    referenceUrl: 'https://www.image-line.com/fl-studio/',
+    densityMode: 'dense',
+    zones: [
+      { id: 'top-bar', role: 'top-bar', label: 'Transport, Pattern & Snap Bridge', rect: { x: 0, y: 0, w: 1, h: 0.068 }, collapsibleAtWindowsDpi: false },
+      { id: 'left-rail', role: 'left-rail', label: 'Channel Rack & Step Sequencer', rect: { x: 0, y: 0.068, w: 0.20, h: 0.712 }, collapsibleAtWindowsDpi: true },
+      { id: 'primary-stage', role: 'primary-stage', label: 'Agile Piano Roll Note Grid', rect: { x: 0.20, y: 0.068, w: 0.80, h: 0.712 }, collapsibleAtWindowsDpi: false },
+      { id: 'bottom-dock', role: 'bottom-dock', label: 'Velocity & Parameter Event Lane', rect: { x: 0, y: 0.78, w: 1, h: 0.22 }, collapsibleAtWindowsDpi: true },
+    ],
+    ctaLabel: 'Pattern / Song Play',
+    ctaQuadrant: 'top-bar',
+    ctaRect: { x: 0.24, y: 0.012, w: 0.12, h: 0.044 },
+    ctaAccentRole: 'record-danger',
+    inspectorSide: 'left',
+    inspectorWidthPx: 288,
+    shortcut: 'F5 / F6 / F7',
+    scale125Note: 'Keep Piano Roll and velocity lane docked under one parent window at 125% DPI.',
+    scale150Note: 'Fold Channel Rack rail with F6 when editing dense chords on 150% DPI displays.',
+    copyThis: [
+      'Piano Roll ágil com velocity lane alinhada diretamente abaixo das notas',
+      'Channel Rack integrado com LEDs controlados sem caos de janelas soltas',
+    ],
+    avoidThis: [
+      'Floating overlapping child windows colliding over the Piano Roll grid',
+      'Excessive emissive LED bloom distracting from note velocity edits',
+    ],
+  },
+  {
+    id: 'logic-pro-single-window',
+    name: 'Logic Pro Single-Window Workstation',
+    vendor: 'Apple',
+    mode: 'daw-and-analog-hardware',
+    archetypeId: 'daw-and-analog-hardware',
+    referenceUrl: 'https://www.apple.com/logic-pro/',
+    densityMode: 'dense',
+    zones: [
+      { id: 'top-bar', role: 'top-bar', label: 'LCD Transport & Mode Bridge', rect: { x: 0, y: 0, w: 1, h: 0.064 }, collapsibleAtWindowsDpi: false },
+      { id: 'left-rail', role: 'left-rail', label: 'Contextual Track Inspector (I)', rect: { x: 0, y: 0.064, w: 0.18, h: 0.716 }, collapsibleAtWindowsDpi: true },
+      { id: 'primary-stage', role: 'primary-stage', label: 'Zero-Waste Single-Window Tracks Stage', rect: { x: 0.18, y: 0.064, w: 0.82, h: 0.716 }, collapsibleAtWindowsDpi: false },
+      { id: 'bottom-dock', role: 'bottom-dock', label: 'Smart Controls & Analog Strip Dock', rect: { x: 0, y: 0.78, w: 1, h: 0.22 }, collapsibleAtWindowsDpi: true },
+    ],
+    ctaLabel: 'Record / Bounce',
+    ctaQuadrant: 'top-bar',
+    ctaRect: { x: 0.31, y: 0.011, w: 0.11, h: 0.042 },
+    ctaAccentRole: 'record-danger',
+    inspectorSide: 'left',
+    inspectorWidthPx: 259,
+    shortcut: 'I / B / E',
+    scale125Note: 'Maintain single-window zero-waste framing with independent I and B toggles at 125% DPI.',
+    scale150Note: 'Collapse lower Smart Controls bay via B key when editing 16+ tracks at 150% DPI.',
+    copyThis: [
+      'Janela única zero desperdício com Inspetor esquerdo contextual e Smart Controls inferiores',
+      'Tactile anodized rotary controls docked cleanly below timeline without modal popups',
+    ],
+    avoidThis: [
+      'Detached floating inspector palettes covering arrangement regions',
+      'Scrollbars inside Smart Controls macro rack',
+    ],
+  },
+  {
+    id: 'pro-tools-mix-edit-bridge',
+    name: 'Pro Tools Mix & Edit Bridge',
+    vendor: 'Avid',
+    mode: 'daw-and-analog-hardware',
+    archetypeId: 'daw-and-analog-hardware',
+    referenceUrl: 'https://www.avid.com/pro-tools',
+    densityMode: 'dense',
+    zones: [
+      { id: 'top-bar', role: 'top-bar', label: 'Edit Mode, Transport & Counters', rect: { x: 0, y: 0, w: 1, h: 0.072 }, collapsibleAtWindowsDpi: false },
+      { id: 'left-rail', role: 'left-rail', label: 'Inserts A-E & Sends Slots Bay', rect: { x: 0, y: 0.072, w: 0.17, h: 0.748 }, collapsibleAtWindowsDpi: true },
+      { id: 'primary-stage', role: 'primary-stage', label: 'Edit / Mix Strip & Recessed LED Meters', rect: { x: 0.17, y: 0.072, w: 0.83, h: 0.748 }, collapsibleAtWindowsDpi: false },
+      { id: 'bottom-dock', role: 'bottom-dock', label: 'Master Bus & Peak-Hold Meter Bridge', rect: { x: 0, y: 0.82, w: 1, h: 0.18 }, collapsibleAtWindowsDpi: true },
+    ],
+    ctaLabel: 'Record Arm / Bounce',
+    ctaQuadrant: 'top-bar',
+    ctaRect: { x: 0.62, y: 0.013, w: 0.12, h: 0.046 },
+    ctaAccentRole: 'record-danger',
+    inspectorSide: 'left',
+    inspectorWidthPx: 245,
+    shortcut: 'Ctrl+=',
+    scale125Note: 'Keep Inserts/Sends slot labels readable with tabular dB readouts at 125% DPI.',
+    scale150Note: 'Auto-fold secondary clip list so LED meter ladders keep >=2px segment clarity.',
+    copyThis: [
+      'Escadas de LEDs verde/âmbar/rubi com peak-hold em alojamento escuro rebaixado',
+      'Slots de Inserts e Sends sempre visíveis com leitura tabular de ganho',
+    ],
+    avoidThis: [
+      'Hiding Inserts/Sends behind hover-only accordions during live mixing',
+      'Low-contrast meters lacking peak-hold clip differentiation',
+    ],
+  },
+  {
+    id: 'ableton-live-session-rack',
+    name: 'Ableton Live Docked Device Rack',
+    vendor: 'Ableton',
+    mode: 'daw-and-analog-hardware',
+    archetypeId: 'daw-and-analog-hardware',
+    referenceUrl: 'https://www.ableton.com/en/live/',
+    densityMode: 'dense',
+    zones: [
+      { id: 'top-bar', role: 'top-bar', label: 'Link, Tempo, Quantize & Transport', rect: { x: 0, y: 0, w: 1, h: 0.062 }, collapsibleAtWindowsDpi: false },
+      { id: 'left-rail', role: 'left-rail', label: 'Browser & Audio Effects Tree', rect: { x: 0, y: 0.062, w: 0.17, h: 0.698 }, collapsibleAtWindowsDpi: true },
+      { id: 'primary-stage', role: 'primary-stage', label: 'Session Matrix & Recessed Waveform Wells', rect: { x: 0.17, y: 0.062, w: 0.83, h: 0.698 }, collapsibleAtWindowsDpi: false },
+      { id: 'bottom-dock', role: 'bottom-dock', label: 'Docked Device Chain Bay (1px-2px Dividers)', rect: { x: 0, y: 0.76, w: 1, h: 0.24 }, collapsibleAtWindowsDpi: true },
+    ],
+    ctaLabel: 'Session Record',
+    ctaQuadrant: 'top-bar',
+    ctaRect: { x: 0.43, y: 0.011, w: 0.11, h: 0.04 },
+    ctaAccentRole: 'record-danger',
+    inspectorSide: 'bottom',
+    inspectorWidthPx: 216,
+    shortcut: 'Tab / Ctrl+F',
+    scale125Note: 'Preserve crisp 1px-2px hairline dividers across docked device chain cards at 125% DPI.',
+    scale150Note: 'Collapse browser rail with Alt+B so horizontal device chain remains scroll-free.',
+    copyThis: [
+      'Single-screen docked device chain bay with crisp 1px-2px dividers and recessed clip/waveform wells',
+      'Instant Tab flip between Session and Arrangement with zero modal popups',
+    ],
+    avoidThis: [
+      'Thick 4px blurry borders or glowing drop-shadows between adjacent rack modules',
+      'Floating modal windows interrupting live clip launching',
+    ],
+  },
+  {
+    id: 'ssl-4000-eg-channel-strip',
+    name: 'SSL 4000 E/G Channel Strip',
+    vendor: 'Solid State Logic',
+    mode: 'daw-and-analog-hardware',
+    archetypeId: 'daw-and-analog-hardware',
+    referenceUrl: 'https://www.solidstatelogic.com/',
+    densityMode: 'dense',
+    zones: [
+      { id: 'top-bar', role: 'top-bar', label: 'Preset Bank, Instant Bypass A/B & Trim', rect: { x: 0, y: 0, w: 1, h: 0.075 }, collapsibleAtWindowsDpi: false },
+      { id: 'primary-stage', role: 'primary-stage', label: 'Anodized Faceplate: Color-Coded EQ & Dynamics Bays', rect: { x: 0, y: 0.075, w: 0.82, h: 0.785 }, collapsibleAtWindowsDpi: false },
+      { id: 'right-inspector', role: 'right-inspector', label: 'Recessed LED GR Ladder & Output Fader', rect: { x: 0.82, y: 0.075, w: 0.18, h: 0.785 }, collapsibleAtWindowsDpi: false },
+      { id: 'bottom-dock', role: 'bottom-dock', label: 'Routing Order (Dyn/EQ) & Analog THD Footer', rect: { x: 0, y: 0.86, w: 1, h: 0.14 }, collapsibleAtWindowsDpi: true },
+    ],
+    ctaLabel: 'Bypass A/B',
+    ctaQuadrant: 'top-bar',
+    ctaRect: { x: 0.83, y: 0.015, w: 0.15, h: 0.045 },
+    ctaAccentRole: 'high-contrast-neutral',
+    inspectorSide: 'right',
+    inspectorWidthPx: 259,
+    shortcut: 'Space / B',
+    scale125Note: 'Maintain 40% anodized faceplate structure and color-coded EQ knob caps at 125% DPI.',
+    scale150Note: 'Keep tabular dB readouts crisp inside recessed LED GR bay without clipping knob labels.',
+    copyThis: [
+      '40% analog anodized faceplate framing color-coded LF/LMF/HMF/HF EQ and Dynamics sections',
+      'Recessed LED Gain Reduction ladder with instant Bypass A/B toggle in top bridge',
+    ],
+    avoidThis: [
+      'Unlabeled identical monochrome knobs lacking SSL E/G band color coding',
+      'Scrollable vertical overflow inside a single channel strip faceplate',
+    ],
+  },
+  {
+    id: 'uad-1176-fet-limiter',
+    name: 'Universal Audio UAD 1176LN FET Limiter',
+    vendor: 'Universal Audio',
+    mode: 'daw-and-analog-hardware',
+    archetypeId: 'daw-and-analog-hardware',
+    referenceUrl: 'https://www.uaudio.com/',
+    densityMode: 'dense',
+    zones: [
+      { id: 'top-bar', role: 'top-bar', label: 'Instant A/B Compare, Headroom & Power', rect: { x: 0, y: 0, w: 1, h: 0.085 }, collapsibleAtWindowsDpi: false },
+      { id: 'primary-stage', role: 'primary-stage', label: 'Brushed Dark Plate (1px Top Specular Bevel) + Knobs', rect: { x: 0, y: 0.085, w: 0.64, h: 0.795 }, collapsibleAtWindowsDpi: false },
+      { id: 'right-inspector', role: 'right-inspector', label: 'Recessed VU/GR Well & 4-Button Ratio Cluster', rect: { x: 0.64, y: 0.085, w: 0.36, h: 0.795 }, collapsibleAtWindowsDpi: false },
+      { id: 'bottom-dock', role: 'bottom-dock', label: 'Meter Mode (GR / +4 / +8) & Mix Strip', rect: { x: 0, y: 0.88, w: 1, h: 0.12 }, collapsibleAtWindowsDpi: true },
+    ],
+    ctaLabel: 'Instant A/B',
+    ctaQuadrant: 'top-bar',
+    ctaRect: { x: 0.82, y: 0.018, w: 0.155, h: 0.048 },
+    ctaAccentRole: 'status-action',
+    inspectorSide: 'right',
+    inspectorWidthPx: 518,
+    shortcut: 'A / B',
+    scale125Note: 'Preserve 1px top specular bevel and crisp ratio button cluster alignment at 125% DPI.',
+    scale150Note: 'Scale VU needle arc and recessed meter bezel cleanly with zero pixel blur at 150% DPI.',
+    copyThis: [
+      'Brushed dark plate with 1px top specular bevel and recessed VU/GR analog meter well',
+      'Tactile 4-button Ratio cluster (4:1, 8:1, 12:1, 20:1) plus instant A/B compare',
+    ],
+    avoidThis: [
+      'Flat CSS gradients faking brushed metal without crisp 1px specular top edge',
+      'Hiding Ratio selection inside a dropdown instead of 4-button tactile cluster',
+    ],
+  },
+  {
+    id: 'uad-teletronix-la2a',
+    name: 'Universal Audio Teletronix LA-2A',
+    vendor: 'Universal Audio',
+    mode: 'daw-and-analog-hardware',
+    archetypeId: 'daw-and-analog-hardware',
+    referenceUrl: 'https://www.uaudio.com/',
+    densityMode: 'standard',
+    zones: [
+      { id: 'top-bar', role: 'top-bar', label: 'Preset Selector, Bypass & Mix Bar', rect: { x: 0, y: 0, w: 1, h: 0.085 }, collapsibleAtWindowsDpi: false },
+      { id: 'primary-stage', role: 'primary-stage', label: '2-Knob Restrained Faceplate (Peak Reduction & Gain)', rect: { x: 0, y: 0.085, w: 0.68, h: 0.805 }, collapsibleAtWindowsDpi: false },
+      { id: 'right-inspector', role: 'right-inspector', label: 'Recessed Optical Meter Well & Comp/Limit Switch', rect: { x: 0.68, y: 0.085, w: 0.32, h: 0.805 }, collapsibleAtWindowsDpi: false },
+      { id: 'bottom-dock', role: 'bottom-dock', label: 'Meter Calibration & Emphasis Trim Footer', rect: { x: 0, y: 0.89, w: 1, h: 0.11 }, collapsibleAtWindowsDpi: true },
+    ],
+    ctaLabel: 'Bypass A/B',
+    ctaQuadrant: 'top-bar',
+    ctaRect: { x: 0.83, y: 0.018, w: 0.15, h: 0.048 },
+    ctaAccentRole: 'high-contrast-neutral',
+    inspectorSide: 'right',
+    inspectorWidthPx: 461,
+    shortcut: 'B',
+    scale125Note: 'Keep generous spacing around the 2 primary rotary controls at 125% DPI.',
+    scale150Note: 'Prevent auxiliary trim screws or decorative badges from crowding Peak Reduction dial.',
+    copyThis: [
+      '2-knob restrained ergonomics (Peak Reduction + Gain) with recessed optical meter well',
+      'Zero decoration bloat — every faceplate element maps to an authentic electrical control',
+    ],
+    avoidThis: [
+      'Cramming 15 extra DSP sub-knobs onto a classic 2-knob optical faceplate',
+      'Low-contrast meter needle markings inside recessed glass well',
+    ],
+  },
+  {
+    id: 'uad-api-vision-strip',
+    name: 'Universal Audio API Vision Channel Strip',
+    vendor: 'Universal Audio',
+    mode: 'daw-and-analog-hardware',
+    archetypeId: 'daw-and-analog-hardware',
+    referenceUrl: 'https://www.uaudio.com/',
+    densityMode: 'dense',
+    zones: [
+      { id: 'top-bar', role: 'top-bar', label: 'Module Order, A/B Bank & Tabular Output Bridge', rect: { x: 0, y: 0, w: 1, h: 0.072 }, collapsibleAtWindowsDpi: false },
+      { id: 'primary-stage', role: 'primary-stage', label: 'Docked Modular 212L Pre + 550L EQ + 225L Comp Bays', rect: { x: 0, y: 0.072, w: 0.84, h: 0.798 }, collapsibleAtWindowsDpi: false },
+      { id: 'right-inspector', role: 'right-inspector', label: 'Ruby Clip LED Bezel & Tabular dB Readouts', rect: { x: 0.84, y: 0.072, w: 0.16, h: 0.798 }, collapsibleAtWindowsDpi: false },
+      { id: 'bottom-dock', role: 'bottom-dock', label: '500-Series Slot Power & Polarity Strip', rect: { x: 0, y: 0.87, w: 1, h: 0.13 }, collapsibleAtWindowsDpi: true },
+    ],
+    ctaLabel: 'Compare A/B',
+    ctaQuadrant: 'top-bar',
+    ctaRect: { x: 0.84, y: 0.013, w: 0.14, h: 0.044 },
+    ctaAccentRole: 'record-danger',
+    inspectorSide: 'right',
+    inspectorWidthPx: 230,
+    shortcut: 'Ctrl+K / B',
+    scale125Note: 'Maintain distinct 1px module dividers separating 212L, 550L, and 225L vertical bays.',
+    scale150Note: 'Preserve tabular-nums alignment on stepped frequency and gain readouts at 150% DPI.',
+    copyThis: [
+      'Docked modular 212L/550L/225L bays with crisp vertical slot dividers',
+      'Ruby clip LED housed inside dark bezel paired with tabular numeric dB readouts',
+    ],
+    avoidThis: [
+      'Proportional jittering fonts on dB gain readouts causing layout shift',
+      'Oversized emissive LEDs bleeding glow across adjacent 500-series modules',
+    ],
+  },
+  {
+    id: 'rupert-neve-5088-shelford',
+    name: 'Rupert Neve Designs 5088 / Shelford',
+    vendor: 'Rupert Neve Designs',
+    mode: 'daw-and-analog-hardware',
+    archetypeId: 'daw-and-analog-hardware',
+    referenceUrl: 'https://rupertneve.com/',
+    densityMode: 'dense',
+    zones: [
+      { id: 'top-bar', role: 'top-bar', label: 'Silk Red/Blue Mode & Bypass Bridge', rect: { x: 0, y: 0, w: 1, h: 0.075 }, collapsibleAtWindowsDpi: false },
+      { id: 'primary-stage', role: 'primary-stage', label: 'Anodized Chassis Plate with Stepped Detent Dials', rect: { x: 0, y: 0.075, w: 0.82, h: 0.795 }, collapsibleAtWindowsDpi: false },
+      { id: 'right-inspector', role: 'right-inspector', label: 'Recessed Transformer Meter & <=3% Status LEDs', rect: { x: 0.82, y: 0.075, w: 0.18, h: 0.795 }, collapsibleAtWindowsDpi: false },
+      { id: 'bottom-dock', role: 'bottom-dock', label: 'Texture Drive & HPF Detent Strip', rect: { x: 0, y: 0.87, w: 1, h: 0.13 }, collapsibleAtWindowsDpi: true },
+    ],
+    ctaLabel: 'Silk / Bypass',
+    ctaQuadrant: 'top-bar',
+    ctaRect: { x: 0.83, y: 0.015, w: 0.15, h: 0.044 },
+    ctaAccentRole: 'primary-accent',
+    inspectorSide: 'right',
+    inspectorWidthPx: 259,
+    shortcut: 'S / B',
+    scale125Note: 'Keep stepped detent tick marks sharp around anodized rotary dials at 125% DPI.',
+    scale150Note: 'Restrict Silk Red/Blue emissive status LEDs to <=3% surface area at 150% DPI.',
+    copyThis: [
+      'Anodized chassis plate with tactile stepped detents and crisp engraved scale markings',
+      'Silk Red/Blue status LED <=3% emissive area inside matte dark bezel',
+    ],
+    avoidThis: [
+      'Neon full-panel glow exceeding <=3% emissive status budget',
+      'Continuous unquantized sliders replacing stepped frequency detents',
+    ],
+  },
+  {
+    id: 'waves-ssl-cla-hybrid',
+    name: 'Waves CLA / StudioRack Hybrid Strip',
+    vendor: 'Waves Audio',
+    mode: 'daw-and-analog-hardware',
+    archetypeId: 'daw-and-analog-hardware',
+    referenceUrl: 'https://www.waves.com/',
+    densityMode: 'dense',
+    zones: [
+      { id: 'top-bar', role: 'top-bar', label: 'Persistent A/B Bank + Copy A->B + Load Bar', rect: { x: 0, y: 0, w: 1, h: 0.078 }, collapsibleAtWindowsDpi: false },
+      { id: 'primary-stage', role: 'primary-stage', label: 'Zero-Scroll Macro Controls & Analog VU Faceplate', rect: { x: 0, y: 0.078, w: 0.80, h: 0.792 }, collapsibleAtWindowsDpi: false },
+      { id: 'right-inspector', role: 'right-inspector', label: 'Output Trim & Recessed Peak Meter Bay', rect: { x: 0.80, y: 0.078, w: 0.20, h: 0.792 }, collapsibleAtWindowsDpi: false },
+      { id: 'bottom-dock', role: 'bottom-dock', label: 'Macro Assignment & Parallel Mix Footer', rect: { x: 0, y: 0.87, w: 1, h: 0.13 }, collapsibleAtWindowsDpi: true },
+    ],
+    ctaLabel: 'Copy A->B',
+    ctaQuadrant: 'top-bar',
+    ctaRect: { x: 0.78, y: 0.015, w: 0.20, h: 0.046 },
+    ctaAccentRole: 'high-contrast-neutral',
+    inspectorSide: 'right',
+    inspectorWidthPx: 288,
+    shortcut: 'Ctrl+Shift+C',
+    scale125Note: 'Keep A/B bank and Copy A->B controls pinned in single-row top bar at 125% DPI.',
+    scale150Note: 'Ensure zero vertical or horizontal scrollbars appear inside macro bay at 150% DPI.',
+    copyThis: [
+      'Persistent A/B bank + Copy A->B bar anchored at top header for zero-friction auditioning',
+      'Zero-scroll macro controls visible simultaneously without tab-hunting',
+    ],
+    avoidThis: [
+      'Burying A/B compare or Copy A->B inside nested hamburger menus',
+      'Scrollable macro racks clipping fader caps on 768p laptops',
+    ],
+  },
+  {
+    id: 'softube-console-1-strip',
+    name: 'Softube Console 1 Hardware-Mapped Strip',
+    vendor: 'Softube',
+    mode: 'daw-and-analog-hardware',
+    archetypeId: 'daw-and-analog-hardware',
+    referenceUrl: 'https://www.softube.com/console-1',
+    densityMode: 'dense',
+    zones: [
+      { id: 'top-bar', role: 'top-bar', label: 'Track Selector, Bypass & Metering Header', rect: { x: 0, y: 0, w: 1, h: 0.072 }, collapsibleAtWindowsDpi: false },
+      { id: 'primary-stage', role: 'primary-stage', label: 'Full-Bay Gate / EQ / Comp / Drive Sections', rect: { x: 0, y: 0.072, w: 0.83, h: 0.788 }, collapsibleAtWindowsDpi: false },
+      { id: 'right-inspector', role: 'right-inspector', label: 'Dark Recessed Input/GR/Output Meters', rect: { x: 0.83, y: 0.072, w: 0.17, h: 0.788 }, collapsibleAtWindowsDpi: false },
+      { id: 'bottom-dock', role: 'bottom-dock', label: 'Console Track Bank & Shape Strip', rect: { x: 0, y: 0.86, w: 1, h: 0.14 }, collapsibleAtWindowsDpi: true },
+    ],
+    ctaLabel: 'Strip Bypass',
+    ctaQuadrant: 'top-bar',
+    ctaRect: { x: 0.84, y: 0.013, w: 0.14, h: 0.044 },
+    ctaAccentRole: 'primary-accent',
+    inspectorSide: 'right',
+    inspectorWidthPx: 245,
+    shortcut: '1-9 (Track Bank)',
+    scale125Note: 'Maintain 4-column Gate/EQ/Comp/Drive bay symmetry with 1px dark dividers at 125% DPI.',
+    scale150Note: 'Fold bottom track bank strip before shrinking primary knob legibility at 150% DPI.',
+    copyThis: [
+      'Full-bay hardware-mapped Gate/EQ/Comp/Drive layout matching tactile surface 1:1',
+      'Dark recessed meters separating signal flow stages cleanly without visual noise',
+    ],
+    avoidThis: [
+      'Breaking 1:1 left-to-right signal flow (Input -> Gate -> EQ -> Comp -> Drive)',
+      'Overlapping popovers occluding active EQ/Comp rotary values',
+    ],
+  },
+  {
+    id: 'fabfilter-pro-q-pro-c',
+    name: 'FabFilter Pro-Q / Pro-C',
+    vendor: 'FabFilter',
+    mode: 'daw-and-analog-hardware',
+    archetypeId: 'daw-and-analog-hardware',
+    referenceUrl: 'https://www.fabfilter.com/',
+    densityMode: 'dense',
+    zones: [
+      { id: 'top-bar', role: 'top-bar', label: 'A/B Compare, Undo/Redo & Analyzer Bridge', rect: { x: 0, y: 0, w: 1, h: 0.068 }, collapsibleAtWindowsDpi: false },
+      { id: 'primary-stage', role: 'primary-stage', label: 'Deep Recessed Dark Spectrum / Transfer Well', rect: { x: 0, y: 0.068, w: 0.86, h: 0.802 }, collapsibleAtWindowsDpi: false },
+      { id: 'right-inspector', role: 'right-inspector', label: 'Anodized Telemetry & Recessed Meter Bridge', rect: { x: 0.86, y: 0.068, w: 0.14, h: 0.802 }, collapsibleAtWindowsDpi: false },
+      { id: 'bottom-dock', role: 'bottom-dock', label: 'Node Parameters, Output Level & Phase Mode Bar', rect: { x: 0, y: 0.87, w: 1, h: 0.13 }, collapsibleAtWindowsDpi: true },
+    ],
+    ctaLabel: 'A/B Compare',
+    ctaQuadrant: 'top-bar',
+    ctaRect: { x: 0.82, y: 0.012, w: 0.16, h: 0.044 },
+    ctaAccentRole: 'primary-accent',
+    inspectorSide: 'bottom',
+    inspectorWidthPx: 117,
+    shortcut: 'Ctrl+Z / A-B',
+    scale125Note: 'Keep spectrum curve well >=74% area framed by subtle anodized telemetry bridges.',
+    scale150Note: 'Anchor in-place node micro-sliders >=12px inside spectrum viewport edges at 150% DPI.',
+    copyThis: [
+      'Deep recessed dark spectrum/transfer well framed by subtle anodized telemetry bridges',
+      'In-place micro-sliders on node right-click plus instant A/B compare in top bridge',
+    ],
+    avoidThis: [
+      'Cluttering spectrum canvas with permanent floating parameter cards',
+      'Stealing canvas area for oversized decorative sidebars',
+    ],
+  },
+];
+
+const APPLE_TACTILE_SPECS: readonly CustomModeSpecInput[] = [
+  {
+    id: 'macos-hig-3tier-context-menu',
+    name: 'Apple macOS HIG 3-Tier Context Menu',
+    vendor: 'Apple HIG Reference',
+    mode: 'apple-tactile-popups-and-context',
+    archetypeId: 'apple-tactile-popups-and-context',
+    referenceUrl: 'https://developer.apple.com/design/human-interface-guidelines/menus',
+    densityMode: 'dense',
+    zones: [
+      { id: 'top-bar', role: 'top-bar', label: 'Host Workstation Header & Context Trigger', rect: { x: 0, y: 0, w: 1, h: 0.064 }, collapsibleAtWindowsDpi: false },
+      { id: 'primary-stage', role: 'primary-stage', label: 'Live Canvas Preserving Selection Under Menu', rect: { x: 0, y: 0.064, w: 0.66, h: 0.936 }, collapsibleAtWindowsDpi: false },
+      { id: 'floating-palette', role: 'floating-palette', label: '3-Tier Menu: Quick Actions + Micro-Sliders + Coachmark', rect: { x: 0.68, y: 0.10, w: 0.29, h: 0.72 }, collapsibleAtWindowsDpi: false },
+    ],
+    ctaLabel: 'Apply Quick Action',
+    ctaQuadrant: 'right-inspector',
+    ctaRect: { x: 0.70, y: 0.12, w: 0.25, h: 0.055 },
+    ctaAccentRole: 'primary-accent',
+    inspectorSide: 'right',
+    inspectorWidthPx: 418,
+    shortcut: 'Right-Click / Shift+F10',
+    commandQuadrant: 'center-stage',
+    scale125Note: 'Clamp 3-tier context popup >=12px inside viewport edges at 125% DPI.',
+    scale150Note: 'Auto-flip popup above/left of cursor at 150% DPI while keeping open latency <60ms.',
+    copyThis: [
+      'Rich 3-tier right-click menu (<60ms): Tier 1 Quick Actions + Tier 2 In-Place Micro-Sliders + Tier 3 Smart/Coachmark',
+      'Enforces >=12px viewport edge margin without scrolling or dropping canvas selection',
+    ],
+    avoidThis: [
+      'Native browser unstyled text-only context menu or >200ms animated fade delay',
+      'Popup clipping off bottom/right screen edge on 125%/150% Windows DPI',
+    ],
+  },
+  {
+    id: 'apple-cherry-pick-decision-popup',
+    name: 'Apple Cherry-Pick Decision Sheet',
+    vendor: 'Apple HIG Reference',
+    mode: 'apple-tactile-popups-and-context',
+    archetypeId: 'apple-tactile-popups-and-context',
+    referenceUrl: 'https://developer.apple.com/design/human-interface-guidelines/sheets',
+    densityMode: 'standard',
+    zones: [
+      { id: 'top-bar', role: 'top-bar', label: 'Sheet Header & Score Summary Strip', rect: { x: 0.14, y: 0.08, w: 0.72, h: 0.08 }, collapsibleAtWindowsDpi: false },
+      { id: 'primary-stage', role: 'primary-stage', label: '10 Weighted Score Bars + 1-Line [✓] Items', rect: { x: 0.14, y: 0.16, w: 0.72, h: 0.64 }, collapsibleAtWindowsDpi: false },
+      { id: 'bottom-dock', role: 'bottom-dock', label: 'Aplicar Selecionados / Aceitar Tudo / Manter Original', rect: { x: 0.14, y: 0.80, w: 0.72, h: 0.11 }, collapsibleAtWindowsDpi: false },
+    ],
+    ctaLabel: 'Aplicar Selecionados',
+    ctaQuadrant: 'bottom-dock',
+    ctaRect: { x: 0.62, y: 0.825, w: 0.22, h: 0.056 },
+    ctaAccentRole: 'primary-accent',
+    inspectorSide: 'none',
+    inspectorWidthPx: 0,
+    shortcut: 'Space / Enter / Esc',
+    commandQuadrant: 'bottom-dock',
+    scale125Note: 'Keep all 10 weighted score bars and 3 action buttons visible without vertical scroll at 125% DPI.',
+    scale150Note: 'Preserve single-line item scannability and >=40px keyboard-focusable action pills at 150% DPI.',
+    copyThis: [
+      'Zero text wall: 10 weighted score bars + crisp 1-line items with [✓] checkboxes',
+      'Deterministic footer trio: Aplicar Selecionados / Aceitar Tudo / Manter Original with Space/Enter/Esc',
+    ],
+    avoidThis: [
+      'Multi-paragraph prose dumps inside decision modals forcing users to read walls of text',
+      'Ambiguous OK/Cancel buttons hiding selective cherry-pick control',
+    ],
+  },
+  {
+    id: 'apple-instant-bypass-ab-compare',
+    name: 'Apple Instant Hold-to-Compare Bypass A/B',
+    vendor: 'Apple HIG / Pro Apps Reference',
+    mode: 'apple-tactile-popups-and-context',
+    archetypeId: 'apple-tactile-popups-and-context',
+    referenceUrl: 'https://www.apple.com/logic-pro/',
+    densityMode: 'dense',
+    zones: [
+      { id: 'top-bar', role: 'top-bar', label: 'Persistent A/B Antes/Depois Pill & Status Bridge', rect: { x: 0, y: 0, w: 1, h: 0.072 }, collapsibleAtWindowsDpi: false },
+      { id: 'primary-stage', role: 'primary-stage', label: 'Unmoved Stage Preserving Scroll & Selection State', rect: { x: 0, y: 0.072, w: 0.80, h: 0.818 }, collapsibleAtWindowsDpi: false },
+      { id: 'right-inspector', role: 'right-inspector', label: 'Delta Telemetry Inspector (Antes vs Depois)', rect: { x: 0.80, y: 0.072, w: 0.20, h: 0.818 }, collapsibleAtWindowsDpi: true },
+      { id: 'bottom-dock', role: 'bottom-dock', label: 'Hold-to-Compare Keyboard Hint Footer', rect: { x: 0, y: 0.89, w: 1, h: 0.11 }, collapsibleAtWindowsDpi: false },
+    ],
+    ctaLabel: 'Hold A/B Antes/Depois',
+    ctaQuadrant: 'top-bar',
+    ctaRect: { x: 0.79, y: 0.014, w: 0.19, h: 0.044 },
+    ctaAccentRole: 'high-contrast-neutral',
+    inspectorSide: 'right',
+    inspectorWidthPx: 288,
+    shortcut: 'Hold \\ / B',
+    scale125Note: 'Keep A/B Antes/Depois pill pinned in top bridge without shifting scroll offset.',
+    scale150Note: 'Preserve exact selection highlight and scroll position during rapid A/B toggles.',
+    copyThis: [
+      'Instant Hold-to-Compare Bypass A/B Antes/Depois with zero frame flicker',
+      'Preserves scroll position, active track selection, and zoom level across comparisons',
+    ],
+    avoidThis: [
+      'Resetting scroll to top or clearing user selection when toggling A/B preview',
+      'Opening a separate modal window just to inspect Before vs After',
+    ],
+  },
+  {
+    id: 'apple-ghost-coachmark-spotlight',
+    name: 'Apple Ghost Coachmark "Mostrar na Mao"',
+    vendor: 'Apple HIG Reference',
+    mode: 'apple-tactile-popups-and-context',
+    archetypeId: 'apple-tactile-popups-and-context',
+    referenceUrl: 'https://developer.apple.com/design/human-interface-guidelines/onboarding',
+    densityMode: 'standard',
+    zones: [
+      { id: 'top-bar', role: 'top-bar', label: 'Dimmed Header with Live Step Progress (1/3)', rect: { x: 0, y: 0, w: 1, h: 0.068 }, collapsibleAtWindowsDpi: false },
+      { id: 'primary-stage', role: 'primary-stage', label: 'Live UI Behind Scrim with Spotlight Cutout', rect: { x: 0, y: 0.068, w: 1, h: 0.932 }, collapsibleAtWindowsDpi: false },
+      { id: 'floating-palette', role: 'floating-palette', label: 'Anchored Ghost Coachmark Card ("Mostrar na Mao")', rect: { x: 0.34, y: 0.28, w: 0.32, h: 0.24 }, collapsibleAtWindowsDpi: false },
+    ],
+    ctaLabel: 'Mostrar na Mao',
+    ctaQuadrant: 'center-stage',
+    ctaRect: { x: 0.51, y: 0.44, w: 0.13, h: 0.05 },
+    ctaAccentRole: 'primary-accent',
+    inspectorSide: 'none',
+    inspectorWidthPx: 0,
+    shortcut: 'Enter / Esc',
+    commandQuadrant: 'center-stage',
+    scale125Note: 'Anchor spotlight cutout directly to live DOM bounding box with >=12px margin at 125% DPI.',
+    scale150Note: 'Reposition coachmark card to opposite quadrant when viewport shrinks at 150% DPI.',
+    copyThis: [
+      'Ghost Coachmark "Mostrar na Mão" interactive spotlight anchoring the real live control step-by-step',
+      'Allows clicking the real spotlighted control immediately instead of passive slideshow text',
+    ],
+    avoidThis: [
+      'Dead static onboarding carousel blocking access to the real interface',
+      'Hardcoded pixel offsets drifting off the target control on 125%/150% Windows DPI',
+    ],
+  },
+  {
+    id: 'apple-radial-flick-marking-menu',
+    name: 'Apple Radial Flick Marking Menu',
+    vendor: 'Apple / Pro Motion Interaction',
+    mode: 'apple-tactile-popups-and-context',
+    archetypeId: 'apple-tactile-popups-and-context',
+    referenceUrl: 'https://developer.apple.com/design/human-interface-guidelines/menus',
+    densityMode: 'dense',
+    zones: [
+      { id: 'top-bar', role: 'top-bar', label: 'Workstation Mode & Gesture Telemetry Strip', rect: { x: 0, y: 0, w: 1, h: 0.064 }, collapsibleAtWindowsDpi: false },
+      { id: 'primary-stage', role: 'primary-stage', label: 'Interactive Canvas Accepting Right-Hold + 24px Flick', rect: { x: 0, y: 0.064, w: 1, h: 0.936 }, collapsibleAtWindowsDpi: false },
+      { id: 'floating-palette', role: 'floating-palette', label: '4-Way Radial Marking Ring (up|right|down|left <250ms)', rect: { x: 0.36, y: 0.28, w: 0.28, h: 0.44 }, collapsibleAtWindowsDpi: false },
+    ],
+    ctaLabel: 'Flick Action (Up/Right)',
+    ctaQuadrant: 'center-stage',
+    ctaRect: { x: 0.44, y: 0.31, w: 0.12, h: 0.05 },
+    ctaAccentRole: 'primary-accent',
+    inspectorSide: 'none',
+    inspectorWidthPx: 0,
+    shortcut: 'Right-Hold + 24px Flick',
+    commandQuadrant: 'center-stage',
+    scale125Note: 'Clamp radial ring >=12px inside viewport edges when invoked near borders at 125% DPI.',
+    scale150Note: 'Maintain 24px directional flick threshold and <250ms commit window across DPI presets.',
+    copyThis: [
+      'Right-hold + 24px directional flick (<250ms) radial marking menu (up|right|down|left)',
+      'Muscle-memory expert path executes immediately on flick release without waiting for ring paint',
+    ],
+    avoidThis: [
+      'Overloading radial ring with >8 tiny pie slices causing mis-flick errors',
+      'Menu opening outside viewport edge without edge-clamping',
+    ],
+  },
+  {
+    id: 'apple-one-click-autorescue-traffic-light',
+    name: 'Apple One-Click Auto-Rescue Traffic Light',
+    vendor: 'Apple HIG Reference',
+    mode: 'apple-tactile-popups-and-context',
+    archetypeId: 'apple-tactile-popups-and-context',
+    referenceUrl: 'https://developer.apple.com/design/human-interface-guidelines/feedback',
+    densityMode: 'standard',
+    zones: [
+      { id: 'top-bar', role: 'top-bar', label: 'Preventive Traffic Light Pill (Green/Amber/Red) + Status', rect: { x: 0, y: 0, w: 1, h: 0.072 }, collapsibleAtWindowsDpi: false },
+      { id: 'primary-stage', role: 'primary-stage', label: 'Protected Primary Workspace Canvas', rect: { x: 0, y: 0.072, w: 0.74, h: 0.798 }, collapsibleAtWindowsDpi: false },
+      { id: 'right-inspector', role: 'right-inspector', label: '1-Click Auto-Rescue & Safe Undo Diagnostics', rect: { x: 0.74, y: 0.072, w: 0.26, h: 0.798 }, collapsibleAtWindowsDpi: true },
+      { id: 'bottom-dock', role: 'bottom-dock', label: 'Human-Readable Recovery Summary Footer', rect: { x: 0, y: 0.87, w: 1, h: 0.13 }, collapsibleAtWindowsDpi: false },
+    ],
+    ctaLabel: 'Auto-Rescue Now',
+    ctaQuadrant: 'top-bar',
+    ctaRect: { x: 0.81, y: 0.014, w: 0.17, h: 0.044 },
+    ctaAccentRole: 'status-action',
+    inspectorSide: 'right',
+    inspectorWidthPx: 374,
+    shortcut: 'Cmd/Ctrl+Shift+R',
+    scale125Note: 'Keep preventive traffic light status pill and 1-click Auto-Rescue CTA visible at 125% DPI.',
+    scale150Note: 'Replace raw stack traces with 1-line human diagnosis + single Auto-Rescue action button.',
+    copyThis: [
+      'Preventive 🟢/🟡/🔴 traffic light indicator paired with 1-click Auto-Rescue',
+      'Replaces raw technical error dumps with actionable plain-language recovery and instant undo',
+    ],
+    avoidThis: [
+      'Exposing raw exception stack traces or cryptic hex codes to end users',
+      'Blocking the entire screen with a dead-end modal error offering only Dismiss',
+    ],
+  },
+];
+
 export const WORKBENCH_BLUEPRINTS: readonly AppAnatomicalBlueprint[] =
   WORKBENCH_SPECS.map(buildWorkbenchBlueprint);
 
 export const SHOWCASE_BLUEPRINTS: readonly AppAnatomicalBlueprint[] =
   SHOWCASE_SPECS.map(buildShowcaseBlueprint);
 
+export const DAW_ANALOG_BLUEPRINTS: readonly AppAnatomicalBlueprint[] =
+  DAW_ANALOG_SPECS.map(buildCustomModeBlueprint);
+
+export const APPLE_TACTILE_BLUEPRINTS: readonly AppAnatomicalBlueprint[] =
+  APPLE_TACTILE_SPECS.map(buildCustomModeBlueprint);
+
 export const ALL_CATALOG_BLUEPRINTS: readonly AppAnatomicalBlueprint[] = [
   ...WORKBENCH_BLUEPRINTS,
   ...SHOWCASE_BLUEPRINTS,
+  ...DAW_ANALOG_BLUEPRINTS,
+  ...APPLE_TACTILE_BLUEPRINTS,
 ];
