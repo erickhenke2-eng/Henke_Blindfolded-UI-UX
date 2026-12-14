@@ -14,6 +14,9 @@ import type {
   SpacingAuditReport,
   SpacingLawReport,
 } from '../vision/SpacingPhysicsEngine.js';
+import type { AnalogDigitalCraftReport } from '../vision/AnalogDigitalCraftAuditor.js';
+import type { TactileContextPopupAuditReport } from '../vision/TactileContextAndPopupAuditor.js';
+import type { WorkstationBayDensityReport } from '../vision/WorkstationBayDensityEngine.js';
 
 export interface CursorGuardProof {
   readonly verified: boolean;
@@ -37,6 +40,9 @@ export interface FindabilityHeatmapReportInput {
   readonly uxTrapLoops?: readonly HeatmapPointAlert[];
   readonly cursorGuardProof?: CursorGuardProof;
   readonly compositeScore0to100?: number;
+  readonly workstationDensityReport?: WorkstationBayDensityReport;
+  readonly analogCraftReport?: AnalogDigitalCraftReport;
+  readonly tactilePopupReport?: TactileContextPopupAuditReport;
 }
 
 export interface FindabilityHeatmapHtmlOutput {
@@ -315,6 +321,78 @@ function renderJakobFindings(jakobReport?: JakobCompareReport): string {
   </div>`;
 }
 
+function renderWorkstationDensitySection(report?: WorkstationBayDensityReport): string {
+  if (!report) return '';
+  const badge = report.passed ? 'badge-green' : 'badge-red';
+  const viols =
+    report.violations.length === 0
+      ? '<span class="muted">0 violations</span>'
+      : report.violations
+          .map(
+            (v) =>
+              `<div class="viol-item viol-${escapeHtml(v.severity)}"><strong>${escapeHtml(v.code)}</strong> (${escapeHtml(v.severity)}): ${escapeHtml(v.message)}</div>`,
+          )
+          .join('');
+  return `<section class="panel">
+    <h2>Workstation Bay Density &amp; Partitioning <span class="badge ${badge}">${report.score0to100}/100</span></h2>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Docked Bay Occupancy</div><div class="kpi-val">${(report.dockedBayOccupancyRatio * 100).toFixed(1)}%</div></div>
+      <div class="kpi"><div class="kpi-label">Crisp 1px-2px Dividers</div><div class="kpi-val">${report.crispDividerCount}</div></div>
+      <div class="kpi"><div class="kpi-label">Lateral Margins (L / R)</div><div class="kpi-val">${(report.leftEmptyMarginRatio * 100).toFixed(1)}% / ${(report.rightEmptyMarginRatio * 100).toFixed(1)}%</div></div>
+      <div class="kpi"><div class="kpi-label">Padding / Radius / Heading</div><div class="kpi-val">${report.maxContainerPaddingPx}px / ${report.maxStructuralRadiusPx}px / ${report.maxHeadingFontSizePx}px</div></div>
+    </div>
+    <div style="margin-top:12px">${viols}</div>
+  </section>`;
+}
+
+function renderAnalogCraftSection(report?: AnalogDigitalCraftReport): string {
+  if (!report) return '';
+  const badge = report.passed ? 'badge-green' : 'badge-red';
+  const viols =
+    report.violations.length === 0
+      ? '<span class="muted">0 violations</span>'
+      : report.violations
+          .map(
+            (v) =>
+              `<div class="viol-item viol-${escapeHtml(v.severity)}"><strong>${escapeHtml(v.code)}</strong> (${escapeHtml(v.severity)}): ${escapeHtml(v.message)}</div>`,
+          )
+          .join('');
+  return `<section class="panel">
+    <h2>40%-Analog Instrument Craft &amp; LED Budget <span class="badge ${badge}">${report.score0to100}/100</span></h2>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Plate L* / Well L* (Delta)</div><div class="kpi-val">${report.anodizedPlateLuminance} / ${report.recessedWellLuminance} (${report.plateWellDeltaL})</div></div>
+      <div class="kpi"><div class="kpi-label">Emissive LED Budget</div><div class="kpi-val">${report.emissiveLedPixelPercent.toFixed(2)}% (Housing ${(report.ledDarkHousingRatio * 100).toFixed(0)}%)</div></div>
+      <div class="kpi"><div class="kpi-label">Master Bridges (Top / Bot)</div><div class="kpi-val">${report.hasTopMasterBridge ? 'YES' : 'NO'} / ${report.hasBottomMasterBridge ? 'YES' : 'NO'}</div></div>
+      <div class="kpi"><div class="kpi-label">Tabular Nums / Thin Scrollbar</div><div class="kpi-val">${report.hasTabularNums ? 'YES' : 'NO'} / ${report.hasThinDarkScrollbar ? 'YES' : 'NO'}</div></div>
+    </div>
+    <div style="margin-top:12px">${viols}</div>
+  </section>`;
+}
+
+function renderTactilePopupSection(report?: TactileContextPopupAuditReport): string {
+  if (!report) return '';
+  const badge = report.passed ? 'badge-green' : 'badge-red';
+  const viols =
+    report.violations.length === 0
+      ? '<span class="muted">0 violations</span>'
+      : report.violations
+          .map(
+            (v) =>
+              `<div class="viol-item viol-${escapeHtml(v.severity)}"><strong>${escapeHtml(v.code)}</strong> (${escapeHtml(v.severity)}): ${escapeHtml(v.message)}</div>`,
+          )
+          .join('');
+  return `<section class="panel">
+    <h2>Tactile Context, Apple Cherry-Pick &amp; Co-Director <span class="badge ${badge}">${report.score0to100}/100</span></h2>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">3-Tier Right-Click Menu</div><div class="kpi-val">${report.contextMenuSummary.detected ? `${report.contextMenuSummary.tiersPresent}/3 tiers` : 'MISSING'} (${report.contextMenuSummary.openLatencyMs ?? 'N/A'}ms)</div></div>
+      <div class="kpi"><div class="kpi-label">Cherry-Pick &amp; Hold A/B</div><div class="kpi-val">${report.antiWallOfTextSummary.scoreBarCount} bars · ${report.appleDecisionSummary.checkboxCount} checks · ${report.appleDecisionSummary.holdAbDiffPercent !== null ? `${report.appleDecisionSummary.holdAbDiffPercent.toFixed(2)}% A/B` : 'N/A'}</div></div>
+      <div class="kpi"><div class="kpi-label">Auto-Rescue &amp; Traffic Light</div><div class="kpi-val">${escapeHtml(report.autoRescueSummary.trafficLightStatus.toUpperCase())} / ${report.autoRescueSummary.hasOneClickAutoRescue ? '1-Click Ready' : 'Missing'}</div></div>
+      <div class="kpi"><div class="kpi-label">Coachmark &amp; Co-Director</div><div class="kpi-val">${report.coachmarkAndCoDirectorSummary.hasGhostCoachmark ? 'Spotlight OK' : 'No Coachmark'} / ${escapeHtml(report.coachmarkAndCoDirectorSummary.coDirectorVerdict)}</div></div>
+    </div>
+    <div style="margin-top:12px">${viols}</div>
+  </section>`;
+}
+
 /**
  * Generates a 100% offline standalone HTML5 Findability Heatmap & Spacing Physics report
  * embedding base64 PNG layers, inline Champion SVG wireframes, and interactive layer/DPI switchers.
@@ -582,6 +660,10 @@ export function generateFindabilityHeatmapHtml(
     <h3 style="font-size:13px;color:var(--muted);margin:16px 0 8px 0">Top-K Peripheral Squint Saliency Peaks</h3>
     ${renderPeaksList(input.squintResult.peaks)}
   </section>
+
+  ${renderWorkstationDensitySection(input.workstationDensityReport)}
+  ${renderAnalogCraftSection(input.analogCraftReport)}
+  ${renderTactilePopupSection(input.tactilePopupReport)}
 </div>
 
 <script>

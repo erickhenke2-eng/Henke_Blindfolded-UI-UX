@@ -1,5 +1,6 @@
 ---
 name: human-eye-findability
+license: "Proprietary Free-Use — Copyright (c) 2026 Erick Henke. Uso gratuito com atribuicao obrigatoria; venda, revenda ou redistribuicao em outros harnesses/produtos proibidas (veja LICENSE)."
 description: Evaluate first-impression visual hierarchy, 0.5s peripheral squint saliency, button camouflage (WCAG + CIELAB Delta-E + sibling herd + Fitts's Law), and ocular scan tax using `blindfold audit-findability` and `blindfold session squint|focus`. Use when checking whether primary CTAs pop immediately or hide in flat monochrome toolbars.
 ---
 

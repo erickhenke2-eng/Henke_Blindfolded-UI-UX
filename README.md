@@ -2,10 +2,12 @@
 
 > **Anti-cheat, zero-DOM, zero-cursor-hijack UI/UX verification runtime & 100-App Anatomical Atlas for AI coding agents on Windows 10/11 x64.**
 
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-0078D4?style=flat-square)](https://github.com/Henke-Org/Henke_Blindfolded-UI-UX)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-0078D4?style=flat-square)](https://github.com/erickhenke2-eng/Henke_Blindfolded-UI-UX)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20.0.0-339933?style=flat-square)](https://nodejs.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
-[![Atlas](https://img.shields.io/badge/100--App%20Atlas-108%20Blueprints-F97316?style=flat-square)](#the-100-app-muscle-memory-atlas--8-showcase-blueprints)
+[![Version](https://img.shields.io/badge/Version-v0.2.0-38BDF8?style=flat-square)](https://github.com/erickhenke2-eng/Henke_Blindfolded-UI-UX)
+[![License: Proprietary Free-Use](https://img.shields.io/badge/License-Proprietary%20Free--Use-1E293B?style=flat-square)](./LICENSE)
+[![Atlas](https://img.shields.io/badge/Anatomical%20Atlas-126%20Blueprints-F97316?style=flat-square)](#the-100-app-muscle-memory-atlas--8-showcase-blueprints)
+[![Skills](https://img.shields.io/badge/Agent%20Skills-7%20SKILL.md-8B5CF6?style=flat-square)](#installing--using-the-7-agent-skills-skills)
 [![Cursor Hijack](https://img.shields.io/badge/Physical%20Mouse%20Hijack-0%20px%20(GetCursorPos)-10B981?style=flat-square)](#windows-quick-start-all-6-target-app-stacks)
 
 **[Leia em Português (README.pt-BR.md)](./README.pt-BR.md)**
@@ -34,14 +36,16 @@ flowchart TD
     J["4 Anti-Cheat Jail Traps<br/>(ZeroRepoJail, FrameTokenAuthority,<br/>CommitmentLedger, PixelDiffAndLoopDetector)"]
     D["4 Windows Drivers<br/>(web, cdp, qt, win32)<br/>0px Physical Cursor Guard"]
     V["Human-Eye Biological Vision<br/>(0.5s Squint DoG/CIELAB, Quadrant Scan Tax,<br/>Button Camouflage Scorer 0-100)"]
-    S["6 Spacing Physics Laws<br/>(Windows Multi-DPI: 100%, 125%, 768p, 150%)"]
-    A["100-App Muscle Memory Atlas<br/>(10 Workbench Archetypes + 8 Showcases,<br/>Jakob's Law & SVG Wireframes)"]
-    R["Offline HTML5 Reports<br/>(findability-heatmap.html &<br/>cognitive-film.html)"]
+    S["6 Spacing Physics Laws + Workstation Craft<br/>(Windows Multi-DPI: 100%, 125%, 768p, 150%)"]
+    T["Tactile Context, Cherry-Pick & Co-Director<br/>(right-click, flick-right, hold-ab, 10-bar sheet)"]
+    A["126-Blueprint Muscle Memory Atlas<br/>(100 Workbench + 8 Showcase + 12 DAW/Analog + 6 Apple Tactile)"]
+    R["Offline HTML5 Reports<br/>(findability-heatmap.html, cognitive-film.html,<br/>workstation-audit.html)"]
 
     J --> D
     D --> V
     V --> S
-    S --> A
+    S --> T
+    T --> A
     A --> R
 ```
 
@@ -68,7 +72,7 @@ flowchart TD
 +-----------------------------------+-------------------------------------+
                                     v
 +-------------------------------------------------------------------------+
-| 5. 100-App Muscle Memory Atlas (100 Workbench + 8 Showcase Blueprints)  |
+| 5. Atlas of Muscle Memory (126 Blueprints + DAW/Analog + Apple Tactile) |
 +-----------------------------------+-------------------------------------+
                                     v
 +-------------------------------------------------------------------------+
@@ -87,7 +91,7 @@ flowchart TD
 - **Python (for `win32` & `qt` drivers):** Python `3.10+` (`python` or `py -3`)
 
 ```powershell
-git clone https://github.com/Henke-Org/Henke_Blindfolded-UI-UX.git
+git clone https://github.com/erickhenke2-eng/Henke_Blindfolded-UI-UX.git
 cd Henke_Blindfolded-UI-UX
 npm install
 npm run build
@@ -293,7 +297,7 @@ Evaluates any clicked or audited control from pure pixels across 4 weighted dime
 
 ## The 100-App Muscle Memory Atlas & 8 Showcase Blueprints
 
-Built into `src/bench/blueprints/`, the Atlas encodes **108 JSON anatomical blueprints** and **procedural wireframe SVGs** (`src/bench/wireframes/`)—zero proprietary screenshots are shipped in git.
+Built into `src/bench/blueprints/`, **v0.2.0** expands the Atlas to **126 JSON anatomical blueprints** (`100` workbench + `8` showcase + `12` `daw-and-analog-hardware` + `6` `apple-tactile-popups-and-context`) and **procedural wireframe SVGs** (`src/bench/wireframes/`)—zero proprietary screenshots are shipped in git.
 
 ### 10 Workbench Archetypes (100 Apps)
 
@@ -319,6 +323,19 @@ Curated layout anatomy inspired by leading editorial and motion design galleries
 - `showcase-product-bento`: `split-interactive-demo`, `architectural-bento-showcase`
 - `showcase-developer-docs`: `developer-docs-landing`, `high-contrast-pricing-showcase`
 
+### `daw-and-analog-hardware` (12 Blueprints) & `apple-tactile-popups-and-context` (6 Blueprints)
+
+- **`daw-and-analog-hardware` (12):** `fl-studio-piano-roll-rack`, `logic-pro-single-window`, `pro-tools-mix-edit-bridge`, `ableton-live-session-rack`, `ssl-4000-eg-channel-strip`, `uad-1176-fet-limiter`, `uad-teletronix-la2a`, `uad-api-vision-strip`, `rupert-neve-5088-shelford`, `waves-ssl-cla-hybrid`, `softube-console-1-strip`, `fabfilter-pro-q-pro-c`.
+- **`apple-tactile-popups-and-context` (6):** `macos-hig-3tier-context-menu`, `apple-cherry-pick-decision-popup`, `apple-instant-bypass-ab-compare`, `apple-ghost-coachmark-spotlight`, `apple-radial-flick-marking-menu`, `apple-one-click-autorescue-traffic-light`.
+- **Jakob Profiles:** `--profile workstation-daw` and `--profile capcut-apple-daw-hybrid` enforce persistent top/bottom master bridges, docked bay ergonomics, and non-starved workstation stages.
+
+### Workstation Bay Density, 40%-Analog Craft & Tactile Co-Director Engines (`v0.2.0`)
+
+- **`WorkstationBayDensityEngine`:** Enforces `>= 90%` inter-bridge docked bay occupancy, crisp `1px–2px` bay dividers, and blocks SaaS web padding inflation (`WEB_CENTERED_CONTAINER_WASTE`, `WEB_PADDING_INFLATION`: `<= 32px` padding, `<= 28px` heading, `<= 12px` structural radius, `<= 24px` shadow blur).
+- **`AnalogDigitalCraftAuditor`:** Audits anodized plates (`L*` ~14–24) vs darker recessed wells (`deltaL >= 3.0`) + `1px` top specular bevel, Pro Tools/FL Studio `1%–5%` emissive LED pixel budget inside dark housings (blocking `DEAD_TELEMETRY` & `RGB_GAMER_POLLUTION`), Top & Bottom Master Telemetry Bridges, `tabular-nums`, and thin dark scrollbars (`presets/workstation-analog-40.css` & `presets/workstation-analog-40.qss`).
+- **Tactile Driver Actions (`0 px` Cursor Hijack):** `right-click`, `flick-right` (`< 250ms`, `24px`, `up|right|down|left`), and momentary `hold-ab` across all 4 drivers (`web`, `cdp`, `qt`, `win32`).
+- **`TactileContextAndPopupAuditor`:** Verifies `< 60ms` 3-tier right-click context menus (`>= 12px` edge margin), `ZERO_AI_WALL_OF_TEXT_LAW`, Apple *Cherry-Pick* 10 weighted score bars + checkboxes + `Aplicar Selecionados`/`Aceitar Tudo`/`Manter Original` + `Hold A/B` + `Space/Enter/Esc`, preventive traffic-light `🟢/🟡/🔴` + 1-click Auto-Rescue (zero `RAW_TECH_ERROR_EXPOSED`), Ghost Coachmarks (`"Mostrar na Mão"`), and the Principled Co-Director rubric (blocking `PASSIVE_PUPPY_AI_DETECTED`).
+
 ### Jakob's Law Violation Codes & DMCA-Safe Collector
 
 `blindfold bench compare` checks screenshots against archetype consensus and flags:
@@ -328,21 +345,23 @@ To capture fresh local visual references on demand, run `blindfold bench collect
 
 ---
 
-## Installing & Using the 5 Agent Skills (`skills/`)
+## Installing & Using the 7 Agent Skills (`skills/`)
 
-The `skills/` directory ships 5 portable `SKILL.md` skills covering both **pre-coding layout design** and **post-build blind verification**:
+The `skills/` directory ships **7** portable `SKILL.md` skills covering **pre-coding layout design**, **workstation analog craft**, **tactile popups/Co-Director**, and **post-build blind verification**:
 
 | Phase | Skill Slug | Purpose |
 |---|---|---|
-| **Pre-Coding** | `ui-blueprint-architect` | Queries the 100-App Atlas *before* writing UI code to lock chrome/stage budgets, 4px rhythm, Gestalt ratios, danger airlocks, Windows `125%`/`150%` DPI drawer collapse, and Top-3 squint CTA saliency. |
-| **Post-Build 1** | `blindfold-walk` | Enforces the full zero-DOM interactive session loop (`start -> squint -> look -> focus -> act -> finish -> report`). |
+| **Pre-Coding** | `ui-blueprint-architect` | Queries the 126-Blueprint Atlas *before* writing UI code to lock chrome/stage budgets, 4px rhythm, Gestalt ratios, danger airlocks, Windows `125%`/`150%` DPI drawer collapse, and Top-3 squint CTA saliency. |
+| **Post-Build 1** | `blindfold-walk` | Enforces the full zero-DOM interactive session loop (`start -> squint -> look -> focus -> act -> finish -> report`), including `right-click`, `flick-right`, and `hold-ab`. |
 | **Post-Build 2** | `human-eye-findability` | Runs `audit-findability` and `session squint|focus` to measure 0.5s peripheral popout and button camouflage (`0–100`). |
 | **Post-Build 3** | `spacing-physics` | Audits all 6 Spacing Physics Laws across `desktop1080p`, `win125`, `laptop768p`, and `win150`. |
-| **Post-Build 4** | `atlas-jakob-bench` | Benchmarks screenshots against the 108 Atlas blueprints and emits champion wireframe SVG comparisons. |
+| **Post-Build 4** | `atlas-jakob-bench` | Benchmarks screenshots against the 126 Atlas blueprints (`default`, `workstation-daw`, `capcut-apple-daw-hybrid`) and emits champion wireframe SVG comparisons. |
+| **Workstation 5** | `desktop-workstation-craft` | Enforces `>= 90%` docked bay partitioning, `1px–2px` dividers, 40%-analog recessed wells + 1px bevels, `1%–5%` LED budget, `tabular-nums`, and `presets/workstation-analog-40.css/.qss`. |
+| **Tactile AI 6** | `tactile-context-and-codirector` | Audits 3-tier `< 60ms` right-click menus, `24px < 250ms` radial flicks, Apple Cherry-Pick 10-bar sheets + `Hold A/B`, 1-click Auto-Rescue traffic lights, Ghost Coachmarks, and Principled Co-Director pushback. |
 
 ### Install Across AI Coding Agents (PowerShell)
 
-First run `npx blindfold init --dir <your-project>` to print the exact installed `skills/` directory path, then copy or symlink the 5 skill folders into your preferred agent's skill directory:
+First run `npx blindfold init --dir <your-project>` to print the exact installed `skills/` directory path, then copy or symlink the 7 skill folders into your preferred agent's skill directory:
 
 - **Antigravity:**
   ```powershell
@@ -414,7 +433,10 @@ Crop an HD quadrant (`top-bar`, `left-rail`, `center-stage`, `right-inspector`, 
 Burn `frameToken`, seal SHA-256 pre-action commitment, dispatch zero-hijack input, and detect dead clicks or UX trap loops.
 - `--session-dir <dir>` *(required)*
 - `--token <frameToken>` *(required)*
-- `--action <click|dblclick|drag|type|key|scroll>` *(required)*
+- `--action <click|dblclick|right-click|flick-right|hold-ab|drag|type|key|scroll>` *(required)*
+- `--dir <up|right|down|left>` — Radial flick direction (`flick-right`)
+- `--distance <px>` — Radial flick distance in px (`flick-right`, default `24`)
+- `--duration-ms <ms>` — Gesture or momentary hold duration (`flick-right` `<250ms` / `hold-ab`)
 - `--thought <text>` *(required, >= 10 chars)*
 - `--target-desc <text>` *(required, >= 4 chars)*
 - `--expectation <text>` *(required, >= 6 chars)*
@@ -455,10 +477,19 @@ Run 0.5s biological squint + Button Camouflage scoring on a live URL or PNG scre
 - `--out <dir>` — Write `findability-audit.json`, `findability-heatmap.png`, and `squint-blur.png`
 - `--json`
 
+### `blindfold audit-workstation`
+Run the unified v0.2.0 workstation pipeline (`SpacingPhysicsEngine` + `WorkstationBayDensityEngine` + `AnalogDigitalCraftAuditor` + `TactileContextAndPopupAuditor` + `JakobLawComparator`) on a live URL across all 4 Windows DPI presets or a static PNG.
+- `<target>` or `--url <url>` / `--image <png>` *(one required)*
+- `--profile <workstation-daw|capcut-apple-daw-hybrid|default>` — Jakob audit profile (default: `capcut-apple-daw-hybrid`)
+- `--presets <list>` — Windows DPI presets (default: `desktop1080p,win125,laptop768p,win150`)
+- `--density <standard|dense>` — Target height policy (default: `dense`)
+- `--out <dir>` — Write `workstation-audit.json` and offline standalone `workstation-audit.html`
+- `--json`
+
 ### `blindfold bench list`
-List the 108 blueprints in the Atlas (`100` workbench + `8` showcase).
+List the 126 blueprints in the Atlas (`100` workbench + `8` showcase + `12` `daw-and-analog-hardware` + `6` `apple-tactile-popups-and-context`).
 - `--summary` — Print archetype consensus summary
-- `--mode <workbench|showcase>` — Filter by mode
+- `--mode <workbench|showcase|daw-and-analog-hardware|apple-tactile-popups-and-context>` — Filter by mode
 - `--archetype <archetypeId>` — Filter by archetype
 - `--query <text>` — Keyword search
 - `--json`
@@ -466,7 +497,8 @@ List the 108 blueprints in the Atlas (`100` workbench + `8` showcase).
 ### `blindfold bench compare`
 Compare a PNG screenshot against Jakob's Law archetype consensus.
 - `--image <png>` *(required)*
-- `--mode <workbench|showcase>`
+- `--mode <workbench|showcase|daw-and-analog-hardware|apple-tactile-popups-and-context>`
+- `--profile <default|workstation-daw|capcut-apple-daw-hybrid>`
 - `--archetype <archetypeId>`
 - `--keywords <k1,k2,...>`
 - `--cta-box <x,y,width,height>`
@@ -529,6 +561,12 @@ npm test
 
 ---
 
-## License
+## Proprietary Free-Use License & Attribution
 
-Released under the [MIT License](./LICENSE).
+**Copyright (c) 2026 Erick Henke. All rights reserved.**  
+Distributed under the **Henke Blindfolded UI/UX Proprietary Free-Use License** ([`LICENSE`](./LICENSE)):
+
+- **100% Free to Use in Your Projects:** Developers, students, teams, and companies may download, install, study, and run Henke Blindfolded UI/UX and all **7 Agent Skills** locally free of charge in their own personal or commercial projects without contaminating their own project code.
+- **Mandatory Attribution:** Keep [`LICENSE`](./LICENSE), all `Copyright (c) 2026 Erick Henke` notices, and the `license` YAML frontmatter in every `SKILL.md` intact, and credit **Erick Henke** with the official repository URL (`https://github.com/erickhenke2-eng/Henke_Blindfolded-UI-UX`) in any public reference, demo, or study fork.
+- **Strict No-Sale, No-SaaS & No-Bundling:** Selling, reselling, renting, sublicensing, bundling inside paid courses/packs/templates/marketplaces, offering as a hosted commercial API/SaaS, or embedding/redistributing the CLI, engines, blueprints, presets, or `SKILL.md` files inside third-party AI harnesses, agents, IDEs, plugins, or distributed products (free or paid) is strictly prohibited without prior written permission from **Erick Henke**.
+- **Third-Party Open-Source Notices:** Upstream open-source licenses of npm dependencies remain fully preserved (`playwright`, `sharp`, `typescript` under Apache-2.0; `pngjs`, `ws`, `vitest` under MIT). See [`LICENSE`](./LICENSE) for complete PT-BR and English terms.

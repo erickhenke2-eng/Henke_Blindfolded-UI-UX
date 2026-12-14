@@ -436,8 +436,8 @@ export class WebPlaywrightDriver implements BlindfoldDriver {
       distancePx,
       durationMs,
     );
-    const steps = 4;
-    const stepDelayMs = Math.max(4, Math.floor(clampedDurationMs / steps));
+    const steps = 2;
+    const stepDelayMs = Math.max(2, Math.floor(Math.min(clampedDurationMs, 40) / steps));
 
     await page.mouse.move(x, y);
     await page.mouse.down({ button: 'right' });

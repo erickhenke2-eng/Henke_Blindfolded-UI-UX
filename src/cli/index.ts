@@ -19,6 +19,7 @@ import {
 import {
   WebPlaywrightDriver,
   Win32BridgeClient,
+  WindowsCursorGuard,
   detectWindowsChromiumBrowser,
   findChromeExecutable,
   findEdgeExecutable,
@@ -49,17 +50,26 @@ import {
   CANONICAL_QUADRANTS,
   DEFAULT_WINDOWS_SPACING_PRESETS,
   analyzeBiologicalSquint,
+  auditAnalogDigitalCraft,
+  auditLiveTactilePopupsWithDriver,
   auditSpacingAcrossWindowsPresets,
   auditSpacingFrame,
+  auditTactileContextAndPopups,
+  auditWorkstationBayDensity,
+  auditWorkstationBayDensityAcrossPresets,
   renderHeatmapOverlayPng,
   scoreButtonCamouflage,
+  type AnalogDigitalCraftReport,
   type BoundingBox,
   type ButtonCamouflageReport,
   type DensityMode,
   type MultiDpiSpacingReport,
+  type MultiDpiWorkstationDensityReport,
   type ScreenQuadrant,
   type SpacingAuditReport,
   type SquintAnalysisResult,
+  type TactileContextPopupAuditReport,
+  type WorkstationBayDensityReport,
 } from '../vision/index.js';
 
 interface PackageMeta {
@@ -102,6 +112,7 @@ function printHelp(version: string): void {
     '  session finish    Close session, run post-session multi-DPI audit, verify SHA-256 ledger',
     '  audit-spacing     Audit 6-Law Spacing Physics across Windows DPI presets (--url or --image)',
     '  audit-findability Run 0.5s squint + button camouflage scoring (--image or --url, --x, --y, --label)',
+    '  audit-workstation Run unified Spacing + Bay Density + 40%-Analog Craft + Tactile/Co-Director + Jakob audit (<url|png>)',
     '  report            Generate offline HTML5 findability-heatmap.html & cognitive-film.html (--session-dir)',
     '  bench list        List atlas blueprints (--summary, --mode workbench|showcase|daw-and-analog-hardware|apple-tactile-popups-and-context, --archetype)',
     '  bench compare     Compare a PNG screenshot against Jakob\'s Law archetype consensus (--profile default|workstation-daw|capcut-apple-daw-hybrid)',
@@ -365,6 +376,8 @@ function runInit(args: readonly string[]): number {
     'spacing-physics',
     'atlas-jakob-bench',
     'ui-blueprint-architect',
+    'desktop-workstation-craft',
+    'tactile-context-and-codirector',
   ].map((slug) => path.join(skillsDir, slug, 'SKILL.md'));
 
   const template = {
@@ -869,6 +882,320 @@ async function runAuditFindability(args: readonly string[]): Promise<number> {
   return camouflage.verdict === 'CAMOUFLAGED' ? 1 : 0;
 }
 
+function findPositionalTarget(
+  args: readonly string[],
+  valueFlags: ReadonlySet<string>,
+): string | undefined {
+  for (let i = 0; i < args.length; i++) {
+    const token = args[i];
+    if (!token) continue;
+    if (token.startsWith('--')) {
+      if (!token.includes('=') && valueFlags.has(token)) {
+        i++;
+      }
+      continue;
+    }
+    return token;
+  }
+  return undefined;
+}
+
+async function runAuditWorkstation(args: readonly string[]): Promise<number> {
+  const jsonMode = args.includes('--json');
+  const valueFlags = new Set([
+    '--url',
+    '--image',
+    '--profile',
+    '--presets',
+    '--out',
+    '--density',
+    '--codirector-msg',
+  ]);
+  const positional = findPositionalTarget(args, valueFlags);
+  let url = readFlagValue(args, '--url');
+  let imagePath = readFlagValue(args, '--image');
+  if (!url && !imagePath && positional) {
+    if (/^https?:\/\//i.test(positional)) {
+      url = positional;
+    } else {
+      imagePath = positional;
+    }
+  }
+
+  if (!url && !imagePath) {
+    throw new BlindfoldError(
+      'ERR_DRIVER_ERROR',
+      'Missing <target> URL/PNG or --url / --image for `blindfold audit-workstation`.',
+    );
+  }
+
+  const profileRaw = readFlagValue(args, '--profile') ?? 'capcut-apple-daw-hybrid';
+  if (!(VALID_JAKOB_PROFILES as readonly string[]).includes(profileRaw)) {
+    throw new BlindfoldError(
+      'ERR_DRIVER_ERROR',
+      `Invalid --profile "${profileRaw}". Expected one of: ${VALID_JAKOB_PROFILES.join(' | ')}.`,
+    );
+  }
+  const profile = profileRaw as JakobAuditProfile;
+  const outDir = readFlagValue(args, '--out');
+  const densityRaw = readFlagValue(args, '--density');
+  const densityMode: DensityMode = densityRaw === 'standard' ? 'standard' : 'dense';
+  const presetsRaw = readFlagValue(args, '--presets');
+  const coDirectorFlagMsg = readFlagValue(args, '--codirector-msg');
+
+  let primaryPng: Buffer;
+  let spacingSummary: SpacingAuditReport;
+  let multiSpacing: MultiDpiSpacingReport | undefined;
+  let bayDensitySummary: WorkstationBayDensityReport;
+  let multiBayDensity: MultiDpiWorkstationDensityReport | undefined;
+  let analogCraft: AnalogDigitalCraftReport;
+  let tactilePopups: TactileContextPopupAuditReport;
+  let squintResult: SquintAnalysisResult;
+  let jakob: JakobCompareReport;
+  let cursorGuardProof = {
+    verified: true,
+    maxDeltaPx: 0,
+    checksCount: 0,
+    detail: 'Static PNG workstation inspection (no live pointer dispatch)',
+  };
+
+  if (imagePath) {
+    const resolvedImg = path.resolve(imagePath);
+    if (!fs.existsSync(resolvedImg)) {
+      throw new BlindfoldError('ERR_INVALID_IMAGE', `Image file not found: ${resolvedImg}`);
+    }
+    primaryPng = fs.readFileSync(resolvedImg);
+    squintResult = await analyzeBiologicalSquint(primaryPng, { topK: 5 });
+    spacingSummary = auditSpacingFrame({ pngBuffer: primaryPng, densityMode });
+    bayDensitySummary = auditWorkstationBayDensity({ pngBuffer: primaryPng });
+    analogCraft = auditAnalogDigitalCraft({ pngBuffer: primaryPng });
+    tactilePopups = auditTactileContextAndPopups({
+      pngBuffer: primaryPng,
+      ...(coDirectorFlagMsg
+        ? {
+            coDirector: {
+              message: coDirectorFlagMsg,
+              scenarioHasRisks: true,
+              riskDomainsPresent: ['copyright-legal', 'retention', 'clipping-lufs'],
+            },
+          }
+        : {}),
+    });
+    jakob = compareAgainstArchetype({
+      pngBuffer: primaryPng,
+      spacingReport: spacingSummary,
+      squintResult,
+      profile,
+    });
+  } else {
+    const presets: ViewportSpec[] = presetsRaw
+      ? presetsRaw.split(',').map((p) => parseViewportOption(p)).filter(Boolean)
+      : [...DEFAULT_WINDOWS_SPACING_PRESETS];
+
+    const unlockToken = crypto.randomBytes(24).toString('hex');
+    const driver = new WebPlaywrightDriver({ postSessionUnlockToken: unlockToken });
+    const cursorGuard =
+      process.platform === 'win32' ? new WindowsCursorGuard() : null;
+    try {
+      await driver.launch({
+        url: url!,
+        viewport: presets[0] ?? 'desktop1080p',
+        headless: true,
+      });
+      driver.unlockPostSession(unlockToken);
+
+      multiSpacing = await auditSpacingAcrossWindowsPresets(
+        driver,
+        unlockToken,
+        presets,
+        densityMode,
+      );
+      spacingSummary = multiSpacing.presets[0]!.report;
+
+      multiBayDensity = await auditWorkstationBayDensityAcrossPresets(
+        driver,
+        unlockToken,
+        presets,
+      );
+      bayDensitySummary = multiBayDensity.presets[0]!.report;
+
+      await driver.resizeViewport(presets[0] ?? 'desktop1080p');
+      const primaryFrame = await driver.captureRgbaFrame();
+      const primaryGeom = await driver.collectPostSessionGeometry(unlockToken);
+      primaryPng = primaryFrame.pngBuffer;
+
+      squintResult = await analyzeBiologicalSquint(primaryPng, { topK: 5 });
+      analogCraft = auditAnalogDigitalCraft({
+        pngBuffer: primaryPng,
+        viewport: primaryFrame,
+        geometry: primaryGeom,
+      });
+
+      const holdAbBtn = primaryGeom.clickables.find((c) =>
+        /antes\s*\/?\s*depois|before\s*\/?\s*after|hold\s*a\s*\/?\s*b|bypass\s*a\s*\/?\s*b/i.test(
+          c.label,
+        ),
+      );
+      const coDirectorNode = primaryGeom.textNodes.find((t) =>
+        t.text.length >= 25 &&
+        /claro!|sem questionar|without question|copyright|dmca|aten[çc][ãa]o:|cuidado:|recomendo|sugiro/i.test(
+          t.text,
+        ),
+      );
+      const effectiveCoDirMsg = coDirectorFlagMsg ?? coDirectorNode?.text;
+
+      const rightClickTarget = {
+        x: Math.round(primaryFrame.width * 0.32),
+        y: Math.min(180, Math.round(primaryFrame.height * 0.25)),
+      };
+      const holdAbTarget = holdAbBtn
+        ? {
+            x: Math.round(holdAbBtn.box.x + holdAbBtn.box.width * 0.5),
+            y: Math.round(holdAbBtn.box.y + holdAbBtn.box.height * 0.5),
+            durationMs: 200,
+          }
+        : undefined;
+
+      const runTactileLive = async (): Promise<TactileContextPopupAuditReport> =>
+        auditLiveTactilePopupsWithDriver({
+          driver,
+          unlockToken,
+          rightClickTarget,
+          ...(holdAbTarget ? { holdAbTarget } : {}),
+          ...(effectiveCoDirMsg
+            ? {
+                coDirector: {
+                  message: effectiveCoDirMsg,
+                  scenarioHasRisks: true,
+                  riskDomainsPresent: ['copyright-legal', 'retention', 'clipping-lufs'],
+                },
+              }
+            : {}),
+        });
+
+      if (cursorGuard) {
+        const guarded = await cursorGuard.assertCursorStatic(
+          'audit-workstation-live-tactile',
+          runTactileLive,
+        );
+        tactilePopups = guarded.result;
+        const delta = Math.hypot(
+          guarded.after.x - guarded.before.x,
+          guarded.after.y - guarded.before.y,
+        );
+        cursorGuardProof = {
+          verified: delta === 0,
+          maxDeltaPx: delta,
+          checksCount: 1,
+          detail: 'Win32 GetCursorPos() verified during live right-click & hold-ab probe',
+        };
+      } else {
+        tactilePopups = await runTactileLive();
+      }
+
+      jakob = compareAgainstArchetype({
+        pngBuffer: primaryPng,
+        spacingReport: spacingSummary,
+        squintResult,
+        profile,
+      });
+    } finally {
+      if (cursorGuard) {
+        await cursorGuard.close().catch(() => {});
+      }
+      await driver.close().catch(() => {});
+    }
+  }
+
+  const spacingScore = multiSpacing?.overallScore0to100 ?? spacingSummary.score0to100;
+  const bayDensityScore = multiBayDensity?.overallScore0to100 ?? bayDensitySummary.score0to100;
+  const spacingPassed = multiSpacing?.passed ?? spacingSummary.passed;
+  const bayDensityPassed = multiBayDensity?.passed ?? bayDensitySummary.passed;
+
+  const workstationScore0to100 = Math.max(
+    0,
+    Math.min(
+      100,
+      Math.round(
+        0.2 * spacingScore +
+          0.2 * bayDensityScore +
+          0.2 * analogCraft.score0to100 +
+          0.2 * tactilePopups.score0to100 +
+          0.2 * jakob.muscleMemoryScore,
+      ),
+    ),
+  );
+  const passed =
+    spacingPassed &&
+    bayDensityPassed &&
+    analogCraft.passed &&
+    tactilePopups.passed &&
+    jakob.passed;
+
+  const summary = `${passed ? 'PASS' : 'FAIL'} (${workstationScore0to100}/100) [profile=${profile}] | spacing=${spacingScore} bayDensity=${bayDensityScore} analogCraft=${analogCraft.score0to100} tactile=${tactilePopups.score0to100} jakob=${jakob.muscleMemoryScore}`;
+
+  const outputPayload = {
+    workstationScore0to100,
+    passed,
+    profile,
+    cursorGuardProof,
+    spacing: multiSpacing
+      ? {
+          overallScore0to100: multiSpacing.overallScore0to100,
+          passed: multiSpacing.passed,
+          totalViolations: multiSpacing.totalViolations,
+          violations: multiSpacing.violations,
+          summary: multiSpacing.summary,
+        }
+      : spacingSummary,
+    bayDensity: multiBayDensity
+      ? {
+          overallScore0to100: multiBayDensity.overallScore0to100,
+          passed: multiBayDensity.passed,
+          totalViolations: multiBayDensity.totalViolations,
+          violations: multiBayDensity.violations,
+          summary: multiBayDensity.summary,
+        }
+      : bayDensitySummary,
+    analogCraft,
+    tactilePopups,
+    jakob,
+    summary,
+  };
+
+  if (outDir) {
+    const resolvedOut = path.resolve(outDir);
+    fs.mkdirSync(resolvedOut, { recursive: true });
+    fs.writeFileSync(
+      path.join(resolvedOut, 'workstation-audit.json'),
+      `${JSON.stringify(outputPayload, null, 2)}\n`,
+      'utf8',
+    );
+    const htmlOut = generateFindabilityHeatmapHtml({
+      title: `Blindfold UI/UX Workstation Audit (${profile})`,
+      sessionId: `workstation-${profile}`,
+      rawPngBuffer: primaryPng,
+      squintResult,
+      spacingReport: spacingSummary,
+      ...(multiSpacing ? { multiDpiReport: multiSpacing } : {}),
+      jakobReport: jakob,
+      workstationDensityReport: bayDensitySummary,
+      analogCraftReport: analogCraft,
+      tactilePopupReport: tactilePopups,
+      cursorGuardProof,
+      compositeScore0to100: workstationScore0to100,
+    });
+    fs.writeFileSync(path.join(resolvedOut, 'workstation-audit.html'), htmlOut.html, 'utf8');
+  }
+
+  if (jsonMode) {
+    process.stdout.write(`${JSON.stringify(outputPayload, null, 2)}\n`);
+  } else {
+    process.stdout.write(`${summary}\n`);
+  }
+  return passed ? 0 : 1;
+}
+
 async function runReport(args: readonly string[]): Promise<number> {
   const jsonMode = args.includes('--json');
   const sessionDirRaw = readFlagValue(args, '--session-dir');
@@ -1069,6 +1396,10 @@ async function runReport(args: readonly string[]): Promise<number> {
           ),
         }
       : {}),
+    ...(s.holdAbFrameFile && fs.existsSync(path.join(framesDir, s.holdAbFrameFile))
+      ? { holdAbPngBuffer: fs.readFileSync(path.join(framesDir, s.holdAbFrameFile)) }
+      : {}),
+    ...(s.flickDirection ? { flickDirection: s.flickDirection } : {}),
     afterPngBuffer: fs.readFileSync(path.join(framesDir, s.afterFrameFile)),
     ...(s.coordinates ? { coordinates: s.coordinates } : {}),
     pixelDiff: s.pixelDiff,
@@ -1346,8 +1677,12 @@ export async function runCli(argv: string[]): Promise<number> {
       return await runAuditSpacing(argv.slice(1));
     }
 
-    if (cmd === 'audit-findability') {
+  if (cmd === 'audit-findability') {
       return await runAuditFindability(argv.slice(1));
+    }
+
+    if (cmd === 'audit-workstation') {
+      return await runAuditWorkstation(argv.slice(1));
     }
 
     if (cmd === 'report') {

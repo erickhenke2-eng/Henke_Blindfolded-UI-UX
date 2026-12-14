@@ -1,5 +1,6 @@
 ---
 name: atlas-jakob-bench
+license: "Proprietary Free-Use — Copyright (c) 2026 Erick Henke. Uso gratuito com atribuicao obrigatoria; venda, revenda ou redistribuicao em outros harnesses/produtos proibidas (veja LICENSE)."
 description: Benchmark an application screen against the 100-App Workbench & Showcase Anatomical Atlas (`blindfold bench list|compare|collect`). Use to identify the closest real-world champion archetype (Logic Pro, Linear, Figma, VS Code, CapCut, etc.), enforce Jakob's Law muscle-memory expectations, and generate side-by-side champion wireframe comparisons.
 ---
 

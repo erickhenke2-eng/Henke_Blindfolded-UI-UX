@@ -173,9 +173,52 @@ describe('Stage 7: Pre-Publish Security Scanner & Bilingual Documentation', () =
       expect(repoRes.status, repoRes.stderr || repoRes.stdout).toBe(0);
       expect(repoRes.stdout).toContain('[security-check] PASSED:');
     }
+  }, 15000);
+
+  it('enforces Proprietary Free-Use License gates and rejects planted MIT license or missing SKILL.md license header in temp fixtures', () => {
+    const mitFixture = createTempGitFixture();
+    fs.writeFileSync(
+      path.join(mitFixture, 'package.json'),
+      JSON.stringify({ name: 'tmp-pkg', version: '0.2.0', license: 'MIT' }, null, 2),
+      'utf8',
+    );
+    fs.writeFileSync(
+      path.join(mitFixture, 'LICENSE'),
+      'MIT License\n\nCopyright (c) 2026 Somebody\n',
+      'utf8',
+    );
+    fs.mkdirSync(path.join(mitFixture, 'skills', 'demo-skill'), { recursive: true });
+    fs.writeFileSync(
+      path.join(mitFixture, 'skills', 'demo-skill', 'SKILL.md'),
+      '---\nname: demo-skill\ndescription: Demo without license header.\n---\n',
+      'utf8',
+    );
+    fs.writeFileSync(
+      path.join(mitFixture, 'README.md'),
+      '[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)\n',
+      'utf8',
+    );
+
+    const res = runScanner(mitFixture);
+    expect(res.status).toBe(1);
+    expect(res.stderr).toContain('package.json:1:MIT_LICENSE_FORBIDDEN');
+    expect(res.stderr).toContain('LICENSE:1:PROPRIETARY_LICENSE_REQUIRED');
+    expect(res.stderr).toContain('skills/demo-skill/SKILL.md:1:SKILL_LICENSE_HEADER_MISSING');
+    expect(res.stderr).toContain('README.md:1:README_MIT_BADGE_FORBIDDEN');
   });
 
-  it('verifies README.md and README.pt-BR.md completeness, cross-links, CLI subcommands, and 5 skills', () => {
+  it('verifies LICENSE, package.json, all 7 skills, README.md and README.pt-BR.md completeness, cross-links, and CLI subcommands', () => {
+    const licenseText = fs.readFileSync(path.join(REPO_ROOT, 'LICENSE'), 'utf8');
+    expect(licenseText).toContain('HENKE BLINDFOLDED UI/UX PROPRIETARY FREE-USE LICENSE');
+    expect(licenseText).toContain('Copyright (c) 2026 Erick Henke');
+    expect(licenseText).toContain('https://github.com/erickhenke2-eng/Henke_Blindfolded-UI-UX');
+
+    const pkg = JSON.parse(
+      fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8'),
+    ) as { version: string; license: string };
+    expect(pkg.version).toBe('0.2.0');
+    expect(pkg.license).toBe('SEE LICENSE IN LICENSE');
+
     const readmeEnPath = path.join(REPO_ROOT, 'README.md');
     const readmePtPath = path.join(REPO_ROOT, 'README.pt-BR.md');
 
@@ -190,13 +233,19 @@ describe('Stage 7: Pre-Publish Security Scanner & Bilingual Documentation', () =
     expect(en).toContain('README.pt-BR.md');
     expect(pt).toContain('README.md');
 
-    // Verify zero local usernames or workstation paths
+    // Verify zero local usernames or workstation paths (while permitting canonical public attribution)
     const currentUser = os.userInfo().username;
     const userRegex = new RegExp(`\\b${currentUser}\\b`, 'i');
     const driveUsersRegex = new RegExp('[A-Za-z]:' + '\\\\' + 'Users' + '\\\\', 'i');
     for (const content of [en, pt]) {
-      expect(content).not.toMatch(userRegex);
+      const stripped = content
+        .replace(/\berickhenke2-eng\b/gi, ' ')
+        .replace(/\bErick\s+Henke\b/gi, ' ')
+        .replace(/\bErickHenke\b/gi, ' ');
+      expect(stripped).not.toMatch(userRegex);
       expect(content).not.toMatch(driveUsersRegex);
+      expect(content).toContain('Copyright (c) 2026 Erick Henke');
+      expect(content).not.toMatch(/License-MIT|Licen%C3%A7a-MIT/i);
     }
 
     const requiredCliSubcommands = [
@@ -209,6 +258,7 @@ describe('Stage 7: Pre-Publish Security Scanner & Bilingual Documentation', () =
       'session finish',
       'audit-spacing',
       'audit-findability',
+      'audit-workstation',
       'bench list',
       'bench compare',
       'bench collect',
@@ -222,6 +272,8 @@ describe('Stage 7: Pre-Publish Security Scanner & Bilingual Documentation', () =
       'human-eye-findability',
       'spacing-physics',
       'atlas-jakob-bench',
+      'desktop-workstation-craft',
+      'tactile-context-and-codirector',
     ];
 
     const requiredStacks = [

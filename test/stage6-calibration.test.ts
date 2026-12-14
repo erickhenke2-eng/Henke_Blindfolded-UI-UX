@@ -94,14 +94,16 @@ function assertOfflineStandaloneHtml5(html: string): void {
   expect(withoutSvgXmlns).not.toMatch(/https?:\/\//i);
 }
 
-describe('Stage 6: Offline HTML Reports, CLI Daemon, 5 Skills & Anti-Theater Calibration Lab', () => {
-  it('validates all 5 production SKILL.md files with YAML frontmatter and strict blindfold rules', () => {
+describe('Stage 6: Offline HTML Reports, CLI Daemon, 7 Skills & Anti-Theater Calibration Lab', () => {
+  it('validates all 7 production SKILL.md files with YAML frontmatter, Proprietary Free-Use license, and strict blindfold rules', () => {
     const requiredSkills = [
       'blindfold-walk',
       'human-eye-findability',
       'spacing-physics',
       'atlas-jakob-bench',
       'ui-blueprint-architect',
+      'desktop-workstation-craft',
+      'tactile-context-and-codirector',
     ] as const;
 
     for (const slug of requiredSkills) {
@@ -110,6 +112,7 @@ describe('Stage 6: Offline HTML Reports, CLI Daemon, 5 Skills & Anti-Theater Cal
       const raw = fs.readFileSync(skillPath, 'utf8');
       expect(raw.startsWith('---')).toBe(true);
       expect(raw).toContain(`name: ${slug}`);
+      expect(raw).toContain('license: "Proprietary Free-Use — Copyright (c) 2026 Erick Henke.');
       expect(raw).toMatch(/description:\s+\S+/);
       expect(raw).toMatch(/Zero-DOM|Zero-Source-Code|pixels only/i);
       expect(raw).toContain('blindfold ');
@@ -171,7 +174,7 @@ describe('Stage 6: Offline HTML Reports, CLI Daemon, 5 Skills & Anti-Theater Cal
     expect(parsed.ok).toBe(true);
     expect(parsed.wroteFile).toBe(true);
     expect(fs.existsSync(parsed.configPath)).toBe(true);
-    expect(parsed.skillFiles).toHaveLength(5);
+    expect(parsed.skillFiles).toHaveLength(7);
   });
 
   it(
@@ -764,5 +767,86 @@ describe('Stage 6: Offline HTML Reports, CLI Daemon, 5 Skills & Anti-Theater Cal
       expect(filmHtml).toContain('SHA-256 LEDGER VERIFIED');
     },
     60000,
+  );
+
+  it(
+    'blindfold audit-workstation FAILS flawed-app and PASSES golden-app across all 4 Windows DPI presets with offline workstation-audit.html',
+    async () => {
+      const server = await startCalibrationLabServer();
+      cleanups.push(server.close);
+
+      const flawedOutDir = makeTempDir('ws-audit-flawed');
+      const goldenOutDir = makeTempDir('ws-audit-golden');
+
+      const flawedRes = await runCliCapture([
+        'audit-workstation',
+        server.flawedUrl,
+        '--profile',
+        'capcut-apple-daw-hybrid',
+        '--out',
+        flawedOutDir,
+        '--json',
+      ]);
+      expect(flawedRes.exitCode).toBe(1);
+      expect(flawedRes.stdout.trim().length, flawedRes.stderr).toBeGreaterThan(0);
+      const flawedJson = JSON.parse(flawedRes.stdout) as {
+        passed: boolean;
+        workstationScore0to100: number;
+        bayDensity: { violations: Array<{ code: string }> };
+        tactilePopups: { violations: Array<{ code: string }> };
+      };
+      expect(flawedJson.passed).toBe(false);
+      expect(flawedJson.workstationScore0to100).toBeLessThanOrEqual(55);
+      const flawedBayCodes = flawedJson.bayDensity.violations.map((v) => v.code);
+      expect(flawedBayCodes).toContain('WEB_CENTERED_CONTAINER_WASTE');
+      expect(flawedBayCodes).toContain('WEB_PADDING_INFLATION');
+      const flawedTactileCodes = flawedJson.tactilePopups.violations.map((v) => v.code);
+      expect(flawedTactileCodes).toContain('MISSING_CONTEXT_MENU');
+      expect(flawedTactileCodes).toContain('AI_TEXT_WALL_DETECTED');
+      expect(flawedTactileCodes).toContain('RAW_TECH_ERROR_EXPOSED');
+      expect(flawedTactileCodes).toContain('PASSIVE_PUPPY_AI_DETECTED');
+
+      const goldenRes = await runCliCapture([
+        'audit-workstation',
+        server.goldenUrl,
+        '--profile',
+        'capcut-apple-daw-hybrid',
+        '--out',
+        goldenOutDir,
+        '--json',
+      ]);
+      expect(goldenRes.exitCode, goldenRes.stdout + goldenRes.stderr).toBe(0);
+      const goldenJson = JSON.parse(goldenRes.stdout) as {
+        passed: boolean;
+        workstationScore0to100: number;
+        cursorGuardProof: { verified: boolean; maxDeltaPx: number };
+        spacing: { passed: boolean; totalViolations: number };
+        bayDensity: { passed: boolean; totalViolations: number };
+        analogCraft: { passed: boolean; violations: unknown[] };
+        tactilePopups: { passed: boolean; violations: unknown[] };
+        jakob: { passed: boolean; brokenExpectations: unknown[] };
+      };
+      expect(goldenJson.passed).toBe(true);
+      expect(goldenJson.workstationScore0to100).toBeGreaterThanOrEqual(85);
+      expect(goldenJson.cursorGuardProof.verified).toBe(true);
+      expect(goldenJson.cursorGuardProof.maxDeltaPx).toBe(0);
+      expect(goldenJson.spacing.passed).toBe(true);
+      expect(goldenJson.bayDensity.passed).toBe(true);
+      expect(goldenJson.analogCraft.passed).toBe(true);
+      expect(goldenJson.tactilePopups.passed).toBe(true);
+      expect(goldenJson.jakob.passed).toBe(true);
+
+      const wsJsonPath = path.join(goldenOutDir, 'workstation-audit.json');
+      const wsHtmlPath = path.join(goldenOutDir, 'workstation-audit.html');
+      expect(fs.existsSync(wsJsonPath)).toBe(true);
+      expect(fs.existsSync(wsHtmlPath)).toBe(true);
+
+      const wsHtml = fs.readFileSync(wsHtmlPath, 'utf8');
+      assertOfflineStandaloneHtml5(wsHtml);
+      expect(wsHtml).toContain('Workstation Bay Density');
+      expect(wsHtml).toContain('40%-Analog Instrument Craft');
+      expect(wsHtml).toContain('Tactile Context, Apple Cherry-Pick');
+    },
+    90000,
   );
 });

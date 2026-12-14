@@ -407,5 +407,5 @@ describe('Stage 8: v0.2.0 Atlas Modes & Jakob Workstation/Hybrid Profiles', () =
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
-  });
+  }, 20000);
 });

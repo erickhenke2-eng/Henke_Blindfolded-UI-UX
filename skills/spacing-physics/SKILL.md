@@ -1,5 +1,6 @@
 ---
 name: spacing-physics
+license: "Proprietary Free-Use — Copyright (c) 2026 Erick Henke. Uso gratuito com atribuicao obrigatoria; venda, revenda ou redistribuicao em outros harnesses/produtos proibidas (veja LICENSE)."
 description: Audit the 6 Physical Spacing Laws across Windows DPI scaling presets (1920x1080 @ 100%, 1536x864 @ 125%, 1366x768 @ 100%, 1280x720 @ 150%) using `blindfold audit-spacing`. Use to catch chrome bloat, off-4px rhythm, broken Gestalt ratios, tiny targets, danger airlock collisions, overlaps, dead-space voids, truncated text, raw enums, and clipped modals.
 ---
 

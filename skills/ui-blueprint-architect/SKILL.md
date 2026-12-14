@@ -1,5 +1,6 @@
 ---
 name: ui-blueprint-architect
+license: "Proprietary Free-Use — Copyright (c) 2026 Erick Henke. Uso gratuito com atribuicao obrigatoria; venda, revenda ou redistribuicao em outros harnesses/produtos proibidas (veja LICENSE)."
 description: Pre-coding UI/UX blueprint architect. ALWAYS invoke BEFORE writing frontend/desktop UI code to lock down 100-app Atlas spatial proportions, Windows 125%/150% DPI drawer budgets, 4px spacing rhythm, Gestalt proximity ratios, danger airlocks, and primary CTA saliency before a single line of HTML/CSS/Qt is written.
 ---
 

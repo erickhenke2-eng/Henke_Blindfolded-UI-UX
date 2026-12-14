@@ -900,6 +900,9 @@ export function auditWorkstationBayDensity(
     );
 
     const leafContainers = rawContainers.filter((c, idx) => {
+      if (c.bayRole) {
+        return true;
+      }
       const containedChildren = rawContainers.filter(
         (other, oIdx) =>
           oIdx !== idx &&

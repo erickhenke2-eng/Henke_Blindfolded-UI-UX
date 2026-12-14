@@ -27,6 +27,7 @@ const TEXT_SCAN_EXTENSIONS = new Set([
   '.txt',
   '.html',
   '.css',
+  '.qss',
   '.scss',
   '.py',
   '.yml',
@@ -157,6 +158,109 @@ function buildRules() {
     skTokenRegex,
     privateIpRegex,
   };
+}
+
+function stripCanonicalAttributionTokens(line) {
+  return line
+    .replace(/\berickhenke2-eng\b/gi, ' ')
+    .replace(/\bErick\s+Henke\b/gi, ' ')
+    .replace(/\bErickHenke\b/gi, ' ');
+}
+
+function extractYamlFrontmatter(content) {
+  const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(content);
+  return match ? match[1] : null;
+}
+
+function checkProprietaryLicenseGates(normalizedRel, content, violations) {
+  const lowerRel = normalizedRel.toLowerCase();
+
+  if (lowerRel === 'package.json') {
+    try {
+      const parsed = JSON.parse(content);
+      const lic = typeof parsed.license === 'string' ? parsed.license : '';
+      if (/\bmit\b/i.test(lic)) {
+        violations.push({
+          file: normalizedRel,
+          line: 1,
+          rule: 'MIT_LICENSE_FORBIDDEN',
+          detail: `package.json "license" must be "SEE LICENSE IN LICENSE", got "${lic}"`,
+        });
+      } else if (lic !== 'SEE LICENSE IN LICENSE') {
+        violations.push({
+          file: normalizedRel,
+          line: 1,
+          rule: 'PROPRIETARY_LICENSE_REQUIRED',
+          detail: `package.json "license" must be "SEE LICENSE IN LICENSE", got "${lic}"`,
+        });
+      }
+    } catch (err) {
+      violations.push({
+        file: normalizedRel,
+        line: 1,
+        rule: 'PROPRIETARY_LICENSE_REQUIRED',
+        detail: `Invalid package.json JSON: ${err instanceof Error ? err.message : String(err)}`,
+      });
+    }
+    return;
+  }
+
+  if (lowerRel === 'license') {
+    const trimmed = content.trimStart();
+    if (
+      trimmed.startsWith('MIT License') ||
+      !content.includes('HENKE BLINDFOLDED UI/UX PROPRIETARY FREE-USE LICENSE') ||
+      !content.includes('Copyright (c) 2026 Erick Henke')
+    ) {
+      violations.push({
+        file: normalizedRel,
+        line: 1,
+        rule: 'PROPRIETARY_LICENSE_REQUIRED',
+        detail:
+          'LICENSE must declare HENKE BLINDFOLDED UI/UX PROPRIETARY FREE-USE LICENSE and Copyright (c) 2026 Erick Henke',
+      });
+    }
+    return;
+  }
+
+  if (/^skills\/[^/]+\/skill\.md$/i.test(normalizedRel)) {
+    const fm = extractYamlFrontmatter(content);
+    const licenseLine = fm
+      ? fm
+          .split(/\r?\n/)
+          .find((ln) => /^\s*license\s*:/i.test(ln))
+      : undefined;
+    if (
+      !licenseLine ||
+      !licenseLine.includes('Proprietary Free-Use') ||
+      !licenseLine.includes('Copyright (c) 2026 Erick Henke')
+    ) {
+      violations.push({
+        file: normalizedRel,
+        line: 1,
+        rule: 'SKILL_LICENSE_HEADER_MISSING',
+        detail:
+          'SKILL.md YAML frontmatter must include license: containing "Proprietary Free-Use" and "Copyright (c) 2026 Erick Henke"',
+      });
+    }
+    return;
+  }
+
+  if (lowerRel === 'readme.md' || lowerRel === 'readme.pt-br.md') {
+    if (
+      /License-MIT/i.test(content) ||
+      /Licen%C3%A7a-MIT/i.test(content) ||
+      !content.includes('Copyright (c) 2026 Erick Henke')
+    ) {
+      violations.push({
+        file: normalizedRel,
+        line: 1,
+        rule: 'README_MIT_BADGE_FORBIDDEN',
+        detail:
+          'README must not contain MIT license badge and must include Copyright (c) 2026 Erick Henke',
+      });
+    }
+  }
 }
 
 function checkGate0TrackedPath(normalizedRel, baseName) {
@@ -310,14 +414,16 @@ function runSecurityCheck(rootDir) {
     }
 
     const content = fs.readFileSync(fullPath, 'utf8');
+    checkProprietaryLicenseGates(normalizedRel, content, violations);
     const lines = content.split(/\r?\n/);
 
     for (let idx = 0; idx < lines.length; idx++) {
       const lineNum = idx + 1;
       const line = lines[idx];
+      const lineWithoutAttribution = stripCanonicalAttributionTokens(line);
 
       // Gate 1: Zero local usernames & local paths
-      if (rules.userWordRegex && rules.userWordRegex.test(line)) {
+      if (rules.userWordRegex && rules.userWordRegex.test(lineWithoutAttribution)) {
         violations.push({
           file: normalizedRel,
           line: lineNum,

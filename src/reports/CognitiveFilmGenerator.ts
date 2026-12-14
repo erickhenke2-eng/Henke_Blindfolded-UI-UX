@@ -30,6 +30,8 @@ export interface CognitiveFilmStep {
   readonly commitment: CognitiveFilmCommitment;
   readonly beforeRawPngBuffer: Buffer;
   readonly beforeMarkerPngBuffer?: Buffer;
+  readonly holdAbPngBuffer?: Buffer;
+  readonly flickDirection?: string;
   readonly afterPngBuffer: Buffer;
   readonly coordinates?: { readonly x: number; readonly y: number };
   readonly pixelDiff: PixelDiffReport;
@@ -129,11 +131,19 @@ function renderStepCard(step: CognitiveFilmStep, idx: number): string {
       ? `Cursor: (${step.cursorBefore.x},${step.cursorBefore.y}) -> (${step.cursorAfter.x},${step.cursorAfter.y}) [delta=${Math.hypot(step.cursorAfter.x - step.cursorBefore.x, step.cursorAfter.y - step.cursorBefore.y).toFixed(0)}px]`
       : 'Cursor: 0px hijack-free virtual dispatch';
 
+  const holdAbFrameHtml = step.holdAbPngBuffer
+    ? `<div class="frame-box">
+        <div class="frame-label">3b. Mid-Hold A/B Bypass Frame</div>
+        <img src="${pngToDataUri(step.holdAbPngBuffer)}" alt="Step ${step.stepIndex} mid-hold A/B bypass" />
+      </div>`
+    : '';
+
   return `<article class="step-card active" data-step-index="${idx}">
     <div class="step-head">
       <div class="step-title">
         <span class="badge badge-blue">STEP #${step.stepIndex}</span>
         <strong>${escapeHtml(step.actionType.toUpperCase())}</strong>
+        ${step.flickDirection ? `<span class="badge badge-blue">FLICK: ${escapeHtml(step.flickDirection.toUpperCase())}</span>` : ''}
         ${step.coordinates ? `<code>(${Math.round(step.coordinates.x)}, ${Math.round(step.coordinates.y)})</code>` : ''}
         <span class="sub">${escapeHtml(step.timestampIso)}</span>
       </div>
@@ -171,6 +181,8 @@ function renderStepCard(step: CognitiveFilmStep, idx: number): string {
         <img src="${pngToDataUri(beforeWithMarker)}" alt="Step ${step.stepIndex} before-click bullseye" />
         <div class="sub" style="margin-top:6px">${escapeHtml(cursorNote)}</div>
       </div>
+
+      ${holdAbFrameHtml}
 
       <div class="frame-box">
         <div class="frame-label">4. After-Click Frame &amp; Pixel Diff</div>

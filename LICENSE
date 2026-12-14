@@ -1,21 +1,109 @@
-MIT License
+HENKE BLINDFOLDED UI/UX PROPRIETARY FREE-USE LICENSE
+Licença Proprietária de Uso Gratuito — Henke Blindfolded UI/UX
 
-Copyright (c) 2026 Henke_Blindfolded-UI-UX Contributors
+Copyright (c) 2026 Erick Henke (https://github.com/erickhenke2-eng/Henke_Blindfolded-UI-UX)
+Todos os direitos reservados / All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+================================================================================
+VERSÃO OFICIAL EM PORTUGUÊS (PT-BR)
+================================================================================
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. TITULARIDADE E PROPRIEDADE INTELECTUAL EXCLUSIVA
+O Henke Blindfolded UI/UX — incluindo todas as 7 Agent Skills (`skills/*/SKILL.md`),
+a CLI `blindfold` / `henke-blindfold`, as 4 Armadilhas Anti-Trapaça (`ZeroRepoJail`,
+`FrameTokenAuthority`, `CommitmentLedger`, `PixelDiffAndLoopDetector`), os 4 Drivers
+Windows (`web`, `cdp`, `qt`, `win32` e ponte DPI/Cursor `0 px`), os motores de
+Visão Biológica, Física de Espaçamento, Densidade de Workstation, Craft
+Analógico-Digital, Contexto Tátil/Popups e Co-Diretor, os 126 Blueprints Anatômicos
+e Wireframes SVG procedurais, os presets CSS/QSS e a documentação — é obra
+proprietária de titularidade exclusiva de Erick Henke. Todos os direitos não
+concedidos expressamente nesta Licença permanecem reservados ao autor, incluindo
+todos os direitos de exploração comercial, relicenciamento e integração oficial
+em seu próprio harness, IDE, plataforma ou produtos derivados.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. CONCESSÃO DE USO GRATUITO (FREE TO USE)
+Erick Henke concede gratuitamente a qualquer pessoa física, desenvolvedor,
+estudante, equipe ou empresa uma licença mundial, não exclusiva, intransferível,
+sem royalties e revogável em caso de violação destes termos para:
+  (a) Baixar, instalar, estudar e executar localmente o Henke Blindfolded UI/UX,
+      sua CLI e suas Agent Skills em seu ambiente de desenvolvimento;
+  (b) Utilizar o Henke Blindfolded UI/UX como ferramenta de trabalho e apoio no
+      desenvolvimento, auditoria visual e manutenção de seus próprios projetos,
+      sites, aplicativos desktop e softwares (pessoais ou comerciais), sem que o
+      código dos projetos próprios do usuário fique contaminado por esta Licença.
+
+3. ATRIBUIÇÃO OBRIGATÓRIA (CRÉDITO E RESPEITO À AUTORIA)
+Qualquer cópia local, fork pessoal de estudo, apresentação, vídeo, artigo, aula,
+benchmark ou referência pública que utilize ou demonstre o Henke Blindfolded UI/UX
+ou suas Agent Skills DEVE:
+  (a) Manter intactos este arquivo `LICENSE`, os avisos `Copyright (c) 2026
+      Erick Henke` e o campo `license` no cabeçalho YAML de cada `SKILL.md`;
+  (b) Atribuir crédito explícito e visível a Erick Henke com link para o
+      repositório oficial: https://github.com/erickhenke2-eng/Henke_Blindfolded-UI-UX
+
+4. PROIBIÇÃO ESTRITA DE VENDA, REVENDA E EMPACOTAMENTO EM OUTROS HARNESSES
+Esta suíte foi disponibilizada para uso gratuito pela comunidade. Sem a
+autorização prévia, expressa e por escrito de Erick Henke, é ESTRITAMENTE
+PROIBIDO:
+  (a) Vender, revender, alugar, sublicenciar, cobrar assinatura/acesso ou
+      monetizar direta ou indiretamente este repositório, a CLI `blindfold` /
+      `henke-blindfold`, os motores de visão/espaçamento/workstation/tátil, os
+      blueprints, os presets ou qualquer uma das Agent Skills (`SKILL.md`), seja
+      de forma isolada ou incluída em pacotes, templates pagos, cursos,
+      mentorias, comunidades pagas ou marketplaces;
+  (b) Oferecer o Henke Blindfolded UI/UX, seus motores ou suas skills como
+      serviço pago hospedado, API comercial ou plataforma SaaS de terceiros;
+  (c) Embutir, redistribuir, clonar, traduzir para redistribuição ou reempacotar
+      a CLI, os motores, os blueprints, os presets ou as Agent Skills (`SKILL.md`)
+      dentro de qualquer outro harness de IA, agente, extensão, IDE, plugin, SDK
+      ou produto distribuído a terceiros (seja ele gratuito ou pago);
+  (d) Remover, ocultar ou adulterar marcas de autoria, avisos de copyright ou
+      travas de licença.
+
+O descumprimento de qualquer cláusula acima encerra automaticamente a permissão
+de uso concedida na Seção 2, sujeitando o infrator às medidas legais cabíveis.
+
+5. COMPONENTES DE TERCEIROS (THIRD-PARTY OPEN-SOURCE NOTICES)
+Esta licença proprietária rege a compilação do Henke Blindfolded UI/UX e todo o
+código, blueprints, presets e conteúdo originais de Erick Henke, preservando e
+respeitando integralmente as licenças open-source originais das dependências npm
+de terceiros utilizadas pelo runtime:
+  - `playwright`, `sharp`, `typescript`: licenciados sob Apache License 2.0;
+  - `pngjs`, `ws`, `vitest`: licenciados sob MIT License.
+
+6. ISENÇÃO DE GARANTIA E LIMITAÇÃO DE RESPONSABILIDADE
+O HENKE BLINDFOLDED UI/UX É FORNECIDO GRATUITAMENTE "NO ESTADO EM QUE SE ENCONTRA"
+("AS IS"), SEM GARANTIAS DE QUALQUER NATUREZA, EXPRESSAS OU IMPLÍCITAS. EM NENHUMA
+HIPÓTESE O AUTOR SERÁ RESPONSÁVEL POR QUAISQUER DANOS DIRETOS OU INDIRETOS
+DECORRENTES DO USO OU DA IMPOSSIBILIDADE DE USO DESTE SOFTWARE E DE SUAS SKILLS.
+
+================================================================================
+ENGLISH SUMMARY & BINDING TERMS
+================================================================================
+
+1. PROPRIETARY OWNERSHIP: Henke Blindfolded UI/UX — including all 7 Agent Skills
+   (`skills/*/SKILL.md`), the `blindfold` / `henke-blindfold` CLI, the 4
+   Anti-Cheat Jail Traps, the 4 Windows Drivers, the Biological Vision, Spacing
+   Physics, Workstation Bay Density, Analog-Digital Craft, Tactile Context/Popup
+   and Co-Director engines, all 126 Anatomical Blueprints and procedural SVG
+   wireframes, CSS/QSS presets, and documentation — is proprietary intellectual
+   property exclusively owned by Erick Henke. All commercial, relicensing, and
+   official native harness-integration rights are reserved.
+2. FREE USE GRANT: Developers, students, teams, and companies may download,
+   install, study, and run Henke Blindfolded UI/UX free of charge locally in their
+   own personal or commercial projects without contaminating their own project
+   source code.
+3. MANDATORY ATTRIBUTION: You must keep this `LICENSE` file, all `Copyright (c)
+   2026 Erick Henke` notices, and the `license` YAML frontmatter in every
+   `SKILL.md` intact, and visibly credit Erick Henke with the official URL:
+   https://github.com/erickhenke2-eng/Henke_Blindfolded-UI-UX
+4. STRICT NO-SALE, NO-SAAS & NO-BUNDLING: Without prior written permission from
+   Erick Henke, you may NOT sell, resell, rent, sublicense, include in paid
+   courses/packs/templates/mentorships/marketplaces, offer as a hosted commercial
+   API/SaaS, or embed/bundle/redistribute the CLI, engines, blueprints, presets,
+   or skills inside any third-party AI harness, agent, IDE, extension, plugin,
+   SDK, or distributed product (free or paid).
+5. THIRD-PARTY OPEN-SOURCE NOTICES: Upstream open-source licenses of npm
+   dependencies remain fully preserved (`playwright`, `sharp`, `typescript` under
+   Apache-2.0; `pngjs`, `ws`, `vitest` under MIT).
+6. NO WARRANTY: THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

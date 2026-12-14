@@ -1,9 +1,9 @@
 {
   "name": "henke-blindfolded-ui-ux",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Blindfolded UI/UX verification and anti-cheat jail runtime",
   "type": "module",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "node": ">=20.0.0"
   },

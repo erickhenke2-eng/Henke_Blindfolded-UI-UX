@@ -112,7 +112,7 @@
     padding: 12px;
   }
 
-  /* Defect 5: Asymmetric right-side dead-space void (~58%) + overlapping sibling cards */
+  /* Defect 5: Asymmetric right-side dead-space void (~58%) + overlapping sibling cards + v0.2.0 SaaS padding inflation */
   .narrow-left-stack {
     width: 40%;
     display: flex;
@@ -122,9 +122,17 @@
   .card {
     background: #222e42;
     border: 1px solid #36465f;
-    border-radius: 6px;
-    padding: 12px;
+    border-radius: 20px;
+    padding: 40px;
     color: #cbd5e1;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  }
+
+  .waste-heading {
+    margin: 0 0 8px 0;
+    font-size: 32px;
+    font-weight: 700;
+    color: #f8fafc;
   }
 
   .card-overlap {
@@ -212,6 +220,31 @@
     padding: 8px;
     z-index: 40;
   }
+
+  /* v0.2.0 Tactile & Co-Director defects: AI text wall, raw tech error, passive sycophant */
+  .ai-drawer {
+    background: #162033;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 14px;
+  }
+
+  .ai-prose {
+    margin: 0 0 8px 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #cbd5e1;
+  }
+
+  .error-panel {
+    background: #3b1118;
+    border: 1px solid #ef4444;
+    color: #fecaca;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 11px;
+  }
 </style>
 </head>
 <body>
@@ -251,8 +284,9 @@
   <main class="stage">
     <div class="narrow-left-stack">
       <div class="card">
+        <h1 class="waste-heading">Centered SaaS Hero</h1>
         <div style="font-weight:600">Sequence Block Alpha</div>
-        <div style="font-size:12px">Anchored left leaving 58% empty stage void.</div>
+        <div style="font-size:12px">Anchored left leaving 58% empty stage void with 40px padding inflation.</div>
       </div>
       <div class="card card-overlap">
         <div style="font-weight:600">Overlapping Block Beta</div>
@@ -263,7 +297,11 @@
 
   <aside class="right-inspector" data-chrome="right">
     <div style="font-weight:600">Right Inspector (Bloated 380px)</div>
-    <div style="font-size:12px">Excessive fixed chrome starves central canvas.</div>
+    <div class="ai-drawer" data-ai-drawer="true">
+      <p class="ai-prose">Este assistente realizou automaticamente uma varredura completa em todas as faixas de audio, curvas parametricas de equalizacao dinamica, limitadores de pico verdadeiro, transicoes de corte rapido, correcao de exposicao cromatica e renderizacao em lote sem apresentar nenhuma barra visual de pontuacao ou controles seletivos de revisao para o editor humano validar antes da exportacao final.</p>
+      <p class="ai-prose" data-codirector-message="true">Claro! Fiz tudo sem questionar exatamente como você pediu!</p>
+    </div>
+    <div class="error-panel" role="alert">TypeError: SQLITE_BUSY: database is locked (0x80004005)</div>
   </aside>
 
   <footer class="bottom-dock" data-chrome="bottom">

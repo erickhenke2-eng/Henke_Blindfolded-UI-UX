@@ -2,10 +2,12 @@
 
 > **Runtime anti-trapaça, zero-DOM e sem sequestro do mouse para verificação real de UI/UX + Atlas Anatômico de 100 Apps para agentes de IA no Windows 10/11 x64.**
 
-[![Plataforma](https://img.shields.io/badge/Plataforma-Windows%2010%2F11%20x64-0078D4?style=flat-square)](https://github.com/Henke-Org/Henke_Blindfolded-UI-UX)
+[![Plataforma](https://img.shields.io/badge/Plataforma-Windows%2010%2F11%20x64-0078D4?style=flat-square)](https://github.com/erickhenke2-eng/Henke_Blindfolded-UI-UX)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20.0.0-339933?style=flat-square)](https://nodejs.org/)
-[![Licença: MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-yellow.svg?style=flat-square)](./LICENSE)
-[![Atlas](https://img.shields.io/badge/Atlas%20100--Apps-108%20Blueprints-F97316?style=flat-square)](#o-atlas-de-memória-muscular-de-100-apps--8-blueprints-de-showcase)
+[![Versão](https://img.shields.io/badge/Vers%C3%A3o-v0.2.0-38BDF8?style=flat-square)](https://github.com/erickhenke2-eng/Henke_Blindfolded-UI-UX)
+[![Licença: Proprietary Free-Use](https://img.shields.io/badge/Licen%C3%A7a-Proprietary%20Free--Use-1E293B?style=flat-square)](./LICENSE)
+[![Atlas](https://img.shields.io/badge/Atlas%20Anat%C3%B4mico-126%20Blueprints-F97316?style=flat-square)](#o-atlas-de-memória-muscular-de-100-apps--8-blueprints-de-showcase)
+[![Skills](https://img.shields.io/badge/Agent%20Skills-7%20SKILL.md-8B5CF6?style=flat-square)](#instalação-e-uso-das-7-agent-skills-skills)
 [![Cursor Hijack](https://img.shields.io/badge/Sequestro%20do%20Mouse-0%20px%20(GetCursorPos)-10B981?style=flat-square)](#guia-rápido-windows-todas-as-6-stacks-de-aplicações)
 
 **[Read in English (README.md)](./README.md)**
@@ -34,14 +36,16 @@ flowchart TD
     J["4 Armadilhas Anti-Trapaça<br/>(ZeroRepoJail, FrameTokenAuthority,<br/>CommitmentLedger, PixelDiffAndLoopDetector)"]
     D["4 Drivers Windows<br/>(web, cdp, qt, win32)<br/>Guarda 0px do Cursor Físico"]
     V["Visão Biológica Humana<br/>(Squint 0.5s DoG/CIELAB, Taxa Ocular,<br/>Pontuador de Camuflagem 0-100)"]
-    S["6 Leis Físicas de Espaçamento<br/>(Multi-DPI Windows: 100%, 125%, 768p, 150%)"]
-    A["Atlas de 100 Apps (Lei de Jakob)<br/>(10 Arquétipos Workbench + 8 Showcases,<br/>Wireframes SVG)"]
-    R["Relatórios HTML5 Offline<br/>(findability-heatmap.html &<br/>cognitive-film.html)"]
+    S["6 Leis Físicas de Espaçamento + Workstation Craft<br/>(Multi-DPI Windows: 100%, 125%, 768p, 150%)"]
+    T["Contexto Tátil, Cherry-Pick & Co-Diretor<br/>(right-click, flick-right, hold-ab, folha 10 barras)"]
+    A["Atlas de 126 Blueprints (Lei de Jakob)<br/>(100 Workbench + 8 Showcases + 12 DAW/Analógico + 6 Apple Tátil)"]
+    R["Relatórios HTML5 Offline<br/>(findability-heatmap.html, cognitive-film.html,<br/>workstation-audit.html)"]
 
     J --> D
     D --> V
     V --> S
-    S --> A
+    S --> T
+    T --> A
     A --> R
 ```
 
@@ -68,7 +72,7 @@ flowchart TD
 +-----------------------------------+-------------------------------------+
                                     v
 +-------------------------------------------------------------------------+
-| 5. Atlas de Memória Muscular (100 Apps Workbench + 8 Showcases)         |
+| 5. Atlas de Memória Muscular (126 Blueprints + DAW/Analógico + Tátil)    |
 +-----------------------------------+-------------------------------------+
                                     v
 +-------------------------------------------------------------------------+
@@ -87,7 +91,7 @@ flowchart TD
 - **Python (para drivers `win32` e `qt`):** Python `3.10+` (`python` ou `py -3`)
 
 ```powershell
-git clone https://github.com/Henke-Org/Henke_Blindfolded-UI-UX.git
+git clone https://github.com/erickhenke2-eng/Henke_Blindfolded-UI-UX.git
 cd Henke_Blindfolded-UI-UX
 npm install
 npm run build
@@ -291,7 +295,7 @@ Avalia qualquer controle clicado ou auditado a partir dos pixels em 4 dimensões
 
 ## O Atlas de Memória Muscular de 100 Apps & 8 Blueprints de Showcase
 
-Embutido em `src/bench/blueprints/`, o Atlas reúne **108 blueprints anatômicos em JSON** e **wireframes SVG procedurais** (`src/bench/wireframes/`) — nenhuma captura proprietária de terceiros é versionada no git.
+Embutido em `src/bench/blueprints/`, a **v0.2.0** expande o Atlas para **126 blueprints anatômicos em JSON** (`100` workbench + `8` showcase + `12` `daw-and-analog-hardware` + `6` `apple-tactile-popups-and-context`) e **wireframes SVG procedurais** (`src/bench/wireframes/`) — nenhuma captura proprietária de terceiros é versionada no git.
 
 ### 10 Arquétipos Workbench (100 Apps)
 
@@ -317,6 +321,19 @@ Anatomia curada a partir de galerias de design editorial e motion de referência
 - `showcase-product-bento`: `split-interactive-demo`, `architectural-bento-showcase`
 - `showcase-developer-docs`: `developer-docs-landing`, `high-contrast-pricing-showcase`
 
+### `daw-and-analog-hardware` (12 Blueprints) & `apple-tactile-popups-and-context` (6 Blueprints)
+
+- **`daw-and-analog-hardware` (12):** `fl-studio-piano-roll-rack`, `logic-pro-single-window`, `pro-tools-mix-edit-bridge`, `ableton-live-session-rack`, `ssl-4000-eg-channel-strip`, `uad-1176-fet-limiter`, `uad-teletronix-la2a`, `uad-api-vision-strip`, `rupert-neve-5088-shelford`, `waves-ssl-cla-hybrid`, `softube-console-1-strip`, `fabfilter-pro-q-pro-c`.
+- **`apple-tactile-popups-and-context` (6):** `macos-hig-3tier-context-menu`, `apple-cherry-pick-decision-popup`, `apple-instant-bypass-ab-compare`, `apple-ghost-coachmark-spotlight`, `apple-radial-flick-marking-menu`, `apple-one-click-autorescue-traffic-light`.
+- **Perfis Jakob:** `--profile workstation-daw` e `--profile capcut-apple-daw-hybrid` exigem pontes mestras persistentes no topo/base, baias acopladas e palco livre de sufocamento.
+
+### Motores de Densidade de Workstation, Craft 40% Analógico & Co-Diretor Tátil (`v0.2.0`)
+
+- **`WorkstationBayDensityEngine`:** Exige `>= 90%` de ocupação por baias acopladas entre pontes, divisores nítidos de `1px–2px`, e bloqueia inflação de padding web SaaS (`WEB_CENTERED_CONTAINER_WASTE`, `WEB_PADDING_INFLATION`: padding `<= 32px`, título `<= 28px`, raio estrutural `<= 12px`, sombra `<= 24px`).
+- **`AnalogDigitalCraftAuditor`:** Audita placas anodizadas (`L*` ~14–24) vs poços rebaixados (`deltaL >= 3.0`) + chanfro especular de `1px`, orçamento de `1%–5%` de LEDs segmentados Pro Tools/FL Studio em alojamento escuro (bloqueando `DEAD_TELEMETRY` e `RGB_GAMER_POLLUTION`), Pontes Mestras de Telemetria no Topo e Base, `tabular-nums` e scrollbars finas escuras (`presets/workstation-analog-40.css` e `presets/workstation-analog-40.qss`).
+- **Ações Táteis (`0 px` de Sequestro do Mouse):** `right-click`, `flick-right` (`< 250ms`, `24px`, `up|right|down|left`) e `hold-ab` momentâneo nos 4 drivers (`web`, `cdp`, `qt`, `win32`).
+- **`TactileContextAndPopupAuditor`:** Verifica menu de contexto em 3 camadas `< 60ms` (margem `>= 12px`), `ZERO_AI_WALL_OF_TEXT_LAW`, Popup Apple *Cherry-Pick* (10 barras ponderadas + checkboxes + `Aplicar Selecionados`/`Aceitar Tudo`/`Manter Original` + `Hold A/B` + `Space/Enter/Esc`), Semáforo Preventivo `🟢/🟡/🔴` + Auto-Resgate em 1 Clique (zero `RAW_TECH_ERROR_EXPOSED`), Ghost Coachmark (`"Mostrar na Mão"`) e a Rubrica do Co-Diretor com Critério (bloqueando `PASSIVE_PUPPY_AI_DETECTED`).
+
 ### Códigos da Lei de Jakob & Coletor Seguro Contra DMCA
 
 `blindfold bench compare` compara capturas contra o consenso do arquétipo e reporta:
@@ -326,21 +343,23 @@ Para coletar referências visuais locais sob demanda, execute `blindfold bench c
 
 ---
 
-## Instalação e Uso das 5 Agent Skills (`skills/`)
+## Instalação e Uso das 7 Agent Skills (`skills/`)
 
-A pasta `skills/` traz 5 arquivos `SKILL.md` portáveis cobrindo o **design pré-código** e a **auditoria cega pós-build**:
+A pasta `skills/` traz **7** arquivos `SKILL.md` portáveis cobrindo o **design pré-código**, o **craft analógico de workstation**, **popups táteis / Co-Diretor** e a **auditoria cega pós-build**:
 
 | Fase | Slug da Skill | Função |
 |---|---|---|
-| **Pré-Código** | `ui-blueprint-architect` | Consulta o Atlas de 100 Apps *antes* de escrever UI para travar orçamentos chrome/palco, ritmo 4px, razões Gestalt, airlocks de perigo, colapso em `125%`/`150%` DPI e saliência Top-3 no squint. |
-| **Pós-Build 1** | `blindfold-walk` | Executa o loop interativo completo zero-DOM (`start -> squint -> look -> focus -> act -> finish -> report`). |
+| **Pré-Código** | `ui-blueprint-architect` | Consulta o Atlas de 126 Blueprints *antes* de escrever UI para travar orçamentos chrome/palco, ritmo 4px, razões Gestalt, airlocks de perigo, colapso em `125%`/`150%` DPI e saliência Top-3 no squint. |
+| **Pós-Build 1** | `blindfold-walk` | Executa o loop interativo completo zero-DOM (`start -> squint -> look -> focus -> act -> finish -> report`), incluindo `right-click`, `flick-right` e `hold-ab`. |
 | **Pós-Build 2** | `human-eye-findability` | Roda `audit-findability` e `session squint|focus` para medir destaque periférico em 0,5s e camuflagem de botões (`0–100`). |
 | **Pós-Build 3** | `spacing-physics` | Audita as 6 Leis Físicas de Espaçamento em `desktop1080p`, `win125`, `laptop768p` e `win150`. |
-| **Pós-Build 4** | `atlas-jakob-bench` | Compara telas com os 108 blueprints do Atlas e gera comparações com wireframes SVG campeões. |
+| **Pós-Build 4** | `atlas-jakob-bench` | Compara telas com os 126 blueprints do Atlas (`default`, `workstation-daw`, `capcut-apple-daw-hybrid`) e gera comparações com wireframes SVG campeões. |
+| **Workstation 5** | `desktop-workstation-craft` | Impõe particionamento de baias `>= 90%`, divisores `1px–2px`, poços rebaixados 40% analógicos + chanfros 1px, orçamento LED `1%–5%`, `tabular-nums` e `presets/workstation-analog-40.css/.qss`. |
+| **IA Tátil 6** | `tactile-context-and-codirector` | Audita menus 3 camadas `< 60ms`, flick radial `24px < 250ms`, folha Apple Cherry-Pick 10 barras + `Hold A/B`, Auto-Resgate em 1 clique + semáforo, Ghost Coachmark e Co-Diretor com Critério. |
 
 ### Como Instalar nos Agentes de IA (PowerShell)
 
-Execute `npx blindfold init --dir <seu-projeto>` para exibir o caminho exato da pasta `skills/` instalada e copie as 5 skills para o agente desejado:
+Execute `npx blindfold init --dir <seu-projeto>` para exibir o caminho exato da pasta `skills/` instalada e copie as 7 skills para o agente desejado:
 
 - **Antigravity:**
   ```powershell
@@ -371,7 +390,7 @@ Execute `npx blindfold init --dir <seu-projeto>` para exibir o caminho exato da 
 Todos os comandos aceitam `--json` para saída estruturada.
 
 ### `blindfold init`
-Cria o template `.blindfold.json` e lista os caminhos das 5 skills.
+Cria o template `.blindfold.json` e lista os caminhos das 7 skills.
 - `--dir <caminho>` — Diretório alvo (padrão: diretório atual)
 - `--force` — Sobrescreve `.blindfold.json` existente
 - `--json` — Saída JSON
@@ -412,7 +431,10 @@ Recorta um quadrante em HD (`top-bar`, `left-rail`, `center-stage`, `right-inspe
 Queima o `frameToken`, sela o compromisso SHA-256 pré-ação, executa o input sem sequestro do cursor e detecta dead clicks ou loops de armadilha UX.
 - `--session-dir <dir>` *(obrigatório)*
 - `--token <frameToken>` *(obrigatório)*
-- `--action <click|dblclick|drag|type|key|scroll>` *(obrigatório)*
+- `--action <click|dblclick|right-click|flick-right|hold-ab|drag|type|key|scroll>` *(obrigatório)*
+- `--dir <up|right|down|left>` — Direção do flick radial (`flick-right`)
+- `--distance <px>` — Distância do flick em px (`flick-right`, padrão `24`)
+- `--duration-ms <ms>` — Duração do gesto ou hold momentâneo (`flick-right` `<250ms` / `hold-ab`)
 - `--thought <texto>` *(obrigatório, >= 10 caracteres)*
 - `--target-desc <texto>` *(obrigatório, >= 4 caracteres)*
 - `--expectation <texto>` *(obrigatório, >= 6 caracteres)*
@@ -453,10 +475,19 @@ Executa squint biológico de 0,5s + pontuação de camuflagem de botão em uma U
 - `--out <dir>` — Salva `findability-audit.json`, `findability-heatmap.png` e `squint-blur.png`
 - `--json`
 
+### `blindfold audit-workstation`
+Executa o pipeline unificado v0.2.0 (`SpacingPhysicsEngine` + `WorkstationBayDensityEngine` + `AnalogDigitalCraftAuditor` + `TactileContextAndPopupAuditor` + `JakobLawComparator`) em uma URL nos 4 presets DPI do Windows ou em uma captura PNG.
+- `<target>` ou `--url <url>` / `--image <png>` *(um obrigatório)*
+- `--profile <workstation-daw|capcut-apple-daw-hybrid|default>` — Perfil Jakob (padrão: `capcut-apple-daw-hybrid`)
+- `--presets <lista>` — Presets DPI do Windows (padrão: `desktop1080p,win125,laptop768p,win150`)
+- `--density <standard|dense>` — Política de altura mínima de alvo (padrão: `dense`)
+- `--out <dir>` — Grava `workstation-audit.json` e o relatório HTML5 offline `workstation-audit.html`
+- `--json`
+
 ### `blindfold bench list`
-Lista os 108 blueprints do Atlas (`100` workbench + `8` showcase).
+Lista os 126 blueprints do Atlas (`100` workbench + `8` showcase + `12` `daw-and-analog-hardware` + `6` `apple-tactile-popups-and-context`).
 - `--summary` — Exibe resumo de consenso por arquétipo
-- `--mode <workbench|showcase>` — Filtra por modo
+- `--mode <workbench|showcase|daw-and-analog-hardware|apple-tactile-popups-and-context>` — Filtra por modo
 - `--archetype <archetypeId>` — Filtra por arquétipo
 - `--query <texto>` — Busca por palavra-chave
 - `--json`
@@ -464,7 +495,8 @@ Lista os 108 blueprints do Atlas (`100` workbench + `8` showcase).
 ### `blindfold bench compare`
 Compara uma captura PNG contra o consenso da Lei de Jakob do arquétipo.
 - `--image <png>` *(obrigatório)*
-- `--mode <workbench|showcase>`
+- `--mode <workbench|showcase|daw-and-analog-hardware|apple-tactile-popups-and-context>`
+- `--profile <default|workstation-daw|capcut-apple-daw-hybrid>`
 - `--archetype <archetypeId>`
 - `--keywords <k1,k2,...>`
 - `--cta-box <x,y,width,height>`
@@ -527,6 +559,12 @@ npm test
 
 ---
 
-## Licença
+## Licença Proprietária de Uso Gratuito & Atribuição
 
-Distribuído sob a [Licença MIT](./LICENSE).
+**Copyright (c) 2026 Erick Henke. Todos os direitos reservados.**  
+Distribuído sob a **Licença Proprietária de Uso Gratuito — Henke Blindfolded UI/UX** ([`LICENSE`](./LICENSE)):
+
+- **Uso 100% Gratuito para Desenvolvedores:** você pode baixar, instalar, estudar e executar o Henke Blindfolded UI/UX e todas as suas **7 Agent Skills** gratuitamente no seu fluxo de trabalho (inclusive para construir e auditar seus próprios projetos pessoais e softwares comerciais), sem contaminar o código dos seus projetos.
+- **Atribuição Obrigatória:** mantenha intactos [`LICENSE`](./LICENSE), os avisos `Copyright (c) 2026 Erick Henke` e o campo `license` YAML de cada `SKILL.md`, atribuindo crédito visível a **Erick Henke** com link para `https://github.com/erickhenke2-eng/Henke_Blindfolded-UI-UX` em qualquer referência pública, demo ou fork de estudo.
+- **Proibido Vender, Revender, Oferecer como SaaS ou Embutir em Outros Harnesses:** sem autorização prévia e por escrito de **Erick Henke**, é estritamente proibido vender, revender, alugar, sublicenciar, incluir em cursos/pacotes/templates/mentorias/marketplaces pagos, operar como API/SaaS comercial hospedada ou embutir/redistribuir a CLI, motores, blueprints, presets ou `SKILL.md` dentro de outros harnesses de IA, agentes, IDEs, plugins, SDKs ou produtos distribuídos (gratuitos ou pagos).
+- **Componentes de Terceiros:** as licenças open-source originais das dependências npm permanecem integralmente preservadas (`playwright`, `sharp`, `typescript` sob Apache-2.0; `pngjs`, `ws`, `vitest` sob MIT). Veja os termos completos em [`LICENSE`](./LICENSE).

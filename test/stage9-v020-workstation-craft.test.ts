@@ -819,8 +819,8 @@ describe('Stage 9: v0.2.0 Workstation Bay Density, Analog-Digital Craft & MIT Pr
     });
   });
 
-  describe('MIT Preset Kits (presets/workstation-analog-40.css & .qss)', () => {
-    it('validates presets/workstation-analog-40.css and presets/workstation-analog-40.qss exist, carry MIT headers, and include all required tokens/selectors', () => {
+  describe('Proprietary Free-Use Preset Kits (presets/workstation-analog-40.css & .qss)', () => {
+    it('validates presets/workstation-analog-40.css and presets/workstation-analog-40.qss exist, carry Proprietary Free-Use headers, and include all required tokens/selectors', () => {
       const cssPath = path.join(REPO_ROOT, 'presets', 'workstation-analog-40.css');
       const qssPath = path.join(REPO_ROOT, 'presets', 'workstation-analog-40.qss');
 
@@ -830,7 +830,8 @@ describe('Stage 9: v0.2.0 Workstation Bay Density, Analog-Digital Craft & MIT Pr
       const css = fs.readFileSync(cssPath, 'utf8');
       const qss = fs.readFileSync(qssPath, 'utf8');
 
-      expect(css).toContain('MIT License');
+      expect(css).toContain('Copyright (c) 2026 Erick Henke — Proprietary Free-Use License (SEE LICENSE IN LICENSE)');
+      expect(css).not.toContain('MIT License');
       expect(css).toContain('--ws-plate');
       expect(css).toContain('--ws-well');
       expect(css).toContain('.ws-top-bridge');
@@ -850,7 +851,8 @@ describe('Stage 9: v0.2.0 Workstation Bay Density, Analog-Digital Craft & MIT Pr
       expect(css).not.toMatch(/transition\s*:\s*all\b/i);
       expect(css).not.toMatch(/scale\s*\(\s*0\s*\)/i);
 
-      expect(qss).toContain('MIT License');
+      expect(qss).toContain('Copyright (c) 2026 Erick Henke — Proprietary Free-Use License (SEE LICENSE IN LICENSE)');
+      expect(qss).not.toContain('MIT License');
       expect(qss).toContain('QSplitter::handle');
       expect(qss).toContain('QScrollBar:vertical');
       expect(qss).toContain('width: 8px');

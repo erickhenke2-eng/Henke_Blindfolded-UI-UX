@@ -1,5 +1,6 @@
 ---
 name: blindfold-walk
+license: "Proprietary Free-Use — Copyright (c) 2026 Erick Henke. Uso gratuito com atribuicao obrigatoria; venda, revenda ou redistribuicao em outros harnesses/produtos proibidas (veja LICENSE)."
 description: Execute a strict blindfolded, zero-DOM/zero-source-code interactive UI/UX walkthrough using the Henke Blindfolded CLI (`blindfold session start|squint|look|focus|act|finish|report`). Use whenever verifying a live web, WebView2, Qt, or Win32 app through real human-eye perception, single-use frame tokens, SHA-256 pre-action commitments, and 0px physical cursor hijack protection.
 ---
 
