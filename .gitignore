@@ -8,3 +8,9 @@ coverage/
 *.tgz
 __pycache__/
 *.pyc
+.henke/
+.agents/
+.codex/
+henke.cmd
+*.whl
+*.tar.gz

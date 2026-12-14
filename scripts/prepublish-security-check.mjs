@@ -55,18 +55,29 @@ function parseRootArg(argv) {
   return process.cwd();
 }
 
+function runGitLsFiles(rootDir, args) {
+  const stdout = execFileSync('git', args, {
+    cwd: rootDir,
+    encoding: 'utf8',
+    maxBuffer: 32 * 1024 * 1024,
+  });
+  return stdout
+    .split('\0')
+    .map((item) => item.trim())
+    .filter((item) => item.length > 0);
+}
+
 function listPublishableFiles(rootDir) {
   try {
-    const stdout = execFileSync(
-      'git',
-      ['ls-files', '--cached', '--others', '--exclude-standard', '-z'],
-      { cwd: rootDir, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 },
-    );
-    return stdout
-      .split('\0')
-      .map((item) => item.trim())
-      .filter((item) => item.length > 0)
-      .sort();
+    const cached = runGitLsFiles(rootDir, ['ls-files', '--cached', '-z']);
+    const unignored = runGitLsFiles(rootDir, [
+      'ls-files',
+      '--cached',
+      '--others',
+      '--exclude-standard',
+      '-z',
+    ]);
+    return [...new Set([...cached, ...unignored])].sort();
   } catch (err) {
     throw new Error(
       `Failed to enumerate publishable files via git ls-files in ${rootDir}: ${err instanceof Error ? err.message : String(err)}`,
@@ -108,6 +119,16 @@ function buildRules() {
     '\\bsk-' + '(?:proj-|ant-)?[A-Za-z0-9_-]{20,}',
   );
 
+  const privateIpMarkers = [
+    'henke' + '-skills',
+    'henke_' + 'cli.py',
+    'HENKE:' + 'PROTOCOLO:' + 'BEGIN',
+  ];
+  const privateIpRegex = new RegExp(
+    privateIpMarkers.map(escapeRegex).join('|'),
+    'i',
+  );
+
   let currentUser = '';
   try {
     currentUser = os.userInfo().username ?? '';
@@ -134,7 +155,88 @@ function buildRules() {
     githubTokenRegex,
     awsAccessKeyRegex,
     skTokenRegex,
+    privateIpRegex,
   };
+}
+
+function checkGate0TrackedPath(normalizedRel, baseName) {
+  const lowerRel = normalizedRel.toLowerCase();
+  const hits = [];
+
+  if (
+    lowerRel === '.henke' ||
+    lowerRel.startsWith('.henke/') ||
+    lowerRel.includes('/.henke/') ||
+    lowerRel.endsWith('/.henke')
+  ) {
+    hits.push({
+      file: normalizedRel,
+      line: 0,
+      rule: 'PRIVATE_HENKE_GOVERNANCE_TRACKED',
+      detail: `Private Henke governance directory/file must not be tracked: ${normalizedRel}`,
+    });
+  }
+
+  if (
+    lowerRel === '.agents' ||
+    lowerRel.startsWith('.agents/') ||
+    lowerRel.includes('/.agents/') ||
+    lowerRel.endsWith('/.agents')
+  ) {
+    hits.push({
+      file: normalizedRel,
+      line: 0,
+      rule: 'PRIVATE_HENKE_AGENTS_TRACKED',
+      detail: `Private .agents directory/file must not be tracked: ${normalizedRel}`,
+    });
+  }
+
+  if (
+    lowerRel === '.codex' ||
+    lowerRel.startsWith('.codex/') ||
+    lowerRel.includes('/.codex/') ||
+    lowerRel.endsWith('/.codex')
+  ) {
+    hits.push({
+      file: normalizedRel,
+      line: 0,
+      rule: 'PRIVATE_CODEX_DIR_TRACKED',
+      detail: `Private .codex directory/file must not be tracked: ${normalizedRel}`,
+    });
+  }
+
+  if (baseName === 'henke.cmd') {
+    hits.push({
+      file: normalizedRel,
+      line: 0,
+      rule: 'PRIVATE_HENKE_WRAPPER_TRACKED',
+      detail: `Private henke.cmd wrapper must not be tracked: ${normalizedRel}`,
+    });
+  }
+
+  if (
+    lowerRel.endsWith('.whl') ||
+    lowerRel.endsWith('.tgz') ||
+    lowerRel.endsWith('.tar.gz')
+  ) {
+    hits.push({
+      file: normalizedRel,
+      line: 0,
+      rule: 'FORBIDDEN_ARCHIVE_BINARY_TRACKED',
+      detail: `Forbidden archive/wheel binary must not be tracked: ${normalizedRel}`,
+    });
+  }
+
+  if (lowerRel.startsWith('skills/henke-') || lowerRel.includes('/skills/henke-')) {
+    hits.push({
+      file: normalizedRel,
+      line: 0,
+      rule: 'PRIVATE_HENKE_SKILL_TRACKED',
+      detail: `Private Henke skill must not be tracked in public repo: ${normalizedRel}`,
+    });
+  }
+
+  return hits;
 }
 
 function formatBytes(bytes) {
@@ -153,6 +255,15 @@ function runSecurityCheck(rootDir) {
 
   for (const relPath of files) {
     const normalizedRel = relPath.replace(/\\/g, '/');
+    const baseName = path.basename(normalizedRel).toLowerCase();
+    const ext = path.extname(normalizedRel).toLowerCase();
+
+    // Gate 0 (Fatal EXIT 1): block private Henke governance, wrappers, archives, and private skills
+    const gate0Violations = checkGate0TrackedPath(normalizedRel, baseName);
+    if (gate0Violations.length > 0) {
+      violations.push(...gate0Violations);
+    }
+
     const fullPath = path.join(rootDir, relPath);
     if (!fs.existsSync(fullPath)) {
       continue;
@@ -164,8 +275,9 @@ function runSecurityCheck(rootDir) {
     totalBytes += stat.size;
     fileSizes.push({ path: normalizedRel, size: stat.size });
 
-    const baseName = path.basename(normalizedRel).toLowerCase();
-    const ext = path.extname(normalizedRel).toLowerCase();
+    if (gate0Violations.length > 0) {
+      continue;
+    }
 
     // Gate 2 (file name level): block tracked .env*, *.pem, *.key
     if (
@@ -285,6 +397,14 @@ function runSecurityCheck(rootDir) {
           line: lineNum,
           rule: 'SECRET_API_TOKEN_EXPOSED',
           detail: 'Detected sk-* API secret token pattern',
+        });
+      }
+      if (rules.privateIpRegex.test(line)) {
+        violations.push({
+          file: normalizedRel,
+          line: lineNum,
+          rule: 'PRIVATE_HENKE_IP_CONTENT_LEAK',
+          detail: 'Detected private Henke IP marker in publishable file',
         });
       }
     }
