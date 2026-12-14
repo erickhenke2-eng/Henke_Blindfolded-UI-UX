@@ -15,3 +15,21 @@ export {
   computeDHash64,
   hammingDistance64,
 } from './PixelDiffAndLoopDetector.js';
+
+export {
+  auditWorkstationBayDensity,
+  auditWorkstationBayDensityAcrossPresets,
+  auditAnalogDigitalCraft,
+  type MultiDpiWorkstationDensityReport,
+  type PresetWorkstationDensityEntry,
+  type WorkstationBayDensityInput,
+  type WorkstationBayDensityReport,
+  type WorkstationBayDensityViolation,
+  type WorkstationBayViolationCode,
+  type WorkstationBayViolationSeverity,
+  type AnalogDigitalCraftInput,
+  type AnalogDigitalCraftReport,
+  type AnalogDigitalCraftViolation,
+  type AnalogDigitalCraftViolationCode,
+  type AnalogDigitalCraftViolationSeverity,
+} from '../vision/index.js';

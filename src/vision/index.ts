@@ -95,3 +95,24 @@ export {
   type HeatmapPointAlert,
   type HeatmapZoneSeverity,
 } from './HeatmapOverlayRenderer.js';
+
+export {
+  auditWorkstationBayDensity,
+  auditWorkstationBayDensityAcrossPresets,
+  type MultiDpiWorkstationDensityReport,
+  type PresetWorkstationDensityEntry,
+  type WorkstationBayDensityInput,
+  type WorkstationBayDensityReport,
+  type WorkstationBayDensityViolation,
+  type WorkstationBayViolationCode,
+  type WorkstationBayViolationSeverity,
+} from './WorkstationBayDensityEngine.js';
+
+export {
+  auditAnalogDigitalCraft,
+  type AnalogDigitalCraftInput,
+  type AnalogDigitalCraftReport,
+  type AnalogDigitalCraftViolation,
+  type AnalogDigitalCraftViolationCode,
+  type AnalogDigitalCraftViolationSeverity,
+} from './AnalogDigitalCraftAuditor.js';

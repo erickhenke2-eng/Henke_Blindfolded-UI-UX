@@ -51,6 +51,7 @@ export {
   type PostSessionGeometrySnapshot,
   type PostSessionPadding,
   type PostSessionTextNode,
+  type PostSessionWorkstationMeta,
   type WebPlaywrightDriverConfig,
 } from './WebPlaywrightDriver.js';
 

@@ -1,0 +1,189 @@
+/*
+ * Workstation Analog 40 Preset — PySide6 / PyQt6 Qt Style Sheet (QSS)
+ * Copyright (c) 2026 Contributors
+ * Licensed under the MIT License.
+ */
+
+QMainWindow,
+QWidget#WorkstationShell {
+  background-color: #0f1115;
+  color: #e6ebf2;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 12px;
+}
+
+/* Persistent Top & Bottom Master Telemetry Bridges */
+QToolBar,
+QToolBar#TopMasterBridge {
+  background-color: #292e38;
+  border-top: 1px solid #3a414e;
+  border-bottom: 1px solid #111318;
+  padding: 4px 8px;
+  spacing: 8px;
+  min-height: 40px;
+  max-height: 56px;
+}
+
+QStatusBar,
+QStatusBar#BottomMasterBridge {
+  background-color: #22262e;
+  border-top: 1px solid #3a414e;
+  color: #9aa5b5;
+  min-height: 24px;
+  max-height: 36px;
+  padding: 2px 10px;
+  font-family: "JetBrains Mono", "Consolas", monospace;
+}
+
+/* Crisp 1px-2px Docked Bay Dividers */
+QSplitter::handle {
+  background-color: #111318;
+}
+
+QSplitter::handle:horizontal {
+  width: 2px;
+  border-left: 1px solid #323844;
+}
+
+QSplitter::handle:vertical {
+  height: 2px;
+  border-top: 1px solid #323844;
+}
+
+/* Anodized Bay Plate with 1px Specular Top Bevel */
+QFrame#AnodizedBay {
+  background-color: #22262e;
+  border-top: 1px solid #3a414e;
+  border-left: 1px solid #111318;
+  border-right: 1px solid #111318;
+  border-bottom: 1px solid #111318;
+  border-radius: 0px;
+  padding: 8px;
+}
+
+/* Recessed Dark Well for Waveforms / Timelines / Meter Cavities */
+QFrame#RecessedWell {
+  background-color: #0b0d11;
+  border-top: 1px solid #050608;
+  border-left: 1px solid #050608;
+  border-right: 1px solid #2b313c;
+  border-bottom: 1px solid #2b313c;
+  border-radius: 4px;
+  padding: 6px;
+}
+
+/* Tabular Numeric Readouts */
+QLabel#TabularReadout {
+  font-family: "JetBrains Mono", "Cascadia Mono", "Consolas", monospace;
+  color: #e6ebf2;
+  background-color: #0b0d11;
+  border: 1px solid #181c23;
+  border-radius: 3px;
+  padding: 2px 6px;
+}
+
+/* Tactile Controls */
+QPushButton {
+  background-color: #292e38;
+  border: 1px solid #3a414e;
+  border-radius: 4px;
+  color: #e6ebf2;
+  padding: 4px 10px;
+  min-height: 24px;
+}
+
+QPushButton:hover {
+  background-color: #303642;
+}
+
+QPushButton:pressed {
+  background-color: #1c2028;
+}
+
+/* Segmented LED Meter inside Dark Unlit Housing */
+QProgressBar {
+  background-color: #0a0c0f;
+  border: 1px solid #040507;
+  border-radius: 3px;
+  text-align: center;
+  color: transparent;
+  padding: 2px;
+}
+
+QProgressBar::chunk {
+  background-color: #22c55e;
+  width: 6px;
+  margin: 1px;
+  border-radius: 1px;
+}
+
+QProgressBar#LedMeterAmber::chunk {
+  background-color: #f59e0b;
+}
+
+QProgressBar#LedMeterRuby::chunk {
+  background-color: #ef4444;
+}
+
+/* Thin 8px Dark Scrollbars */
+QScrollBar:vertical {
+  background-color: #0f1217;
+  width: 8px;
+  margin: 0px;
+  border: none;
+}
+
+QScrollBar::handle:vertical {
+  background-color: #2e3440;
+  min-height: 24px;
+  border-radius: 4px;
+}
+
+QScrollBar::handle:vertical:hover {
+  background-color: #404859;
+}
+
+QScrollBar:horizontal {
+  background-color: #0f1217;
+  height: 8px;
+  margin: 0px;
+  border: none;
+}
+
+QScrollBar::handle:horizontal {
+  background-color: #2e3440;
+  min-width: 24px;
+  border-radius: 4px;
+}
+
+QScrollBar::add-line,
+QScrollBar::sub-line {
+  width: 0px;
+  height: 0px;
+  border: none;
+}
+
+/* 3-Tier Dark Context Menu */
+QMenu {
+  background-color: #1a1e25;
+  border: 1px solid #3a414e;
+  border-radius: 6px;
+  padding: 4px;
+  color: #e6ebf2;
+}
+
+QMenu::item {
+  padding: 6px 24px 6px 10px;
+  border-radius: 4px;
+}
+
+QMenu::item:selected {
+  background-color: #2f3b52;
+  color: #ffffff;
+}
+
+QMenu::separator {
+  height: 1px;
+  background-color: #323844;
+  margin: 4px 6px;
+}

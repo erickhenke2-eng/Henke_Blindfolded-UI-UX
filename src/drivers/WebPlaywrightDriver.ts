@@ -54,6 +54,13 @@ export interface PostSessionContainer {
   readonly parentContainerIndex?: number;
   readonly gapPx?: number;
   readonly inFloatingLayerIndex?: number;
+  readonly borderRadiusPx?: number;
+  readonly boxShadowBlurPx?: number;
+  readonly borderTopWidthPx?: number;
+  readonly borderTopColor?: string;
+  readonly backgroundColor?: string;
+  readonly isDockedBay?: boolean;
+  readonly bayRole?: string;
 }
 
 export interface PostSessionClickable {
@@ -109,6 +116,32 @@ export interface PostSessionElementGeometry {
   readonly overflowY: string;
   readonly isClipped: boolean;
   readonly zIndex: string;
+  readonly borderRadiusPx?: number;
+  readonly boxShadowBlurPx?: number;
+  readonly fontVariantNumeric?: string;
+  readonly fontFamily?: string;
+  readonly backgroundColor?: string;
+  readonly borderTopWidthPx?: number;
+  readonly borderTopColor?: string;
+  readonly borderRightWidthPx?: number;
+  readonly borderBottomWidthPx?: number;
+  readonly borderLeftWidthPx?: number;
+  readonly dataRole?: string;
+  readonly id?: string;
+  readonly className?: string;
+}
+
+export interface PostSessionWorkstationMeta {
+  readonly hasTabularNums: boolean;
+  readonly numericElementCount: number;
+  readonly tabularNumericElementCount: number;
+  readonly hasCustomDarkScrollbar: boolean;
+  readonly detectedWideLightScrollbar: boolean;
+  readonly hasTopMasterBridge: boolean;
+  readonly hasBottomMasterBridge: boolean;
+  readonly topBridgeHeightPx: number;
+  readonly bottomBridgeHeightPx: number;
+  readonly hasCustomContextMenuHint: boolean;
 }
 
 export interface PostSessionGeometrySnapshot {
@@ -120,6 +153,7 @@ export interface PostSessionGeometrySnapshot {
   readonly clickables: readonly PostSessionClickable[];
   readonly textNodes: readonly PostSessionTextNode[];
   readonly floatingLayers: readonly PostSessionFloatingLayer[];
+  readonly workstationMeta?: PostSessionWorkstationMeta;
   readonly collectedAtIso: string;
 }
 
@@ -423,6 +457,7 @@ export class WebPlaywrightDriver implements BlindfoldDriver {
       readonly clickables: PostSessionClickable[];
       readonly textNodes: PostSessionTextNode[];
       readonly floatingLayers: PostSessionFloatingLayer[];
+      readonly workstationMeta: PostSessionWorkstationMeta;
     } => {
       const vw = window.innerWidth || document.documentElement.clientWidth || 0;
       const vh = window.innerHeight || document.documentElement.clientHeight || 0;
@@ -433,6 +468,57 @@ export class WebPlaywrightDriver implements BlindfoldDriver {
         width: Math.round(r.width * 100) / 100,
         height: Math.round(r.height * 100) / 100,
       });
+
+      const parseBorderRadiusPx = (
+        cs: CSSStyleDeclaration,
+        rect: DOMRect,
+      ): number => {
+        const minSide = Math.max(0, Math.min(rect.width, rect.height));
+        const corners = [
+          cs.borderTopLeftRadius,
+          cs.borderTopRightRadius,
+          cs.borderBottomRightRadius,
+          cs.borderBottomLeftRadius,
+        ];
+        let maxR = 0;
+        for (const raw of corners) {
+          if (!raw) continue;
+          const first = raw.trim().split(/\s+/)[0] ?? '';
+          if (first.endsWith('%')) {
+            const pct = Number.parseFloat(first);
+            if (Number.isFinite(pct)) {
+              maxR = Math.max(maxR, (pct / 100) * minSide);
+            }
+          } else {
+            const px = Number.parseFloat(first);
+            if (Number.isFinite(px)) {
+              maxR = Math.max(maxR, px);
+            }
+          }
+        }
+        return Math.round(maxR * 100) / 100;
+      };
+
+      const parseBoxShadowBlurPx = (raw: string): number => {
+        if (!raw || raw === 'none') {
+          return 0;
+        }
+        const stripped = raw
+          .replace(/(?:rgba?|hsla?|oklch|oklab|lab|lch|color)\([^)]*\)/gi, ' ')
+          .replace(/#[0-9a-f]{3,8}/gi, ' ');
+        const layers = stripped.split(',');
+        let maxBlur = 0;
+        for (const layer of layers) {
+          const lengths = layer.match(/-?(?:\d+\.?\d*|\.\d+)px/gi);
+          if (lengths && lengths.length >= 3) {
+            const blur = Number.parseFloat(lengths[2] ?? '0');
+            if (Number.isFinite(blur) && blur > maxBlur) {
+              maxBlur = blur;
+            }
+          }
+        }
+        return Math.round(maxBlur * 100) / 100;
+      };
 
       const isVisibleStyle = (cs: CSSStyleDeclaration, r: DOMRect): boolean => {
         if (r.width <= 0 || r.height <= 0) {
@@ -510,9 +596,11 @@ export class WebPlaywrightDriver implements BlindfoldDriver {
         return `${el.tagName.toLowerCase()} ${id} ${cls} ${role} ${dataChrome} ${dataFloating}`.toLowerCase();
       };
 
-      // 1. Legacy element list (kept for backwards compatibility)
+      // 1. Legacy element list + extended computed style telemetry
       const nodes = Array.from(
-        document.querySelectorAll('button,a,input,textarea,select,label,h1,h2,h3,p,div,span'),
+        document.querySelectorAll(
+          'button,a,input,textarea,select,label,h1,h2,h3,h4,h5,h6,p,div,span,header,footer,aside,nav,section,main',
+        ),
       );
       const elements: PostSessionElementGeometry[] = [];
       for (const el of nodes.slice(0, 500)) {
@@ -529,6 +617,17 @@ export class WebPlaywrightDriver implements BlindfoldDriver {
             (cs.overflowX === 'hidden' || cs.overflowX === 'clip')) ||
           (el.scrollHeight > el.clientHeight + 1 &&
             (cs.overflowY === 'hidden' || cs.overflowY === 'clip'));
+
+        const dataRole =
+          el.getAttribute('data-role') ||
+          el.getAttribute('data-ws-role') ||
+          el.getAttribute('data-bay') ||
+          el.getAttribute('role') ||
+          undefined;
+        const clsStr =
+          typeof el.className === 'string' && el.className.trim().length > 0
+            ? el.className.trim()
+            : undefined;
 
         elements.push({
           tag: el.tagName.toLowerCase(),
@@ -550,6 +649,19 @@ export class WebPlaywrightDriver implements BlindfoldDriver {
           overflowY: cs.overflowY,
           isClipped,
           zIndex: cs.zIndex,
+          borderRadiusPx: parseBorderRadiusPx(cs, rect),
+          boxShadowBlurPx: parseBoxShadowBlurPx(cs.boxShadow),
+          fontVariantNumeric: cs.fontVariantNumeric,
+          fontFamily: cs.fontFamily,
+          backgroundColor: cs.backgroundColor,
+          borderTopWidthPx: Number.parseFloat(cs.borderTopWidth) || 0,
+          borderTopColor: cs.borderTopColor,
+          borderRightWidthPx: Number.parseFloat(cs.borderRightWidth) || 0,
+          borderBottomWidthPx: Number.parseFloat(cs.borderBottomWidth) || 0,
+          borderLeftWidthPx: Number.parseFloat(cs.borderLeftWidth) || 0,
+          ...(dataRole ? { dataRole } : {}),
+          ...(el.id ? { id: el.id } : {}),
+          ...(clsStr ? { className: clsStr } : {}),
         });
       }
 
@@ -692,7 +804,7 @@ export class WebPlaywrightDriver implements BlindfoldDriver {
       const chromePanels: PostSessionChromePanel[] = [];
       const chromeCandidates = Array.from(
         document.querySelectorAll(
-          'header, nav, aside, footer, [role="banner"], [role="navigation"], [role="complementary"], [role="contentinfo"], [role="toolbar"], [data-chrome], .topbar, .navbar, .header, .sidebar, .left-rail, .right-rail, .inspector, .bottom-dock, .dock, .footer, .drawer, div, section',
+          'header, nav, aside, footer, [role="banner"], [role="navigation"], [role="complementary"], [role="contentinfo"], [role="toolbar"], [data-chrome], [data-ws-bridge], .topbar, .navbar, .header, .sidebar, .left-rail, .right-rail, .inspector, .bottom-dock, .dock, .footer, .drawer, .ws-top-bridge, .ws-bottom-bridge, div, section',
         ),
       );
 
@@ -715,7 +827,11 @@ export class WebPlaywrightDriver implements BlindfoldDriver {
 
         const tag = el.tagName.toLowerCase();
         const hint = getAttrHint(el);
-        const explicitRole = (el.getAttribute('data-chrome') ?? '').toLowerCase();
+        const explicitRole = (
+          el.getAttribute('data-chrome') ||
+          el.getAttribute('data-ws-bridge') ||
+          ''
+        ).toLowerCase();
         const isFixedOrSticky =
           cs.position === 'fixed' || cs.position === 'sticky';
         const isSemanticChrome =
@@ -724,7 +840,7 @@ export class WebPlaywrightDriver implements BlindfoldDriver {
           tag === 'aside' ||
           tag === 'footer' ||
           explicitRole.length > 0 ||
-          /\b(topbar|navbar|sidebar|inspector|bottom-dock|dock|drawer|rail|chrome)\b/.test(
+          /\b(topbar|navbar|sidebar|inspector|bottom-dock|dock|drawer|rail|chrome|ws-top-bridge|ws-bottom-bridge|top-bridge|bottom-bridge|master-bridge)\b/.test(
             hint,
           );
 
@@ -893,6 +1009,34 @@ export class WebPlaywrightDriver implements BlindfoldDriver {
             : undefined);
 
         const inFloatingLayerIndex = isInsideFloating(el);
+        const containerRadiusPx = parseBorderRadiusPx(cs, rect);
+        const containerShadowBlurPx = parseBoxShadowBlurPx(cs.boxShadow);
+        const containerBorderTopPx = Number.parseFloat(cs.borderTopWidth) || 0;
+        const bayRole =
+          el.getAttribute('data-bay') ||
+          el.getAttribute('data-ws-bay') ||
+          el.getAttribute('data-panel') ||
+          el.getAttribute('data-role') ||
+          undefined;
+        const explicitDockedBay =
+          el.hasAttribute('data-bay') ||
+          el.hasAttribute('data-ws-bay') ||
+          el.getAttribute('data-docked') === 'true' ||
+          /\b(ws-bay|docked-bay|dock-bay|bay|channel-strip|rack-bay|timeline-bay|browser-bay|inspector-bay|mixer-bay)\b/.test(
+            hint,
+          );
+        const isCenteredWebColumn =
+          rect.x > vw * 0.12 && vw - (rect.x + rect.width) > vw * 0.12;
+        const implicitDockedBay =
+          inFloatingLayerIndex === undefined &&
+          hasVisualBoundary &&
+          containerRadiusPx <= 8 &&
+          containerShadowBlurPx <= 12 &&
+          rect.width >= 60 &&
+          rect.height >= 40 &&
+          !isCenteredWebColumn;
+        const isDockedBay =
+          inFloatingLayerIndex === undefined && (explicitDockedBay || implicitDockedBay);
 
         containerElements.push(el);
         containers.push({
@@ -905,6 +1049,13 @@ export class WebPlaywrightDriver implements BlindfoldDriver {
           },
           childBoxes,
           hasVisualBoundary,
+          borderRadiusPx: containerRadiusPx,
+          boxShadowBlurPx: containerShadowBlurPx,
+          borderTopWidthPx: containerBorderTopPx,
+          borderTopColor: cs.borderTopColor,
+          backgroundColor: cs.backgroundColor,
+          isDockedBay,
+          ...(bayRole ? { bayRole } : {}),
           ...(groupId ? { groupId } : {}),
           ...(innerContentBox ? { innerContentBox } : {}),
           ...(parentContainerIndex !== undefined ? { parentContainerIndex } : {}),
@@ -979,13 +1130,22 @@ export class WebPlaywrightDriver implements BlindfoldDriver {
         });
       }
 
-      // 6. Visible textNodes
+      // 6. Visible textNodes + tabular-nums telemetry
       const textNodes: PostSessionTextNode[] = [];
       const textCandidates = Array.from(
         document.querySelectorAll(
-          'button, a, label, h1, h2, h3, h4, h5, h6, p, span, li, td, th, [role="tab"], [role="menuitem"], div',
+          'button, a, label, h1, h2, h3, h4, h5, h6, p, span, li, td, th, code, [role="tab"], [role="menuitem"], div',
         ),
       );
+
+      const monoFontRe =
+        /\b(mono|consolas|courier|fira\s*code|jetbrains|sf\s*mono|menlo|monaco|roboto\s*mono|ibm\s*plex\s*mono|cascadia|ui-monospace)\b/i;
+      const strictNumericRe =
+        /^\s*[+\-~]?[\d]+(?:[:.,/][\d]+)*(?:\s*(?:db|hz|khz|mhz|ms|s|bpm|%|lufs|px|fps|bar|beat))?\s*$/i;
+      let strictNumericCount = 0;
+      let strictTabularCount = 0;
+      let fallbackNumericCount = 0;
+      let fallbackTabularCount = 0;
 
       for (const el of textCandidates.slice(0, 400)) {
         const rect = el.getBoundingClientRect();
@@ -1010,6 +1170,29 @@ export class WebPlaywrightDriver implements BlindfoldDriver {
           continue;
         }
 
+        const isTabularStyle =
+          cs.fontVariantNumeric.includes('tabular-nums') ||
+          cs.fontFeatureSettings.includes('tnum') ||
+          monoFontRe.test(cs.fontFamily);
+        const clsStr = typeof el.className === 'string' ? el.className : '';
+        const isStrictNumeric =
+          strictNumericRe.test(text) ||
+          el.hasAttribute('data-numeric') ||
+          /\b(ws-tabular|tabular|timecode|meter-readout|bpm|readout)\b/i.test(
+            clsStr,
+          );
+        if (isStrictNumeric && /\d/.test(text)) {
+          strictNumericCount++;
+          if (isTabularStyle) {
+            strictTabularCount++;
+          }
+        } else if (text.length <= 32 && /\d/.test(text)) {
+          fallbackNumericCount++;
+          if (isTabularStyle) {
+            fallbackTabularCount++;
+          }
+        }
+
         const scrollW = el.scrollWidth;
         const clientW = el.clientWidth;
         const hasEllipsisOverflow =
@@ -1028,6 +1211,115 @@ export class WebPlaywrightDriver implements BlindfoldDriver {
         });
       }
 
+      const numericElementCount =
+        strictNumericCount > 0 ? strictNumericCount : fallbackNumericCount;
+      const tabularNumericElementCount =
+        strictNumericCount > 0 ? strictTabularCount : fallbackTabularCount;
+      const hasTabularNums =
+        numericElementCount > 0 &&
+        tabularNumericElementCount >= Math.ceil(numericElementCount * 0.8);
+
+      // 7. Scrollbar & Master Bridge workstation metadata
+      let hasCustomDarkScrollbarCss = false;
+      let hasWideLightScrollbarCss = false;
+      const isDarkColorStr = (raw: string): boolean => {
+        const c = parseRgbString(raw);
+        if (!c || c.a <= 0.05) return false;
+        const lum = (0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b) / 255;
+        return lum <= 0.25;
+      };
+      const isLightColorStr = (raw: string): boolean => {
+        const c = parseRgbString(raw);
+        if (!c || c.a <= 0.05) return false;
+        const lum = (0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b) / 255;
+        return lum >= 0.45;
+      };
+
+      for (const sheet of Array.from(document.styleSheets)) {
+        let rules: CSSRuleList;
+        try {
+          rules = sheet.cssRules;
+        } catch {
+          continue;
+        }
+        for (const rule of Array.from(rules)) {
+          if (!(rule instanceof CSSStyleRule)) continue;
+          const sel = rule.selectorText || '';
+          if (!sel.includes('scrollbar')) continue;
+          const wVal = Number.parseFloat(rule.style.width || '');
+          const hVal = Number.parseFloat(rule.style.height || '');
+          const bg = rule.style.backgroundColor || rule.style.background || '';
+          if ((Number.isFinite(wVal) && wVal <= 10) || (Number.isFinite(hVal) && hVal <= 10)) {
+            hasCustomDarkScrollbarCss = true;
+          }
+          if ((Number.isFinite(wVal) && wVal > 12) || (Number.isFinite(hVal) && hVal > 12)) {
+            if (!bg || !isDarkColorStr(bg)) {
+              hasWideLightScrollbarCss = true;
+            }
+          }
+          if (bg && isDarkColorStr(bg)) {
+            hasCustomDarkScrollbarCss = true;
+          }
+          if (bg && isLightColorStr(bg) && (sel.includes('track') || sel.includes('scrollbar'))) {
+            hasWideLightScrollbarCss = true;
+          }
+        }
+      }
+
+      let detectedWideLightScrollbar = hasWideLightScrollbarCss;
+      let hasCustomDarkScrollbar = hasCustomDarkScrollbarCss;
+      const scrollCandidates = [
+        document.documentElement,
+        document.body,
+        ...Array.from(document.querySelectorAll('div, section, aside, main, ul')).slice(0, 120),
+      ].filter((el): el is HTMLElement => el instanceof HTMLElement);
+
+      for (const el of scrollCandidates) {
+        const cs = window.getComputedStyle(el);
+        const overflowY = cs.overflowY;
+        const overflowX = cs.overflowX;
+        const canScrollY =
+          (overflowY === 'scroll' || overflowY === 'auto') &&
+          (overflowY === 'scroll' || el.scrollHeight > el.clientHeight + 1);
+        const canScrollX =
+          (overflowX === 'scroll' || overflowX === 'auto') &&
+          (overflowX === 'scroll' || el.scrollWidth > el.clientWidth + 1);
+        if (!canScrollY && !canScrollX) continue;
+
+        const bL = Number.parseFloat(cs.borderLeftWidth) || 0;
+        const bR = Number.parseFloat(cs.borderRightWidth) || 0;
+        const bT = Number.parseFloat(cs.borderTopWidth) || 0;
+        const bB = Number.parseFloat(cs.borderBottomWidth) || 0;
+        const gutterW = canScrollY ? el.offsetWidth - el.clientWidth - bL - bR : 0;
+        const gutterH = canScrollX ? el.offsetHeight - el.clientHeight - bT - bB : 0;
+        const maxGutter = Math.max(gutterW, gutterH);
+
+        if (cs.scrollbarWidth === 'thin') {
+          hasCustomDarkScrollbar = true;
+        }
+        if (maxGutter > 12 && !hasCustomDarkScrollbarCss && cs.scrollbarWidth !== 'thin') {
+          detectedWideLightScrollbar = true;
+        } else if (maxGutter > 0 && maxGutter <= 10 && hasCustomDarkScrollbarCss) {
+          hasCustomDarkScrollbar = true;
+        }
+      }
+
+      let topBridgeHeightPx = 0;
+      let bottomBridgeHeightPx = 0;
+      for (const p of chromePanels) {
+        if (p.role === 'top' && p.box.width >= vw * 0.85 && p.box.height >= 24 && p.box.height <= 68) {
+          topBridgeHeightPx = Math.max(topBridgeHeightPx, Math.round(p.box.height * 100) / 100);
+        }
+        if (p.role === 'bottom' && p.box.width >= vw * 0.85 && p.box.height >= 20 && p.box.height <= 56) {
+          bottomBridgeHeightPx = Math.max(bottomBridgeHeightPx, Math.round(p.box.height * 100) / 100);
+        }
+      }
+      const hasTopMasterBridge = topBridgeHeightPx > 0;
+      const hasBottomMasterBridge = bottomBridgeHeightPx > 0;
+      const hasCustomContextMenuHint =
+        document.querySelector('[data-context-menu], .ws-context-menu, .context-menu, [role="menu"]') !== null ||
+        document.body?.hasAttribute('oncontextmenu') === true;
+
       return {
         elements,
         chromePanels,
@@ -1035,6 +1327,18 @@ export class WebPlaywrightDriver implements BlindfoldDriver {
         clickables,
         textNodes,
         floatingLayers,
+        workstationMeta: {
+          hasTabularNums,
+          numericElementCount,
+          tabularNumericElementCount,
+          hasCustomDarkScrollbar,
+          detectedWideLightScrollbar,
+          hasTopMasterBridge,
+          hasBottomMasterBridge,
+          topBridgeHeightPx,
+          bottomBridgeHeightPx,
+          hasCustomContextMenuHint,
+        },
       };
     });
 
@@ -1047,6 +1351,7 @@ export class WebPlaywrightDriver implements BlindfoldDriver {
       clickables: extracted.clickables,
       textNodes: extracted.textNodes,
       floatingLayers: extracted.floatingLayers,
+      workstationMeta: extracted.workstationMeta,
       collectedAtIso: new Date().toISOString(),
     };
   }

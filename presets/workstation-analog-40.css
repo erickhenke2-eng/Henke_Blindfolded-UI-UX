@@ -1,0 +1,431 @@
+/*!
+ * Workstation Analog 40 Preset — CSS Kit (Electron / Tauri / PyWebView / Web)
+ * Copyright (c) 2026 Contributors
+ * Licensed under the MIT License.
+ */
+
+:root {
+  /* Core 40% Analog Dark Workstation Surfaces */
+  --ws-chassis: #0f1115;
+  --ws-plate: #22262e;
+  --ws-plate-elevated: #292e38;
+  --ws-plate-hover: #303642;
+  --ws-well: #0b0d11;
+  --ws-well-inner: #07090c;
+
+  /* Crisp 1px Specular Bevel & Docked Bay Dividers */
+  --ws-bevel-top: #3a414e;
+  --ws-bevel-subtle: rgba(255, 255, 255, 0.08);
+  --ws-divider: #111318;
+  --ws-divider-crisp: #323844;
+
+  /* Ink & Typography */
+  --ws-text-primary: #e6ebf2;
+  --ws-text-secondary: #9aa5b5;
+  --ws-text-muted: #697485;
+  --ws-font-ui: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --ws-font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
+
+  /* Pro Tools / FL Studio Telemetry LED Palette (1%-5% Pixel Budget) */
+  --ws-led-housing: #0a0c0f;
+  --ws-led-unlit: #181c23;
+  --ws-led-green: #22c55e;
+  --ws-led-amber: #f59e0b;
+  --ws-led-ruby: #ef4444;
+  --ws-led-cyan: #06b6d4;
+
+  /* Scrollbar Tokens (6px Dark Track) */
+  --ws-scrollbar-track: #0f1217;
+  --ws-scrollbar-thumb: #2e3440;
+  --ws-scrollbar-thumb-hover: #404859;
+
+  /* Elevated Overlay Tokens (3-Tier Context Menu / Cherry-Pick / Coachmark) */
+  --ws-overlay-bg: rgba(26, 30, 37, 0.96);
+  --ws-overlay-border: #3a414e;
+  --ws-overlay-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  --ws-accent-tactile: #3b82f6;
+}
+
+/* Base Shell & Thin Dark Scrollbars */
+.ws-workstation-shell {
+  display: grid;
+  grid-template-rows: 44px 1fr 28px;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--ws-chassis);
+  color: var(--ws-text-primary);
+  font-family: var(--ws-font-ui);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.ws-workstation-shell * {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ws-scrollbar-thumb) var(--ws-scrollbar-track);
+}
+
+.ws-workstation-shell *::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.ws-workstation-shell *::-webkit-scrollbar-track {
+  background-color: var(--ws-scrollbar-track);
+}
+
+.ws-workstation-shell *::-webkit-scrollbar-thumb {
+  background-color: var(--ws-scrollbar-thumb);
+  border-radius: 3px;
+}
+
+.ws-workstation-shell *::-webkit-scrollbar-thumb:hover {
+  background-color: var(--ws-scrollbar-thumb-hover);
+}
+
+/* Persistent Top & Bottom Master Telemetry Bridges */
+.ws-top-bridge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  width: 100%;
+  padding: 0 12px;
+  gap: 12px;
+  background-color: var(--ws-plate-elevated);
+  border-top: 1px solid var(--ws-bevel-top);
+  border-bottom: 1px solid var(--ws-divider);
+}
+
+.ws-bottom-bridge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  width: 100%;
+  padding: 0 12px;
+  gap: 12px;
+  background-color: var(--ws-plate);
+  border-top: 1px solid var(--ws-bevel-top);
+  color: var(--ws-text-secondary);
+  font-size: 11px;
+}
+
+/* Edge-to-Edge Docked Bay Partitioning (>= 90% inter-bridge occupancy) */
+.ws-workspace {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--ws-chassis);
+}
+
+.ws-bay,
+.ws-anodized-plate {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 8px;
+  gap: 8px;
+  background-color: var(--ws-plate);
+  border-top: 1px solid var(--ws-bevel-top);
+  border-radius: 0;
+  overflow: auto;
+}
+
+.ws-bay + .ws-bay {
+  border-left: 1px solid var(--ws-divider);
+}
+
+.ws-bay--left {
+  width: 240px;
+  flex: 0 0 auto;
+}
+
+.ws-bay--main {
+  flex: 1 1 auto;
+}
+
+.ws-bay--right {
+  width: 260px;
+  flex: 0 0 auto;
+}
+
+.ws-bay-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ws-text-secondary);
+  border-bottom: 1px solid var(--ws-divider);
+}
+
+/* Crisp 1px Docked Bay Dividers */
+.ws-divider-v {
+  width: 1px;
+  align-self: stretch;
+  background-color: var(--ws-divider-crisp);
+  flex: 0 0 1px;
+}
+
+.ws-divider-h {
+  height: 1px;
+  width: 100%;
+  background-color: var(--ws-divider-crisp);
+  flex: 0 0 1px;
+}
+
+/* Recessed Dark Wells (Timelines, Waveforms, Piano Rolls, Meter Cavities) */
+.ws-well,
+.ws-recessed-well {
+  background-color: var(--ws-well);
+  border: 1px solid var(--ws-well-inner);
+  border-bottom-color: var(--ws-bevel-subtle);
+  border-radius: 4px;
+  padding: 8px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.65);
+}
+
+/* Tabular Numeric Readouts */
+.ws-tabular {
+  font-family: var(--ws-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: 0.02em;
+}
+
+/* Tactile Buttons (Explicit property transitions only, no layout animation) */
+.ws-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 4px;
+  border: 1px solid var(--ws-bevel-top);
+  background-color: var(--ws-plate-elevated);
+  color: var(--ws-text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out, transform 90ms ease-out;
+}
+
+.ws-btn:hover {
+  background-color: var(--ws-plate-hover);
+}
+
+.ws-btn:active {
+  transform: scale(0.98);
+}
+
+.ws-btn--primary {
+  background-color: #243652;
+  border-color: var(--ws-accent-tactile);
+}
+
+/* Pro Tools / FL Studio Segmented LED Ladder inside Dark Unlit Housing */
+.ws-led-housing {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  padding: 4px;
+  background-color: var(--ws-led-housing);
+  border: 1px solid #040507;
+  border-radius: 3px;
+}
+
+.ws-led-housing--horizontal {
+  flex-direction: row;
+  align-items: center;
+}
+
+.ws-led-seg {
+  width: 12px;
+  height: 4px;
+  border-radius: 1px;
+  background-color: var(--ws-led-unlit);
+}
+
+.ws-led-seg--unlit {
+  background-color: var(--ws-led-unlit);
+}
+
+.ws-led-seg--green {
+  background-color: var(--ws-led-green);
+}
+
+.ws-led-seg--amber {
+  background-color: var(--ws-led-amber);
+}
+
+.ws-led-seg--ruby {
+  background-color: var(--ws-led-ruby);
+}
+
+.ws-led-seg--cyan {
+  background-color: var(--ws-led-cyan);
+}
+
+.ws-led-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--ws-led-unlit);
+}
+
+.ws-led-dot--active {
+  background-color: var(--ws-led-green);
+}
+
+/* 3-Tier Context Menu */
+.ws-context-menu {
+  position: fixed;
+  min-width: 220px;
+  max-width: 300px;
+  padding: 4px;
+  background-color: var(--ws-overlay-bg);
+  border: 1px solid var(--ws-overlay-border);
+  border-radius: 6px;
+  box-shadow: var(--ws-overlay-shadow);
+  z-index: 900;
+  animation: ws-popover-enter 140ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.ws-context-tier {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 0;
+}
+
+.ws-context-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  color: var(--ws-text-primary);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 100ms ease-out;
+}
+
+.ws-context-item:hover {
+  background-color: #2f3b52;
+}
+
+.ws-context-shortcut {
+  font-family: var(--ws-font-mono);
+  font-size: 11px;
+  color: var(--ws-text-muted);
+}
+
+.ws-context-separator {
+  height: 1px;
+  margin: 4px 6px;
+  background-color: var(--ws-divider-crisp);
+}
+
+/* Apple Cherry-Pick Decision Sheet */
+.ws-cherry-pick-sheet {
+  position: fixed;
+  max-width: 440px;
+  padding: 16px;
+  background-color: var(--ws-overlay-bg);
+  border: 1px solid var(--ws-overlay-border);
+  border-radius: 10px;
+  box-shadow: var(--ws-overlay-shadow);
+  z-index: 920;
+  animation: ws-popover-enter 160ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.ws-cherry-pick-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  margin-top: 8px;
+  background-color: var(--ws-well);
+  border: 1px solid var(--ws-divider-crisp);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 120ms ease-out, background-color 120ms ease-out;
+}
+
+.ws-cherry-pick-option:hover {
+  border-color: var(--ws-accent-tactile);
+  background-color: #141923;
+}
+
+.ws-cherry-pick-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* Ghost Coachmark Spotlight */
+.ws-ghost-coachmark {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 950;
+}
+
+.ws-coachmark-spotlight {
+  position: fixed;
+  border-radius: 6px;
+  border: 1px solid var(--ws-led-cyan);
+  box-shadow: 0 0 0 9999px rgba(7, 9, 12, 0.52);
+}
+
+.ws-coachmark-card {
+  position: fixed;
+  max-width: 300px;
+  padding: 12px;
+  pointer-events: auto;
+  background-color: var(--ws-overlay-bg);
+  border: 1px solid var(--ws-bevel-top);
+  border-radius: 8px;
+  box-shadow: var(--ws-overlay-shadow);
+  animation: ws-popover-enter 160ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes ws-popover-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-context-menu,
+  .ws-cherry-pick-sheet,
+  .ws-coachmark-card {
+    animation: none;
+  }
+
+  .ws-btn,
+  .ws-context-item,
+  .ws-cherry-pick-option {
+    transition-duration: 0.001ms;
+  }
+}
