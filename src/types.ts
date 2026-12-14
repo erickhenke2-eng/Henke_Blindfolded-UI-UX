@@ -8,7 +8,8 @@ export type BlindfoldErrorCode =
   | 'ERR_CDP_FORBIDDEN_DOMAIN'
   | 'ERR_DRIVER_ERROR'
   | 'ERR_INVALID_IMAGE'
-  | 'ERR_SESSION_INVALID';
+  | 'ERR_SESSION_INVALID'
+  | 'ERR_SQUINT_REQUIRED_FIRST';
 
 export class BlindfoldError extends Error {
   public readonly code: BlindfoldErrorCode;
