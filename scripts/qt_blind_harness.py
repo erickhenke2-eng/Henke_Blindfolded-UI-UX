@@ -113,6 +113,20 @@ def _resolve_factory(module: Any, factory_name: Optional[str]) -> Optional[Calla
     return None
 
 
+def _resolve_flick_delta(direction: str, distance_px: float) -> Tuple[float, float]:
+    d = float(distance_px) if float(distance_px) > 0 else 24.0
+    norm = direction.strip().lower()
+    if norm == "up":
+        return 0.0, -d
+    if norm == "right":
+        return d, 0.0
+    if norm == "down":
+        return 0.0, d
+    if norm == "left":
+        return -d, 0.0
+    raise ValueError(f"Invalid flick direction: {direction!r}")
+
+
 # ---------------------------------------------------------------------------
 # Qt Backend (PySide6 / PyQt6)
 # ---------------------------------------------------------------------------
@@ -263,6 +277,97 @@ class QtBackend:
 
     def double_click(self, params: Dict[str, Any]) -> Dict[str, Any]:
         return self.click({**params, "clickCount": 2})
+
+    def right_click(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        x = float(params["x"])
+        y = float(params["y"])
+        delay_ms = max(0, int(params.get("delayMs", 12)))
+        target, local_pt = self._resolve_child(x, y)
+        global_pt = self.QtCore.QPointF(x, y)
+        et = self.QtCore.QEvent.Type
+        rb = self.QtCore.Qt.MouseButton.RightButton
+        nb = self.QtCore.Qt.MouseButton.NoButton
+
+        self._send_mouse(et.MouseMove, target, local_pt, global_pt, nb, nb)
+        self._send_mouse(et.MouseButtonPress, target, local_pt, global_pt, rb, rb)
+        if delay_ms > 0:
+            time.sleep(min(0.05, delay_ms / 1000.0))
+        ctx_ev = self.QtGui.QContextMenuEvent(
+            self.QtGui.QContextMenuEvent.Reason.Mouse,
+            local_pt.toPoint(),
+            global_pt.toPoint(),
+        )
+        self.app.sendEvent(target, ctx_ev)
+        self._send_mouse(et.MouseButtonRelease, target, local_pt, global_pt, rb, nb)
+        target.setFocus()
+        self.focus_widget = target
+        self.app.processEvents()
+        return {"ok": True}
+
+    def flick_right(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        fx, fy = float(params["x"]), float(params["y"])
+        direction = str(params["direction"])
+        distance_px = float(params.get("distancePx", 24))
+        duration_ms = min(180, max(20, int(params.get("durationMs", 120))))
+        dx, dy = _resolve_flick_delta(direction, distance_px)
+        tx, ty = fx + dx, fy + dy
+        steps = 4
+        step_sleep = min(0.04, (duration_ms / float(steps)) / 1000.0)
+        target, local_start = self._resolve_child(fx, fy)
+        et = self.QtCore.QEvent.Type
+        rb = self.QtCore.Qt.MouseButton.RightButton
+        nb = self.QtCore.Qt.MouseButton.NoButton
+
+        self._send_mouse(et.MouseMove, target, local_start, self.QtCore.QPointF(fx, fy), nb, nb)
+        self._send_mouse(et.MouseButtonPress, target, local_start, self.QtCore.QPointF(fx, fy), rb, rb)
+        try:
+            for i in range(1, steps + 1):
+                t = i / float(steps)
+                cx = fx + dx * t
+                cy = fy + dy * t
+                mapped = target.mapFrom(self.root_widget, self.QtCore.QPoint(int(round(cx)), int(round(cy))))
+                self._send_mouse(
+                    et.MouseMove,
+                    target,
+                    self.QtCore.QPointF(float(mapped.x()), float(mapped.y())),
+                    self.QtCore.QPointF(cx, cy),
+                    nb,
+                    rb,
+                )
+                if i < steps:
+                    time.sleep(step_sleep)
+        finally:
+            mapped_end = target.mapFrom(self.root_widget, self.QtCore.QPoint(int(round(tx)), int(round(ty))))
+            self._send_mouse(
+                et.MouseButtonRelease,
+                target,
+                self.QtCore.QPointF(float(mapped_end.x()), float(mapped_end.y())),
+                self.QtCore.QPointF(tx, ty),
+                rb,
+                nb,
+            )
+            self.app.processEvents()
+        return {"ok": True}
+
+    def hold_ab(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        x, y = float(params["x"]), float(params["y"])
+        duration_ms = max(10, int(params.get("durationMs", 250)))
+        target, local_pt = self._resolve_child(x, y)
+        global_pt = self.QtCore.QPointF(x, y)
+        et = self.QtCore.QEvent.Type
+        lb = self.QtCore.Qt.MouseButton.LeftButton
+        nb = self.QtCore.Qt.MouseButton.NoButton
+
+        self._send_mouse(et.MouseMove, target, local_pt, global_pt, nb, nb)
+        self._send_mouse(et.MouseButtonPress, target, local_pt, global_pt, lb, lb)
+        try:
+            self.app.processEvents()
+            time.sleep(duration_ms / 1000.0)
+            self.app.processEvents()
+            return self.capture()
+        finally:
+            self._send_mouse(et.MouseButtonRelease, target, local_pt, global_pt, lb, nb)
+            self.app.processEvents()
 
     def drag(self, params: Dict[str, Any]) -> Dict[str, Any]:
         fx, fy = float(params["fromX"]), float(params["fromY"])
@@ -573,6 +678,93 @@ class TkinterBackend:
     def double_click(self, params: Dict[str, Any]) -> Dict[str, Any]:
         return self.click({**params, "clickCount": 2})
 
+    def right_click(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        assert self.root is not None
+        x = float(params["x"])
+        y = float(params["y"])
+        delay_ms = max(0, int(params.get("delayMs", 12)))
+        widget, lx, ly = self._resolve_widget_at(x, y)
+        try:
+            widget.focus_set()
+        except Exception:
+            pass
+        self.last_focused_widget = widget
+        widget.event_generate("<Enter>", x=lx, y=ly)
+        widget.event_generate("<Motion>", x=lx, y=ly)
+        self._event_time_ms += 1500
+        t_press = self._event_time_ms
+        widget.event_generate("<ButtonPress-3>", button=3, x=lx, y=ly, time=t_press)
+        if delay_ms > 0:
+            time.sleep(min(0.05, delay_ms / 1000.0))
+        t_release = t_press + max(10, delay_ms)
+        widget.event_generate("<ButtonRelease-3>", button=3, x=lx, y=ly, time=t_release)
+        self._event_time_ms = t_release + 40
+        self.root.update_idletasks()
+        self.root.update()
+        return {"ok": True}
+
+    def flick_right(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        assert self.root is not None
+        fx, fy = float(params["x"]), float(params["y"])
+        direction = str(params["direction"])
+        distance_px = float(params.get("distancePx", 24))
+        duration_ms = min(180, max(20, int(params.get("durationMs", 120))))
+        dx, dy = _resolve_flick_delta(direction, distance_px)
+        tx, ty = fx + dx, fy + dy
+        steps = 4
+        step_sleep = min(0.035, (duration_ms / float(steps)) / 1000.0)
+
+        widget, sx, sy = self._resolve_widget_at(fx, fy)
+        widget.event_generate("<Enter>", x=sx, y=sy)
+        self._event_time_ms += 1500
+        widget.event_generate("<ButtonPress-3>", button=3, x=sx, y=sy, time=self._event_time_ms)
+        try:
+            for i in range(1, steps + 1):
+                t = i / float(steps)
+                cx = fx + dx * t
+                cy = fy + dy * t
+                lx = int(self.root.winfo_rootx() + round(cx) - widget.winfo_rootx())
+                ly = int(self.root.winfo_rooty() + round(cy) - widget.winfo_rooty())
+                widget.event_generate("<B3-Motion>", x=lx, y=ly, time=self._event_time_ms + i * 10)
+                if i < steps:
+                    time.sleep(step_sleep)
+        finally:
+            ex = int(self.root.winfo_rootx() + round(tx) - widget.winfo_rootx())
+            ey = int(self.root.winfo_rooty() + round(ty) - widget.winfo_rooty())
+            self._event_time_ms += steps * 10 + 10
+            widget.event_generate("<ButtonRelease-3>", button=3, x=ex, y=ey, time=self._event_time_ms)
+            self.root.update_idletasks()
+            self.root.update()
+        return {"ok": True}
+
+    def hold_ab(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        assert self.root is not None
+        x = float(params["x"])
+        y = float(params["y"])
+        duration_ms = max(10, int(params.get("durationMs", 250)))
+        widget, lx, ly = self._resolve_widget_at(x, y)
+        try:
+            widget.focus_set()
+        except Exception:
+            pass
+        self.last_focused_widget = widget
+        widget.event_generate("<Enter>", x=lx, y=ly)
+        widget.event_generate("<Motion>", x=lx, y=ly)
+        self._event_time_ms += 1500
+        widget.event_generate("<ButtonPress-1>", button=1, x=lx, y=ly, time=self._event_time_ms)
+        try:
+            self.root.update_idletasks()
+            self.root.update()
+            time.sleep(duration_ms / 1000.0)
+            self.root.update_idletasks()
+            self.root.update()
+            return self.capture()
+        finally:
+            self._event_time_ms += max(10, duration_ms)
+            widget.event_generate("<ButtonRelease-1>", button=1, x=lx, y=ly, time=self._event_time_ms)
+            self.root.update_idletasks()
+            self.root.update()
+
     def drag(self, params: Dict[str, Any]) -> Dict[str, Any]:
         assert self.root is not None
         fx, fy = float(params["fromX"]), float(params["fromY"])
@@ -786,6 +978,12 @@ def run_server() -> int:
                 res = backend.click(params)
             elif cmd == "double_click":
                 res = backend.double_click(params)
+            elif cmd == "right_click":
+                res = backend.right_click(params)
+            elif cmd == "flick_right":
+                res = backend.flick_right(params)
+            elif cmd == "hold_ab":
+                res = backend.hold_ab(params)
             elif cmd == "drag":
                 res = backend.drag(params)
             elif cmd == "type":

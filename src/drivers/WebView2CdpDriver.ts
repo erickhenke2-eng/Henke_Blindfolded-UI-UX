@@ -8,12 +8,14 @@ import WebSocket from 'ws';
 import { BlindfoldError } from '../types.js';
 import {
   decodePngToRgba,
+  resolveFlickVector,
   resolveViewportSpec,
   type BlindfoldDriver,
   type CapturedFrame,
   type ClickOptions,
   type DriverAttachOptions,
   type DriverLaunchOptions,
+  type FlickDirection,
   type KeyModifier,
   type MouseButton,
   type ResolvedViewport,
@@ -522,6 +524,133 @@ export class WebView2CdpDriver implements BlindfoldDriver {
 
   public async dispatchDoubleClick(x: number, y: number): Promise<void> {
     await this.dispatchClick(x, y, { button: 'left', clickCount: 2, delayMs: 12 });
+  }
+
+  public async dispatchRightClick(
+    x: number,
+    y: number,
+    delayMs = 15,
+  ): Promise<void> {
+    await this.sendCdpCommand('Input.dispatchMouseEvent', {
+      type: 'mouseMoved',
+      x,
+      y,
+      button: 'none',
+      buttons: 0,
+    });
+    await this.sendCdpCommand('Input.dispatchMouseEvent', {
+      type: 'mousePressed',
+      x,
+      y,
+      button: 'right',
+      buttons: 2,
+      clickCount: 1,
+    });
+    if (delayMs > 0) {
+      await new Promise((r) => setTimeout(r, delayMs));
+    }
+    await this.sendCdpCommand('Input.dispatchMouseEvent', {
+      type: 'mouseReleased',
+      x,
+      y,
+      button: 'right',
+      buttons: 0,
+      clickCount: 1,
+    });
+  }
+
+  public async dispatchFlickRight(
+    x: number,
+    y: number,
+    direction: FlickDirection,
+    distancePx = 24,
+    durationMs = 120,
+  ): Promise<void> {
+    const { dx, dy, clampedDurationMs } = resolveFlickVector(
+      direction,
+      distancePx,
+      durationMs,
+    );
+    const steps = 4;
+    const stepDelayMs = Math.max(4, Math.floor(clampedDurationMs / steps));
+    const tx = x + dx;
+    const ty = y + dy;
+
+    await this.sendCdpCommand('Input.dispatchMouseEvent', {
+      type: 'mouseMoved',
+      x,
+      y,
+      button: 'none',
+      buttons: 0,
+    });
+    await this.sendCdpCommand('Input.dispatchMouseEvent', {
+      type: 'mousePressed',
+      x,
+      y,
+      button: 'right',
+      buttons: 2,
+      clickCount: 1,
+    });
+    try {
+      for (let i = 1; i <= steps; i++) {
+        const t = i / steps;
+        await this.sendCdpCommand('Input.dispatchMouseEvent', {
+          type: 'mouseMoved',
+          x: x + dx * t,
+          y: y + dy * t,
+          button: 'right',
+          buttons: 2,
+        });
+        if (i < steps) {
+          await new Promise((r) => setTimeout(r, stepDelayMs));
+        }
+      }
+    } finally {
+      await this.sendCdpCommand('Input.dispatchMouseEvent', {
+        type: 'mouseReleased',
+        x: tx,
+        y: ty,
+        button: 'right',
+        buttons: 0,
+        clickCount: 1,
+      });
+    }
+  }
+
+  public async dispatchHoldAb(
+    x: number,
+    y: number,
+    durationMs = 250,
+  ): Promise<CapturedFrame> {
+    const holdMs = Math.max(10, Math.round(durationMs));
+    await this.sendCdpCommand('Input.dispatchMouseEvent', {
+      type: 'mouseMoved',
+      x,
+      y,
+      button: 'none',
+      buttons: 0,
+    });
+    await this.sendCdpCommand('Input.dispatchMouseEvent', {
+      type: 'mousePressed',
+      x,
+      y,
+      button: 'left',
+      buttons: 1,
+      clickCount: 1,
+    });
+    try {
+      await new Promise((r) => setTimeout(r, holdMs));
+      return await this.captureRgbaFrame();
+    } finally {
+      await this.sendCdpCommand('Input.dispatchMouseEvent', {
+        type: 'mouseReleased',
+        x,
+        y,
+        button: 'left',
+        buttons: 0,
+        clickCount: 1,
+      });
+    }
   }
 
   public async dispatchDrag(

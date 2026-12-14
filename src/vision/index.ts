@@ -116,3 +116,22 @@ export {
   type AnalogDigitalCraftViolationCode,
   type AnalogDigitalCraftViolationSeverity,
 } from './AnalogDigitalCraftAuditor.js';
+
+export {
+  auditLiveTactilePopupsWithDriver,
+  auditTactileContextAndPopups,
+  type AiSheetAuditProbe,
+  type AutoRescueAuditProbe,
+  type CoDirectorEvaluationInput,
+  type CoDirectorRiskDomain,
+  type CoachmarkAuditProbe,
+  type ContextMenuAuditProbe,
+  type DecisionPopupAuditProbe,
+  type LiveTactilePopupDriverInput,
+  type TactileAuditRuleId,
+  type TactileContextPopupAuditInput,
+  type TactileContextPopupAuditReport,
+  type TactilePopupViolation,
+  type TactilePopupViolationCode,
+  type TactilePopupViolationSeverity,
+} from './TactileContextAndPopupAuditor.js';

@@ -3,12 +3,14 @@ import readline from 'node:readline';
 import { BlindfoldError } from '../types.js';
 import {
   decodePngToRgba,
+  resolveFlickVector,
   resolveViewportSpec,
   type BlindfoldDriver,
   type CapturedFrame,
   type ClickOptions,
   type DriverAttachOptions,
   type DriverLaunchOptions,
+  type FlickDirection,
   type KeyModifier,
   type ResolvedViewport,
   type ViewportSpec,
@@ -259,6 +261,56 @@ export class PythonQtOffscreenDriver implements BlindfoldDriver {
   public async dispatchDoubleClick(x: number, y: number): Promise<void> {
     this.requireLaunched();
     await this.call('double_click', { x, y });
+  }
+
+  public async dispatchRightClick(
+    x: number,
+    y: number,
+    delayMs = 12,
+  ): Promise<void> {
+    this.requireLaunched();
+    await this.call('right_click', { x, y, delayMs });
+  }
+
+  public async dispatchFlickRight(
+    x: number,
+    y: number,
+    direction: FlickDirection,
+    distancePx = 24,
+    durationMs = 120,
+  ): Promise<void> {
+    this.requireLaunched();
+    const { clampedDurationMs } = resolveFlickVector(
+      direction,
+      distancePx,
+      durationMs,
+    );
+    await this.call('flick_right', {
+      x,
+      y,
+      direction,
+      distancePx,
+      durationMs: clampedDurationMs,
+    });
+  }
+
+  public async dispatchHoldAb(
+    x: number,
+    y: number,
+    durationMs = 250,
+  ): Promise<CapturedFrame> {
+    this.requireLaunched();
+    const holdMs = Math.max(10, Math.round(durationMs));
+    const res = await this.call<HarnessCaptureResult>(
+      'hold_ab',
+      { x, y, durationMs: holdMs },
+      Math.max(15000, holdMs + 10000),
+    );
+    const pngBuffer = Buffer.from(res.pngBase64, 'base64');
+    return decodePngToRgba(pngBuffer, {
+      scaleFactor: res.scaleFactor,
+      dpiScalePercent: res.dpiScalePercent,
+    });
   }
 
   public async dispatchDrag(

@@ -9,12 +9,14 @@ import {
 import { BlindfoldError } from '../types.js';
 import {
   decodePngToRgba,
+  resolveFlickVector,
   resolveViewportSpec,
   type BlindfoldDriver,
   type CapturedFrame,
   type ClickOptions,
   type DriverAttachOptions,
   type DriverLaunchOptions,
+  type FlickDirection,
   type KeyModifier,
   type ResolvedViewport,
   type ViewportSpec,
@@ -144,6 +146,51 @@ export interface PostSessionWorkstationMeta {
   readonly hasCustomContextMenuHint: boolean;
 }
 
+export interface PostSessionContextMenuLayer {
+  readonly box: GeometryBox;
+  readonly edgeMarginPx: number;
+  readonly quickActionCount: number;
+  readonly sliderCount: number;
+  readonly smartActionCount: number;
+  readonly hasCoachmarkTrigger: boolean;
+  readonly itemLabels: readonly string[];
+}
+
+export interface PostSessionCoachmarkSpotlight {
+  readonly box: GeometryBox;
+  readonly hasCutout: boolean;
+  readonly hasTargetAnchor: boolean;
+  readonly targetAnchorBox?: GeometryBox;
+  readonly stepProgressText?: string;
+}
+
+export interface PostSessionTrafficLightBadge {
+  readonly box: GeometryBox;
+  readonly status: 'ok' | 'warn' | 'critical' | 'unknown';
+  readonly label: string;
+}
+
+export interface PostSessionAiProseBlock {
+  readonly text: string;
+  readonly charCount: number;
+  readonly lineCount: number;
+  readonly insideFloatingLayer: boolean;
+  readonly hasVisualHierarchySibling: boolean;
+}
+
+export interface PostSessionTactileSignals {
+  readonly contextMenuLayers: readonly PostSessionContextMenuLayer[];
+  readonly slidersInMenus: number;
+  readonly checkboxCount: number;
+  readonly decisionActionButtons: readonly string[];
+  readonly progressScoreBarCount: number;
+  readonly coachmarkSpotlights: readonly PostSessionCoachmarkSpotlight[];
+  readonly trafficLightBadges: readonly PostSessionTrafficLightBadge[];
+  readonly errorTextBlocks: readonly string[];
+  readonly aiProseBlocks: readonly PostSessionAiProseBlock[];
+  readonly shortcutHintTexts: readonly string[];
+}
+
 export interface PostSessionGeometrySnapshot {
   readonly viewport: ResolvedViewport;
   readonly elementCount: number;
@@ -154,6 +201,7 @@ export interface PostSessionGeometrySnapshot {
   readonly textNodes: readonly PostSessionTextNode[];
   readonly floatingLayers: readonly PostSessionFloatingLayer[];
   readonly workstationMeta?: PostSessionWorkstationMeta;
+  readonly tactileSignals?: PostSessionTactileSignals;
   readonly collectedAtIso: string;
 }
 
@@ -363,6 +411,66 @@ export class WebPlaywrightDriver implements BlindfoldDriver {
     await page.mouse.dblclick(x, y, { delay: 10 });
   }
 
+  public async dispatchRightClick(
+    x: number,
+    y: number,
+    delayMs = 12,
+  ): Promise<void> {
+    const page = this.requirePage();
+    await page.mouse.click(x, y, {
+      button: 'right',
+      delay: Math.max(0, delayMs),
+    });
+  }
+
+  public async dispatchFlickRight(
+    x: number,
+    y: number,
+    direction: FlickDirection,
+    distancePx = 24,
+    durationMs = 120,
+  ): Promise<void> {
+    const page = this.requirePage();
+    const { dx, dy, clampedDurationMs } = resolveFlickVector(
+      direction,
+      distancePx,
+      durationMs,
+    );
+    const steps = 4;
+    const stepDelayMs = Math.max(4, Math.floor(clampedDurationMs / steps));
+
+    await page.mouse.move(x, y);
+    await page.mouse.down({ button: 'right' });
+    try {
+      for (let i = 1; i <= steps; i++) {
+        const t = i / steps;
+        await page.mouse.move(x + dx * t, y + dy * t);
+        if (i < steps) {
+          await new Promise((r) => setTimeout(r, stepDelayMs));
+        }
+      }
+    } finally {
+      await page.mouse.up({ button: 'right' });
+    }
+  }
+
+  public async dispatchHoldAb(
+    x: number,
+    y: number,
+    durationMs = 250,
+  ): Promise<CapturedFrame> {
+    const page = this.requirePage();
+    const holdMs = Math.max(10, Math.round(durationMs));
+    await page.mouse.move(x, y);
+    await page.mouse.down({ button: 'left' });
+    try {
+      await new Promise((r) => setTimeout(r, holdMs));
+      return await this.captureRgbaFrame();
+    } finally {
+      await page.mouse.up({ button: 'left' });
+    }
+  }
+
   public async dispatchDrag(
     fromX: number,
     fromY: number,
@@ -458,6 +566,7 @@ export class WebPlaywrightDriver implements BlindfoldDriver {
       readonly textNodes: PostSessionTextNode[];
       readonly floatingLayers: PostSessionFloatingLayer[];
       readonly workstationMeta: PostSessionWorkstationMeta;
+      readonly tactileSignals: PostSessionTactileSignals;
     } => {
       const vw = window.innerWidth || document.documentElement.clientWidth || 0;
       const vh = window.innerHeight || document.documentElement.clientHeight || 0;
@@ -1320,6 +1429,225 @@ export class WebPlaywrightDriver implements BlindfoldDriver {
         document.querySelector('[data-context-menu], .ws-context-menu, .context-menu, [role="menu"]') !== null ||
         document.body?.hasAttribute('oncontextmenu') === true;
 
+      // 8. Tactile Context & Popup Signals (Stage 3 / v0.2.0)
+      const menuEls = Array.from(
+        document.querySelectorAll('[role="menu"], .context-menu, .ws-context-menu, [data-context-menu]'),
+      );
+      const contextMenuLayers: PostSessionContextMenuLayer[] = [];
+      let slidersInMenus = 0;
+
+      for (const mEl of menuEls) {
+        const mRect = mEl.getBoundingClientRect();
+        const mCs = window.getComputedStyle(mEl);
+        if (!isVisibleStyle(mCs, mRect)) continue;
+        const edgeMarginPx = Math.round(
+          Math.min(mRect.left, mRect.top, vw - mRect.right, vh - mRect.bottom) * 100,
+        ) / 100;
+        const sliderNodes = Array.from(
+          mEl.querySelectorAll('input[type="range"], [role="slider"], [data-micro-slider]'),
+        ).filter((s) => {
+          const sr = s.getBoundingClientRect();
+          return isVisibleStyle(window.getComputedStyle(s), sr);
+        });
+        slidersInMenus += sliderNodes.length;
+
+        const itemNodes = Array.from(
+          mEl.querySelectorAll('button, [role="menuitem"], [role="button"], [data-tier]'),
+        ).filter((it) => {
+          const ir = it.getBoundingClientRect();
+          return isVisibleStyle(window.getComputedStyle(it), ir);
+        });
+        const itemLabels: string[] = [];
+        let quickActionCount = 0;
+        let smartActionCount = 0;
+        let hasCoachmarkTrigger = false;
+
+        for (const it of itemNodes) {
+          const txt = (it.getAttribute('aria-label') || it.textContent || '').replace(/\s+/g, ' ').trim();
+          if (txt.length > 0) itemLabels.push(txt);
+          const tier = it.getAttribute('data-tier');
+          const isCoach =
+            it.hasAttribute('data-coachmark-trigger') ||
+            /mostrar na m[aã]o|show me|hands-on|coachmark/i.test(txt);
+          if (isCoach) {
+            hasCoachmarkTrigger = true;
+          }
+          if (tier === '3' || isCoach || /\b(smart|ia|ai|sugerir|suggest|auto)\b/i.test(txt)) {
+            smartActionCount++;
+          } else if (tier !== '2') {
+            quickActionCount++;
+          }
+        }
+
+        contextMenuLayers.push({
+          box: toBox(mRect),
+          edgeMarginPx,
+          quickActionCount,
+          sliderCount: sliderNodes.length,
+          smartActionCount,
+          hasCoachmarkTrigger,
+          itemLabels,
+        });
+      }
+
+      const checkboxCount = Array.from(
+        document.querySelectorAll('input[type="checkbox"], [role="checkbox"]'),
+      ).filter((cb) => isVisibleStyle(window.getComputedStyle(cb), cb.getBoundingClientRect())).length;
+
+      const decisionActionButtons: string[] = [];
+      const seenActionLabels = new Set<string>();
+      for (const c of clickables) {
+        if (
+          c.inFloatingLayerIndex !== undefined ||
+          /\b(aplicar|aceitar|manter|apply|accept|keep|antes|depois|before|after|hold|auto-resgatar|auto-rescue|corrigir|reconectar|fix|mostrar na m[aã]o|show me)\b/i.test(
+            c.label,
+          )
+        ) {
+          if (c.label.length > 0 && !seenActionLabels.has(c.label)) {
+            seenActionLabels.add(c.label);
+            decisionActionButtons.push(c.label);
+          }
+        }
+      }
+
+      const progressScoreBarCount = Array.from(
+        document.querySelectorAll('progress, [role="progressbar"], [role="meter"], [data-score-bar], .score-bar, .progress-bar'),
+      ).filter((pb) => isVisibleStyle(window.getComputedStyle(pb), pb.getBoundingClientRect())).length;
+
+      const coachmarkSpotlights: PostSessionCoachmarkSpotlight[] = [];
+      const coachCandidates = Array.from(
+        document.querySelectorAll('[data-coachmark], [data-spotlight], .coachmark, .spotlight'),
+      );
+      for (const cEl of coachCandidates) {
+        const cRect = cEl.getBoundingClientRect();
+        const cCs = window.getComputedStyle(cEl);
+        if (!isVisibleStyle(cCs, cRect)) continue;
+        const hasCutout =
+          cEl.hasAttribute('data-cutout') ||
+          cCs.clipPath !== 'none' ||
+          cCs.boxShadow.includes('9999px') ||
+          cEl.querySelector('[data-cutout], .spotlight-cutout, .cutout') !== null ||
+          (cCs.outlineWidth !== '0px' && cCs.outlineStyle !== 'none');
+        const targetRef =
+          cEl.getAttribute('data-target') ||
+          cEl.getAttribute('data-anchor') ||
+          cEl.getAttribute('aria-describedby') ||
+          '';
+        let targetAnchorEl: Element | null = null;
+        if (targetRef.trim().length > 0) {
+          targetAnchorEl =
+            document.getElementById(targetRef.replace(/^#/, '')) ||
+            document.querySelector(targetRef);
+        }
+        if (!targetAnchorEl) {
+          targetAnchorEl = cEl.querySelector('[data-target-anchor]');
+        }
+        const targetRect = targetAnchorEl ? targetAnchorEl.getBoundingClientRect() : null;
+        const hasTargetAnchor =
+          targetRect !== null && isVisibleStyle(window.getComputedStyle(targetAnchorEl!), targetRect);
+        const stepAttr = cEl.getAttribute('data-step') || '';
+        const textCombined = `${stepAttr} ${cEl.textContent ?? ''}`.replace(/\s+/g, ' ').trim();
+        const stepMatch = /\b(\d+\s*\/\s*\d+)\b/.exec(textCombined);
+
+        coachmarkSpotlights.push({
+          box: toBox(cRect),
+          hasCutout,
+          hasTargetAnchor,
+          ...(targetRect && hasTargetAnchor ? { targetAnchorBox: toBox(targetRect) } : {}),
+          ...(stepMatch?.[1] ? { stepProgressText: stepMatch[1] } : {}),
+        });
+      }
+
+      const trafficLightBadges: PostSessionTrafficLightBadge[] = [];
+      const tlSeen = new Set<Element>();
+      const tlCandidates = Array.from(
+        document.querySelectorAll('[data-traffic-light], [data-status], .traffic-light, .status-pill, [role="status"], span, div'),
+      );
+      for (const tlEl of tlCandidates.slice(0, 250)) {
+        if (tlSeen.has(tlEl)) continue;
+        const tlRect = tlEl.getBoundingClientRect();
+        const tlCs = window.getComputedStyle(tlEl);
+        if (!isVisibleStyle(tlCs, tlRect)) continue;
+        const rawStatus = (tlEl.getAttribute('data-traffic-light') || tlEl.getAttribute('data-status') || '').toLowerCase();
+        const txt = (tlEl.textContent ?? '').replace(/\s+/g, ' ').trim();
+        const hasEmoji = /[🟢🟡🔴]/.test(txt);
+        const isExplicitTl =
+          rawStatus.length > 0 ||
+          tlEl.classList.contains('traffic-light') ||
+          tlEl.classList.contains('status-pill') ||
+          (hasEmoji && txt.length <= 80);
+        if (!isExplicitTl) continue;
+        tlSeen.add(tlEl);
+
+        let status: 'ok' | 'warn' | 'critical' | 'unknown' = 'unknown';
+        if (rawStatus === 'ok' || rawStatus === 'green' || txt.includes('🟢')) {
+          status = 'ok';
+        } else if (rawStatus === 'warn' || rawStatus === 'warning' || rawStatus === 'amber' || rawStatus === 'yellow' || txt.includes('🟡')) {
+          status = 'warn';
+        } else if (rawStatus === 'critical' || rawStatus === 'error' || rawStatus === 'red' || txt.includes('🔴')) {
+          status = 'critical';
+        }
+        trafficLightBadges.push({
+          box: toBox(tlRect),
+          status,
+          label: txt.slice(0, 120),
+        });
+      }
+
+      const errorTextBlocks: string[] = [];
+      const errorSeen = new Set<string>();
+      const errCandidates = Array.from(
+        document.querySelectorAll('[role="alert"], [data-error], .error, .error-panel, pre, code'),
+      );
+      for (const eEl of errCandidates) {
+        const eRect = eEl.getBoundingClientRect();
+        if (!isVisibleStyle(window.getComputedStyle(eEl), eRect)) continue;
+        const txt = (eEl.textContent ?? '').trim();
+        if (txt.length > 0 && !errorSeen.has(txt)) {
+          errorSeen.add(txt);
+          errorTextBlocks.push(txt);
+        }
+      }
+
+      const aiProseBlocks: PostSessionAiProseBlock[] = [];
+      const aiProseCandidates = Array.from(
+        document.querySelectorAll(
+          '[data-ai-panel] p, [data-ai-sheet] p, [data-ai-drawer] p, [data-ai-prose], .ai-prose, [role="dialog"] p, dialog[open] p, .modal p, .sheet p, .drawer p',
+        ),
+      );
+      for (const pEl of aiProseCandidates) {
+        const pRect = pEl.getBoundingClientRect();
+        const pCs = window.getComputedStyle(pEl);
+        if (!isVisibleStyle(pCs, pRect)) continue;
+        const txt = (pEl.textContent ?? '').replace(/\s+/g, ' ').trim();
+        if (txt.length === 0) continue;
+        const lh = Number.parseFloat(pCs.lineHeight) || (Number.parseFloat(pCs.fontSize) || 14) * 1.4;
+        const lineCount = Math.max(1, Math.round(pRect.height / Math.max(8, lh)));
+        const insideFloatingLayer = isInsideFloating(pEl) !== undefined;
+        const parentScope = pEl.closest('[data-ai-panel], [data-ai-sheet], [data-ai-drawer], [role="dialog"], dialog[open], .modal, .sheet, .drawer') ?? pEl.parentElement;
+        const hasVisualHierarchySibling =
+          parentScope !== null &&
+          parentScope.querySelector('progress, [role="progressbar"], [role="meter"], [data-score-bar], .score-bar, .progress-bar, input[type="checkbox"], [role="checkbox"]') !== null;
+
+        aiProseBlocks.push({
+          text: txt,
+          charCount: txt.length,
+          lineCount,
+          insideFloatingLayer,
+          hasVisualHierarchySibling,
+        });
+      }
+
+      const shortcutHintTexts: string[] = [];
+      const shortcutCandidates = Array.from(
+        document.querySelectorAll('kbd, [data-shortcut], .shortcut-hint, [data-shortcuts]'),
+      );
+      for (const sEl of shortcutCandidates) {
+        if (!isVisibleStyle(window.getComputedStyle(sEl), sEl.getBoundingClientRect())) continue;
+        const txt = (sEl.textContent ?? '').replace(/\s+/g, ' ').trim();
+        if (txt.length > 0) shortcutHintTexts.push(txt);
+      }
+
       return {
         elements,
         chromePanels,
@@ -1339,6 +1667,18 @@ export class WebPlaywrightDriver implements BlindfoldDriver {
           bottomBridgeHeightPx,
           hasCustomContextMenuHint,
         },
+        tactileSignals: {
+          contextMenuLayers,
+          slidersInMenus,
+          checkboxCount,
+          decisionActionButtons,
+          progressScoreBarCount,
+          coachmarkSpotlights,
+          trafficLightBadges,
+          errorTextBlocks,
+          aiProseBlocks,
+          shortcutHintTexts,
+        },
       };
     });
 
@@ -1352,6 +1692,7 @@ export class WebPlaywrightDriver implements BlindfoldDriver {
       textNodes: extracted.textNodes,
       floatingLayers: extracted.floatingLayers,
       workstationMeta: extracted.workstationMeta,
+      tactileSignals: extracted.tactileSignals,
       collectedAtIso: new Date().toISOString(),
     };
   }

@@ -61,6 +61,7 @@ WM_MBUTTONDOWN = 0x0207
 WM_MBUTTONUP = 0x0208
 WM_MOUSEWHEEL = 0x020A
 WM_MOUSEHWHEEL = 0x020E
+WM_CONTEXTMENU = 0x007B
 
 WM_KEYDOWN = 0x0100
 WM_KEYUP = 0x0101
@@ -665,6 +666,101 @@ def cmd_post_click(params: Dict[str, Any]) -> Dict[str, Any]:
     return {"ok": True, "targetHwnd": target_hwnd, "x": tx, "y": ty}
 
 
+def _resolve_flick_delta(direction: str, distance_px: float) -> Tuple[float, float]:
+    d = float(distance_px) if float(distance_px) > 0 else 24.0
+    norm = direction.strip().lower()
+    if norm == "up":
+        return 0.0, -d
+    if norm == "right":
+        return d, 0.0
+    if norm == "down":
+        return 0.0, d
+    if norm == "left":
+        return -d, 0.0
+    raise ValueError(f"Invalid flick direction: {direction!r}")
+
+
+def cmd_post_right_click(params: Dict[str, Any]) -> Dict[str, Any]:
+    _assert_win32()
+    hwnd = _require_hwnd(params)
+    x = int(round(float(params["x"])))
+    y = int(round(float(params["y"])))
+    delay_ms = max(0, int(params.get("delayMs", 15)))
+
+    target_hwnd, tx, ty = _resolve_target_child(hwnd, x, y)
+    lparam = _makelparam(tx, ty)
+
+    user32.PostMessageW(target_hwnd, WM_MOUSEMOVE, 0, lparam)
+    user32.PostMessageW(target_hwnd, WM_RBUTTONDOWN, MK_RBUTTON, lparam)
+    if delay_ms > 0:
+        time.sleep(min(0.05, delay_ms / 1000.0))
+    user32.PostMessageW(target_hwnd, WM_RBUTTONUP, 0, lparam)
+
+    screen_pt = wintypes.POINT(tx, ty)
+    user32.ClientToScreen(target_hwnd, ctypes.byref(screen_pt))
+    user32.PostMessageW(
+        target_hwnd,
+        WM_CONTEXTMENU,
+        target_hwnd,
+        _makelparam(screen_pt.x, screen_pt.y),
+    )
+    time.sleep(0.03)
+    return {"ok": True, "targetHwnd": target_hwnd, "x": tx, "y": ty}
+
+
+def cmd_post_flick_right(params: Dict[str, Any]) -> Dict[str, Any]:
+    _assert_win32()
+    hwnd = _require_hwnd(params)
+    x = int(round(float(params["x"])))
+    y = int(round(float(params["y"])))
+    direction = str(params["direction"])
+    distance_px = float(params.get("distancePx", 24))
+    duration_ms = min(180, max(20, int(params.get("durationMs", 120))))
+    dx, dy = _resolve_flick_delta(direction, distance_px)
+    steps = 4
+    step_sleep = min(0.035, (duration_ms / float(steps)) / 1000.0)
+
+    target_hwnd, sx, sy = _resolve_target_child(hwnd, x, y)
+    ex = int(round(sx + dx))
+    ey = int(round(sy + dy))
+
+    user32.PostMessageW(target_hwnd, WM_MOUSEMOVE, 0, _makelparam(sx, sy))
+    user32.PostMessageW(target_hwnd, WM_RBUTTONDOWN, MK_RBUTTON, _makelparam(sx, sy))
+    try:
+        for step in range(1, steps + 1):
+            t = step / float(steps)
+            cx = int(round(sx + dx * t))
+            cy = int(round(sy + dy * t))
+            user32.PostMessageW(target_hwnd, WM_MOUSEMOVE, MK_RBUTTON, _makelparam(cx, cy))
+            if step < steps:
+                time.sleep(step_sleep)
+    finally:
+        user32.PostMessageW(target_hwnd, WM_RBUTTONUP, 0, _makelparam(ex, ey))
+    time.sleep(0.02)
+    return {"ok": True, "targetHwnd": target_hwnd, "x": ex, "y": ey}
+
+
+def cmd_post_hold_ab(params: Dict[str, Any]) -> Dict[str, Any]:
+    _assert_win32()
+    hwnd = _require_hwnd(params)
+    x = int(round(float(params["x"])))
+    y = int(round(float(params["y"])))
+    duration_ms = max(10, int(params.get("durationMs", 250)))
+
+    target_hwnd, tx, ty = _resolve_target_child(hwnd, x, y)
+    lparam = _makelparam(tx, ty)
+
+    user32.PostMessageW(target_hwnd, WM_MOUSEMOVE, 0, lparam)
+    user32.PostMessageW(target_hwnd, WM_LBUTTONDOWN, MK_LBUTTON, lparam)
+    try:
+        time.sleep(duration_ms / 1000.0)
+        capture = capture_hwnd_png(hwnd, client_only=True)
+    finally:
+        user32.PostMessageW(target_hwnd, WM_LBUTTONUP, 0, lparam)
+    time.sleep(0.02)
+    return {"ok": True, "targetHwnd": target_hwnd, "capture": capture}
+
+
 def cmd_post_double_click(params: Dict[str, Any]) -> Dict[str, Any]:
     _assert_win32()
     hwnd = _require_hwnd(params)
@@ -877,6 +973,9 @@ COMMANDS = {
     "capture_window": cmd_capture_window,
     "post_click": cmd_post_click,
     "post_double_click": cmd_post_double_click,
+    "post_right_click": cmd_post_right_click,
+    "post_flick_right": cmd_post_flick_right,
+    "post_hold_ab": cmd_post_hold_ab,
     "post_drag": cmd_post_drag,
     "post_key": cmd_post_key,
     "post_type": cmd_post_type,

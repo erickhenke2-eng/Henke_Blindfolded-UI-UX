@@ -69,6 +69,8 @@ export type DriverKind =
 
 export type MouseButton = 'left' | 'right' | 'middle';
 
+export type FlickDirection = 'up' | 'right' | 'down' | 'left';
+
 export type KeyModifier = 'Alt' | 'Control' | 'Meta' | 'Shift';
 
 export interface ClickOptions {
@@ -125,6 +127,15 @@ export interface BlindfoldDriver {
   captureRgbaFrame(): Promise<CapturedFrame>;
   dispatchClick(x: number, y: number, opts?: ClickOptions): Promise<void>;
   dispatchDoubleClick(x: number, y: number): Promise<void>;
+  dispatchRightClick(x: number, y: number, delayMs?: number): Promise<void>;
+  dispatchFlickRight(
+    x: number,
+    y: number,
+    direction: FlickDirection,
+    distancePx?: number,
+    durationMs?: number,
+  ): Promise<void>;
+  dispatchHoldAb(x: number, y: number, durationMs?: number): Promise<CapturedFrame>;
   dispatchDrag(
     fromX: number,
     fromY: number,
@@ -252,4 +263,31 @@ export function decodePngToRgba(
     dpiScalePercent,
     timestampIso: meta.timestampIso ?? new Date().toISOString(),
   };
+}
+
+export function resolveFlickVector(
+  direction: FlickDirection,
+  distancePx = 24,
+  durationMs = 120,
+): { readonly dx: number; readonly dy: number; readonly clampedDurationMs: number } {
+  const dist = Number.isFinite(distancePx) && distancePx > 0 ? distancePx : 24;
+  const clampedDurationMs = Math.min(
+    180,
+    Math.max(20, Number.isFinite(durationMs) ? Math.round(durationMs) : 120),
+  );
+  switch (direction) {
+    case 'up':
+      return { dx: 0, dy: -dist, clampedDurationMs };
+    case 'right':
+      return { dx: dist, dy: 0, clampedDurationMs };
+    case 'down':
+      return { dx: 0, dy: dist, clampedDurationMs };
+    case 'left':
+      return { dx: -dist, dy: 0, clampedDurationMs };
+    default:
+      throw new BlindfoldError(
+        'ERR_DRIVER_ERROR',
+        `Invalid flick direction "${String(direction)}". Expected up|right|down|left.`,
+      );
+  }
 }

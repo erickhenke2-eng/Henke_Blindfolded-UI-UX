@@ -24,6 +24,7 @@ import {
   findEdgeExecutable,
   resolvePythonExecutable,
   type CursorPoint,
+  type FlickDirection,
   type KeyModifier,
   type ViewportSpec,
 } from '../drivers/index.js';
@@ -533,10 +534,23 @@ async function runSessionCmd(args: readonly string[]): Promise<number> {
     const diffRaw = readFlagValue(rest, '--find-difficulty');
     const findDifficulty = diffRaw ? Number.parseInt(diffRaw, 10) : NaN;
 
-    if (!action || !['click', 'dblclick', 'drag', 'type', 'key', 'scroll'].includes(action)) {
+    if (
+      !action ||
+      ![
+        'click',
+        'dblclick',
+        'right-click',
+        'flick-right',
+        'hold-ab',
+        'drag',
+        'type',
+        'key',
+        'scroll',
+      ].includes(action)
+    ) {
       throw new BlindfoldError(
         'ERR_DRIVER_ERROR',
-        'Missing or invalid --action (click|dblclick|drag|type|key|scroll).',
+        'Missing or invalid --action (click|dblclick|right-click|flick-right|hold-ab|drag|type|key|scroll).',
       );
     }
 
@@ -546,6 +560,9 @@ async function runSessionCmd(args: readonly string[]): Promise<number> {
     const toYRaw = readFlagValue(rest, '--to-y');
     const deltaXRaw = readFlagValue(rest, '--delta-x');
     const deltaYRaw = readFlagValue(rest, '--delta-y');
+    const dirRaw = readFlagValue(rest, '--dir');
+    const distanceRaw = readFlagValue(rest, '--distance');
+    const durationMsRaw = readFlagValue(rest, '--duration-ms');
     const text = readFlagValue(rest, '--text');
     const key = readFlagValue(rest, '--key');
     const label = readFlagValue(rest, '--label');
@@ -553,6 +570,29 @@ async function runSessionCmd(args: readonly string[]): Promise<number> {
     const modifiers = modRaw
       ? (modRaw.split(',').map((m) => m.trim()).filter(Boolean) as KeyModifier[])
       : undefined;
+
+    let dir: FlickDirection | undefined;
+    if (dirRaw !== undefined) {
+      const normDir = dirRaw.trim().toLowerCase();
+      if (!['up', 'right', 'down', 'left'].includes(normDir)) {
+        throw new BlindfoldError(
+          'ERR_DRIVER_ERROR',
+          `Invalid --dir "${dirRaw}". Expected up|right|down|left.`,
+        );
+      }
+      dir = normDir as FlickDirection;
+    }
+    if (action === 'flick-right' && !dir) {
+      throw new BlindfoldError(
+        'ERR_DRIVER_ERROR',
+        'Action "flick-right" requires --dir <up|right|down|left>.',
+      );
+    }
+
+    const distancePx =
+      distanceRaw !== undefined ? Number.parseFloat(distanceRaw) : undefined;
+    const durationMs =
+      durationMsRaw !== undefined ? Number.parseFloat(durationMsRaw) : undefined;
 
     const payload: Record<string, unknown> = {
       token: token ?? '',
@@ -567,6 +607,13 @@ async function runSessionCmd(args: readonly string[]): Promise<number> {
       ...(toYRaw !== undefined ? { toY: Number.parseFloat(toYRaw) } : {}),
       ...(deltaXRaw !== undefined ? { deltaX: Number.parseFloat(deltaXRaw) } : {}),
       ...(deltaYRaw !== undefined ? { deltaY: Number.parseFloat(deltaYRaw) } : {}),
+      ...(dir !== undefined ? { dir } : {}),
+      ...(distancePx !== undefined && Number.isFinite(distancePx)
+        ? { distancePx }
+        : {}),
+      ...(durationMs !== undefined && Number.isFinite(durationMs)
+        ? { durationMs }
+        : {}),
       ...(text !== undefined ? { text } : {}),
       ...(key !== undefined ? { key } : {}),
       ...(label !== undefined ? { label } : {}),

@@ -17,6 +17,7 @@ import {
   resolveViewportSpec,
   type BlindfoldDriver,
   type CapturedFrame,
+  type FlickDirection,
   type KeyModifier,
   type ResolvedViewport,
   type ViewportSpec,
@@ -57,7 +58,16 @@ import {
 } from '../vision/index.js';
 
 export type SessionDriverChoice = 'web' | 'cdp' | 'qt' | 'win32';
-export type SessionActionKind = 'click' | 'dblclick' | 'drag' | 'type' | 'key' | 'scroll';
+export type SessionActionKind =
+  | 'click'
+  | 'dblclick'
+  | 'right-click'
+  | 'flick-right'
+  | 'hold-ab'
+  | 'drag'
+  | 'type'
+  | 'key'
+  | 'scroll';
 
 export interface SessionStartOptions {
   readonly driver: SessionDriverChoice;
@@ -85,6 +95,9 @@ export interface SessionActInput {
   readonly modifiers?: readonly KeyModifier[];
   readonly deltaX?: number;
   readonly deltaY?: number;
+  readonly dir?: FlickDirection;
+  readonly distancePx?: number;
+  readonly durationMs?: number;
   readonly label?: string;
   readonly thought: string;
   readonly targetDesc: string;
@@ -142,6 +155,8 @@ export interface PersistedTimelineStep {
   };
   readonly beforeRawFrameFile: string;
   readonly beforeMarkerFrameFile: string;
+  readonly holdAbFrameFile?: string;
+  readonly flickDirection?: FlickDirection;
   readonly afterFrameFile: string;
   readonly coordinates?: { readonly x: number; readonly y: number };
   readonly pixelDiff: PixelDiffReport;
@@ -634,7 +649,9 @@ export class BlindfoldSessionController {
     });
   }
 
-  private async dispatchAction(input: SessionActInput): Promise<void> {
+  private async dispatchAction(
+    input: SessionActInput,
+  ): Promise<CapturedFrame | undefined> {
     switch (input.action) {
       case 'click': {
         if (input.x === undefined || input.y === undefined) {
@@ -644,7 +661,7 @@ export class BlindfoldSessionController {
           );
         }
         await this.driver.dispatchClick(input.x, input.y);
-        return;
+        return undefined;
       }
       case 'dblclick': {
         if (input.x === undefined || input.y === undefined) {
@@ -654,7 +671,55 @@ export class BlindfoldSessionController {
           );
         }
         await this.driver.dispatchDoubleClick(input.x, input.y);
-        return;
+        return undefined;
+      }
+      case 'right-click': {
+        if (input.x === undefined || input.y === undefined) {
+          throw new BlindfoldError(
+            'ERR_DRIVER_ERROR',
+            'Action "right-click" requires --x and --y coordinates.',
+          );
+        }
+        await this.driver.dispatchRightClick(input.x, input.y);
+        return undefined;
+      }
+      case 'flick-right': {
+        if (input.x === undefined || input.y === undefined) {
+          throw new BlindfoldError(
+            'ERR_DRIVER_ERROR',
+            'Action "flick-right" requires --x and --y coordinates.',
+          );
+        }
+        if (
+          !input.dir ||
+          !['up', 'right', 'down', 'left'].includes(input.dir)
+        ) {
+          throw new BlindfoldError(
+            'ERR_DRIVER_ERROR',
+            'Action "flick-right" requires --dir <up|right|down|left>.',
+          );
+        }
+        await this.driver.dispatchFlickRight(
+          input.x,
+          input.y,
+          input.dir,
+          input.distancePx,
+          input.durationMs,
+        );
+        return undefined;
+      }
+      case 'hold-ab': {
+        if (input.x === undefined || input.y === undefined) {
+          throw new BlindfoldError(
+            'ERR_DRIVER_ERROR',
+            'Action "hold-ab" requires --x and --y coordinates.',
+          );
+        }
+        return await this.driver.dispatchHoldAb(
+          input.x,
+          input.y,
+          input.durationMs,
+        );
       }
       case 'drag': {
         if (
@@ -669,7 +734,7 @@ export class BlindfoldSessionController {
           );
         }
         await this.driver.dispatchDrag(input.x, input.y, input.toX, input.toY);
-        return;
+        return undefined;
       }
       case 'type': {
         if (input.text === undefined) {
@@ -679,7 +744,7 @@ export class BlindfoldSessionController {
           );
         }
         await this.driver.dispatchType(input.text);
-        return;
+        return undefined;
       }
       case 'key': {
         if (!input.key) {
@@ -689,7 +754,7 @@ export class BlindfoldSessionController {
           );
         }
         await this.driver.dispatchKey(input.key, input.modifiers ?? []);
-        return;
+        return undefined;
       }
       case 'scroll': {
         const sx = input.x ?? Math.round(this.viewport.width * 0.5);
@@ -697,7 +762,7 @@ export class BlindfoldSessionController {
         const dx = input.deltaX ?? 0;
         const dy = input.deltaY ?? 240;
         await this.driver.dispatchScroll(sx, sy, dx, dy);
-        return;
+        return undefined;
       }
     }
   }
@@ -775,17 +840,25 @@ export class BlindfoldSessionController {
     // Execute input action wrapped with WindowsCursorGuard (0px cursor hijack check)
     let cursorBefore: { x: number; y: number } | undefined;
     let cursorAfter: { x: number; y: number } | undefined;
+    let midHoldFrame: CapturedFrame | undefined;
     if (this.cursorGuard) {
       const guarded = await this.cursorGuard.assertCursorStatic(
         `step-${stepIndex}-${input.action}`,
         async () => {
-          await this.dispatchAction(input);
+          return await this.dispatchAction(input);
         },
       );
+      midHoldFrame = guarded.result;
       cursorBefore = guarded.before;
       cursorAfter = guarded.after;
     } else {
-      await this.dispatchAction(input);
+      midHoldFrame = await this.dispatchAction(input);
+    }
+
+    let holdAbFrameFile: string | undefined;
+    if (midHoldFrame) {
+      holdAbFrameFile = `S${String(stepIndex).padStart(4, '0')}_hold_ab.png`;
+      this.saveFramePng(holdAbFrameFile, midHoldFrame.pngBuffer);
     }
 
     await sleep(input.settleMs ?? 80);
@@ -793,7 +866,11 @@ export class BlindfoldSessionController {
     this.saveFramePng(afterFile, afterFrame.pngBuffer);
 
     // Trap 4: PixelDiff & UX Trap Loop Detector
-    const pixelDiff = compareFrames(beforeFrame.pngBuffer, afterFrame.pngBuffer);
+    const comparisonFrame = midHoldFrame ?? afterFrame;
+    const pixelDiff = compareFrames(
+      beforeFrame.pngBuffer,
+      comparisonFrame.pngBuffer,
+    );
     const loopDetection =
       (input.action === 'click' || input.action === 'dblclick') && coords
         ? this.loopDetector.recordClick({
@@ -852,6 +929,10 @@ export class BlindfoldSessionController {
       },
       beforeRawFrameFile: beforeRawFile,
       beforeMarkerFrameFile: beforeMarkerFile,
+      ...(holdAbFrameFile ? { holdAbFrameFile } : {}),
+      ...(input.action === 'flick-right' && input.dir
+        ? { flickDirection: input.dir }
+        : {}),
       afterFrameFile: afterFile,
       ...(coords ? { coordinates: coords } : {}),
       pixelDiff,
@@ -899,6 +980,12 @@ export class BlindfoldSessionController {
       commitmentHash: commitmentEntry.entryHash,
       outcomeHash: outcomeEntry.entryHash,
       afterFramePath: path.join(this.cleanRoom.framesDir, afterFile),
+      ...(holdAbFrameFile
+        ? { holdAbFramePath: path.join(this.cleanRoom.framesDir, holdAbFrameFile) }
+        : {}),
+      ...(input.action === 'flick-right' && input.dir
+        ? { flickDirection: input.dir }
+        : {}),
       beforeMarkerFramePath: path.join(this.cleanRoom.framesDir, beforeMarkerFile),
       pixelDiff: {
         changedPixelPercent: pixelDiff.changedPixelPercent,

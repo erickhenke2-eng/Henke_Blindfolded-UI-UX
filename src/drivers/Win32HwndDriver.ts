@@ -2,12 +2,14 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import { BlindfoldError } from '../types.js';
 import {
   decodePngToRgba,
+  resolveFlickVector,
   resolveViewportSpec,
   type BlindfoldDriver,
   type CapturedFrame,
   type ClickOptions,
   type DriverAttachOptions,
   type DriverLaunchOptions,
+  type FlickDirection,
   type KeyModifier,
   type ResolvedViewport,
   type ViewportSpec,
@@ -205,6 +207,70 @@ export class Win32HwndDriver implements BlindfoldDriver {
       { hwnd, x, y },
     );
     this.lastTargetChildHwnd = res.targetHwnd;
+  }
+
+  public async dispatchRightClick(
+    x: number,
+    y: number,
+    delayMs = 15,
+  ): Promise<void> {
+    const hwnd = this.requireHwnd();
+    const res = await this.bridge.call<{ ok: boolean; targetHwnd: number }>(
+      'post_right_click',
+      { hwnd, x, y, delayMs },
+    );
+    this.lastTargetChildHwnd = res.targetHwnd;
+  }
+
+  public async dispatchFlickRight(
+    x: number,
+    y: number,
+    direction: FlickDirection,
+    distancePx = 24,
+    durationMs = 120,
+  ): Promise<void> {
+    const hwnd = this.requireHwnd();
+    const { clampedDurationMs } = resolveFlickVector(
+      direction,
+      distancePx,
+      durationMs,
+    );
+    const res = await this.bridge.call<{ ok: boolean; targetHwnd: number }>(
+      'post_flick_right',
+      {
+        hwnd,
+        x,
+        y,
+        direction,
+        distancePx,
+        durationMs: clampedDurationMs,
+      },
+    );
+    this.lastTargetChildHwnd = res.targetHwnd;
+  }
+
+  public async dispatchHoldAb(
+    x: number,
+    y: number,
+    durationMs = 250,
+  ): Promise<CapturedFrame> {
+    const hwnd = this.requireHwnd();
+    const holdMs = Math.max(10, Math.round(durationMs));
+    const res = await this.bridge.call<{
+      ok: boolean;
+      targetHwnd: number;
+      capture: Win32CaptureResult;
+    }>(
+      'post_hold_ab',
+      { hwnd, x, y, durationMs: holdMs },
+      Math.max(15000, holdMs + 10000),
+    );
+    this.lastTargetChildHwnd = res.targetHwnd;
+    const pngBuffer = Buffer.from(res.capture.pngBase64, 'base64');
+    return decodePngToRgba(pngBuffer, {
+      scaleFactor: res.capture.scaleFactor,
+      dpiScalePercent: res.capture.dpiScalePercent,
+    });
   }
 
   public async dispatchDrag(
